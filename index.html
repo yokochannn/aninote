@@ -1060,6 +1060,49 @@
                         ※接続文字列はこのブラウザ内（localStorage）だけに保存され、JSON書き出しには含まれません。Neon未接続時や通信エラー時は、これまで通りブラウザの保存でそのまま動作します。
                     </p>
                 </section>
+
+                <!-- バックアップ 4: GitHub同期 -->
+                <section class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-sm font-extrabold flex items-center gap-1.5">
+                                <span>GitHub同期（全端末で共通保存）</span>
+                            </h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">リポジトリ yokochannn/aninote の data.json を保存先にして、PC・スマホで同じデータを読み書きします</p>
+                        </div>
+                        <span id="githubConnStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400">未設定</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="githubTokenInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400">GitHub トークン（このリポジトリ専用）</label>
+                        <div class="flex gap-1.5">
+                            <input type="password" id="githubTokenInput" autocomplete="off" spellcheck="false" placeholder="github_pat_..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 focus:border-amber-400 outline-none text-xs font-mono">
+                            <button id="toggleGithubMaskBtn" type="button" title="表示切替" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">表示</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="saveGithubTokenBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors">トークンを保存</button>
+                            <button id="clearGithubTokenBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 dark:text-rose-400 border border-rose-500/25 text-xs font-bold transition-colors">トークンを削除</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10">
+                        <button id="githubSaveBtn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl gold-badge text-xs sm:text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95">
+                            <span>GitHubに今のデータを保存</span>
+                        </button>
+                        <button id="githubLoadBtn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                            <span>GitHubから読み込んで戻す</span>
+                        </button>
+                    </div>
+
+                    <div id="githubStatusBox" class="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed space-y-1">
+                        <p id="githubLastSyncText">GitHub最終同期：未実行</p>
+                        <p id="githubStatusMessage" class="hidden font-semibold"></p>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        ※トークンはこのブラウザ内（localStorage）だけに保存され、JSON書き出しには含まれません。トークンを保存すると、編集のたびに自動でGitHubへ保存され、起動時にはGitHubの最新データを取り込みます。未設定・通信エラー時はこれまで通りブラウザの保存で動作します。
+                    </p>
+                </section>
             </div>
         </div>
     </div>

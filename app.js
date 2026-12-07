@@ -364,6 +364,7 @@
                 } catch (_) {}
                 showToast('保存容量の上限に達しました');
             }
+            scheduleGithubSync();
         }
 
         /**
@@ -2846,6 +2847,7 @@
                     : 'Neon最終保存：未実行';
             }
 
+            refreshGithubSettingsUI();
             renderAutoBackupList();
         }
 
@@ -3030,6 +3032,315 @@
                 loadBtn.textContent = prevLabel;
                 updateBackupSettingsUI();
             }
+        }
+
+
+        /**
+         * ============================================================
+         * GitHub同期（データベース方式）
+         * リポジトリの data.json を全端末共通の保存先にする。
+         * 読み書きは Git Data API 経由（Contents API の 1MB 制限を回避）。
+         * トークン未設定・通信失敗時はブラウザ保存のみで動作する。
+         * ============================================================
+         */
+        const GH_SYNC_CONFIG = { owner: 'yokochannn', repo: 'aninote', path: 'data.json', branch: 'main' };
+        let ghSyncTimer = null;
+        let ghSyncInFlight = false;
+        let ghApplyingRemote = false;
+
+        function getSavedGithubToken() {
+            try {
+                return (localStorage.getItem(STORAGE_KEY_GITHUB_TOKEN) || '').trim();
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function setGithubStatusMessage(msg, type = 'info') {
+            const el = document.getElementById('githubStatusMessage');
+            if (!el) return;
+            el.textContent = msg || '';
+            el.classList.toggle('hidden', !msg);
+            el.classList.remove('text-emerald-500', 'text-rose-500', 'text-amber-500');
+            if (type === 'success') el.classList.add('text-emerald-500');
+            else if (type === 'error') el.classList.add('text-rose-500');
+            else if (type === 'warn') el.classList.add('text-amber-500');
+        }
+
+        function refreshGithubSettingsUI() {
+            const token = getSavedGithubToken();
+            const hasToken = Boolean(token);
+            const tokenInput = document.getElementById('githubTokenInput');
+            if (tokenInput && document.activeElement !== tokenInput) {
+                tokenInput.value = token;
+            }
+            const badge = document.getElementById('githubConnStatusBadge');
+            if (badge) {
+                badge.textContent = hasToken ? 'トークン保存済み' : '未設定（ブラウザ保存のみ）';
+                badge.className = hasToken
+                    ? 'text-[11px] font-bold px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30'
+                    : 'text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400';
+            }
+            const saveBtn = document.getElementById('githubSaveBtn');
+            const loadBtn = document.getElementById('githubLoadBtn');
+            if (saveBtn) saveBtn.disabled = !hasToken;
+            if (loadBtn) loadBtn.disabled = !hasToken;
+            const lastSync = localStorage.getItem(STORAGE_KEY_GITHUB_LAST_SYNC) || '';
+            const syncEl = document.getElementById('githubLastSyncText');
+            if (syncEl) {
+                syncEl.textContent = lastSync
+                    ? `GitHub最終同期：${formatDateTimeJa(lastSync)}`
+                    : 'GitHub最終同期：未実行';
+            }
+        }
+
+        function ghSimpleHash(str) {
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+            for (let i = 0; i < str.length; i++) {
+                const ch = str.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16) + ':' + str.length;
+        }
+
+        function ghB64Encode(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            const CHUNK = 0x8000;
+            for (let i = 0; i < bytes.length; i += CHUNK) {
+                bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+            }
+            return btoa(bin);
+        }
+
+        async function ghApi(apiPath, opts = {}) {
+            const token = getSavedGithubToken();
+            const headers = {
+                'Accept': 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28'
+            };
+            if (token) headers['Authorization'] = 'Bearer ' + token;
+            if (opts.raw) headers['Accept'] = 'application/vnd.github.raw+json';
+            const res = await fetch(`https://api.github.com${apiPath}`, {
+                method: opts.method || 'GET',
+                headers,
+                body: opts.body ? JSON.stringify(opts.body) : undefined
+            });
+            if (!res.ok) {
+                let detail = '';
+                try {
+                    const j = await res.json();
+                    detail = j && j.message ? j.message : '';
+                } catch (_) {}
+                const err = new Error(`GitHub API ${res.status}${detail ? ': ' + detail : ''}`);
+                err.status = res.status;
+                throw err;
+            }
+            return opts.raw ? res.text() : res.json();
+        }
+
+        function ghRepoBase() {
+            return `/repos/${GH_SYNC_CONFIG.owner}/${GH_SYNC_CONFIG.repo}`;
+        }
+
+        // GitHub上の data.json を取得（なければ null）
+        async function fetchGithubRemoteRaw() {
+            try {
+                const text = await ghApi(`${ghRepoBase()}/contents/${GH_SYNC_CONFIG.path}?ref=${GH_SYNC_CONFIG.branch}`, { raw: true });
+                return text;
+            } catch (err) {
+                if (err.status === 404) return null;
+                throw err;
+            }
+        }
+
+        // GitHubへ現在のデータをコミット（Git Data API 経由）
+        async function pushToGithub(manual = false) {
+            const token = getSavedGithubToken();
+            if (!token) {
+                if (manual) setGithubStatusMessage('先にGitHubトークンを保存してください。', 'warn');
+                return false;
+            }
+            if (ghSyncInFlight) return false;
+            const raw = JSON.stringify(state.animes, null, 2);
+            const hash = ghSimpleHash(JSON.stringify(state.animes));
+            if (!manual && localStorage.getItem(STORAGE_KEY_GITHUB_LAST_HASH) === hash) return true;
+
+            ghSyncInFlight = true;
+            try {
+                const base = ghRepoBase();
+                const ref = await ghApi(`${base}/git/ref/heads/${GH_SYNC_CONFIG.branch}`);
+                const headSha = ref.object.sha;
+                const headCommit = await ghApi(`${base}/git/commits/${headSha}`);
+                const blob = await ghApi(`${base}/git/blobs`, {
+                    method: 'POST',
+                    body: { content: ghB64Encode(raw), encoding: 'base64' }
+                });
+                const tree = await ghApi(`${base}/git/trees`, {
+                    method: 'POST',
+                    body: {
+                        base_tree: headCommit.tree.sha,
+                        tree: [{ path: GH_SYNC_CONFIG.path, mode: '100644', type: 'blob', sha: blob.sha }]
+                    }
+                });
+                const commit = await ghApi(`${base}/git/commits`, {
+                    method: 'POST',
+                    body: {
+                        message: `AniNote data sync (${state.animes.length} works)`,
+                        tree: tree.sha,
+                        parents: [headSha]
+                    }
+                });
+                try {
+                    await ghApi(`${base}/git/refs/heads/${GH_SYNC_CONFIG.branch}`, {
+                        method: 'PATCH',
+                        body: { sha: commit.sha }
+                    });
+                } catch (err) {
+                    if (err.status === 422) {
+                        setGithubStatusMessage('GitHub側のデータが新しいため、自動保存を保留しました。「GitHubから読み込んで戻す」で取り込んでから編集してください。', 'warn');
+                        showToast('GitHub側が新しいため同期を保留しました');
+                        return false;
+                    }
+                    throw err;
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY_GITHUB_LAST_HASH, hash);
+                    localStorage.setItem(STORAGE_KEY_GITHUB_LAST_SYNC, new Date().toISOString());
+                } catch (_) {}
+                if (manual) {
+                    setGithubStatusMessage(`GitHubに ${state.animes.length}作品 のデータを保存しました。`, 'success');
+                    showToast(`GitHubに ${state.animes.length}作品を保存しました`);
+                }
+                refreshGithubSettingsUI();
+                return true;
+            } catch (err) {
+                if (manual) {
+                    setGithubStatusMessage(`GitHubへの保存に失敗しました（${err.message || '通信エラー'}）。ブラウザの保存はそのまま有効です。`, 'error');
+                    showToast('GitHubへの保存に失敗しました（ブラウザ保存は継続中）');
+                }
+                return false;
+            } finally {
+                ghSyncInFlight = false;
+            }
+        }
+
+        function scheduleGithubSync() {
+            if (ghApplyingRemote) return;
+            if (!getSavedGithubToken()) return;
+            if (ghSyncTimer) clearTimeout(ghSyncTimer);
+            ghSyncTimer = setTimeout(() => { pushToGithub(false); }, 2500);
+        }
+
+        // リモートデータを現在の状態へ適用（適用前のローカル状態は自動バックアップへ退避）
+        function applyGithubData(parsed) {
+            try {
+                const prevRaw = localStorage.getItem(STORAGE_KEY_DATA);
+                if (prevRaw) pushAutoBackupSnapshot(prevRaw);
+            } catch (_) {}
+            ghApplyingRemote = true;
+            const seenIds = new Set();
+            state.animes = [];
+            parsed.forEach(item => {
+                const h = hydrateAnime(item);
+                if (!seenIds.has(h.id)) {
+                    seenIds.add(h.id);
+                    state.animes.push(h);
+                }
+            });
+            saveData();
+            try {
+                localStorage.setItem(STORAGE_KEY_GITHUB_LAST_HASH, ghSimpleHash(JSON.stringify(state.animes)));
+                localStorage.setItem(STORAGE_KEY_GITHUB_LAST_SYNC, new Date().toISOString());
+            } catch (_) {}
+            ghApplyingRemote = false;
+            updateNavBadges();
+            renderCurrentView();
+        }
+
+        // GitHubから最新データを取り込む
+        async function pullFromGithub(opts = {}) {
+            const manual = Boolean(opts.manual);
+            if (!getSavedGithubToken()) {
+                if (manual) setGithubStatusMessage('先にGitHubトークンを保存してください。', 'warn');
+                return false;
+            }
+            try {
+                const remoteText = await fetchGithubRemoteRaw();
+                if (remoteText === null) {
+                    if (manual) {
+                        setGithubStatusMessage('GitHubに data.json がまだありません。先に「GitHubに今のデータを保存」を実行してください。', 'warn');
+                        showToast('GitHubに保存データがありません');
+                    }
+                    return false;
+                }
+                const parsed = JSON.parse(remoteText);
+                if (!Array.isArray(parsed)) throw new Error('保存データの形式が正しくありません');
+                const remoteHash = ghSimpleHash(JSON.stringify(parsed));
+                const localHash = ghSimpleHash(JSON.stringify(state.animes));
+                if (remoteHash === localHash) {
+                    try { localStorage.setItem(STORAGE_KEY_GITHUB_LAST_HASH, localHash); } catch (_) {}
+                    if (manual) setGithubStatusMessage('GitHubのデータと現在のデータは同じです。', 'info');
+                    return true;
+                }
+                if (manual) {
+                    openConfirm(
+                        'GitHubからデータを復元',
+                        `GitHubに保存されている ${parsed.length}作品 のデータで現在のブラウザデータを置き換えますか？\n※置き換え前の現在の状態は自動バックアップに残ります。`,
+                        () => {
+                            applyGithubData(parsed);
+                            closeModal('settingsModal');
+                            setGithubStatusMessage(`GitHubから ${state.animes.length}作品を復元しました。`, 'success');
+                            showToast(`GitHubから ${state.animes.length}作品を復元しました`);
+                            switchMainTab('archive');
+                        }
+                    );
+                    return true;
+                }
+                // 起動時の自動取り込み：この端末に未同期の編集がある場合は上書きしない
+                const lastHash = localStorage.getItem(STORAGE_KEY_GITHUB_LAST_HASH) || '';
+                if (lastHash && localHash !== lastHash && remoteHash !== lastHash) {
+                    showToast('GitHubとこの端末で内容が異なります。設定のGitHub同期から取り込みを確認してください');
+                    setGithubStatusMessage('GitHub側とこの端末側の両方が変更されています。取り込む場合は「GitHubから読み込んで戻す」を押してください（現在の端末の状態は自動バックアップに残ります）。', 'warn');
+                    return false;
+                }
+                applyGithubData(parsed);
+                showToast('GitHubから最新データを読み込みました');
+                return true;
+            } catch (err) {
+                if (manual) {
+                    setGithubStatusMessage(`GitHubからの読み込みに失敗しました（${err.message || '通信エラー'}）。ブラウザの保存データは変更されていません。`, 'error');
+                    showToast('GitHubからの読み込みに失敗しました（ブラウザ保存は維持）');
+                }
+                return false;
+            }
+        }
+
+        async function saveBackupToGithub() {
+            const btn = document.getElementById('githubSaveBtn');
+            const loadBtn = document.getElementById('githubLoadBtn');
+            if (btn) btn.disabled = true;
+            if (loadBtn) loadBtn.disabled = true;
+            setGithubStatusMessage('GitHubにデータを保存しています...', 'info');
+            await pushToGithub(true);
+            refreshGithubSettingsUI();
+            if (btn) btn.disabled = !getSavedGithubToken();
+            if (loadBtn) loadBtn.disabled = !getSavedGithubToken();
+        }
+
+        async function loadBackupFromGithub() {
+            const btn = document.getElementById('githubSaveBtn');
+            const loadBtn = document.getElementById('githubLoadBtn');
+            if (btn) btn.disabled = true;
+            if (loadBtn) loadBtn.disabled = true;
+            setGithubStatusMessage('GitHubからデータを読み込んでいます...', 'info');
+            await pullFromGithub({ manual: true });
+            refreshGithubSettingsUI();
+            if (btn) btn.disabled = !getSavedGithubToken();
+            if (loadBtn) loadBtn.disabled = !getSavedGithubToken();
         }
 
         /**
@@ -3306,6 +3617,48 @@
             });
             document.getElementById('neonSaveBtn').addEventListener('click', saveBackupToNeon);
             document.getElementById('neonLoadBtn').addEventListener('click', loadBackupFromNeon);
+
+            // GitHub同期：トークンの保存・削除・表示切替・保存／復元
+            document.getElementById('toggleGithubMaskBtn').addEventListener('click', () => {
+                const inp = document.getElementById('githubTokenInput');
+                const btn = document.getElementById('toggleGithubMaskBtn');
+                if (inp.type === 'password') {
+                    inp.type = 'text';
+                    btn.textContent = '隠す';
+                } else {
+                    inp.type = 'password';
+                    btn.textContent = '表示';
+                }
+            });
+            document.getElementById('saveGithubTokenBtn').addEventListener('click', () => {
+                const val = document.getElementById('githubTokenInput').value.trim();
+                if (!val) {
+                    setGithubStatusMessage('トークンを入力してください。', 'warn');
+                    return;
+                }
+                if (!/^(github_pat_|ghp_)/.test(val)) {
+                    setGithubStatusMessage('トークンの形式が違うようです（github_pat_ で始まるものを貼ってください）。', 'error');
+                    return;
+                }
+                try { localStorage.setItem(STORAGE_KEY_GITHUB_TOKEN, val); } catch (_) {}
+                try { localStorage.removeItem(STORAGE_KEY_GITHUB_LAST_HASH); } catch (_) {}
+                refreshGithubSettingsUI();
+                setGithubStatusMessage('トークンをこのブラウザ内に保存しました。GitHubの最新データを確認します。', 'success');
+                showToast('GitHubトークンを保存しました');
+                pullFromGithub({ manual: false });
+            });
+            document.getElementById('clearGithubTokenBtn').addEventListener('click', () => {
+                try {
+                    localStorage.removeItem(STORAGE_KEY_GITHUB_TOKEN);
+                    localStorage.removeItem(STORAGE_KEY_GITHUB_LAST_HASH);
+                } catch (_) {}
+                document.getElementById('githubTokenInput').value = '';
+                refreshGithubSettingsUI();
+                setGithubStatusMessage('トークンを削除しました。ブラウザの保存のみで動作します。', 'info');
+                showToast('GitHubトークンを削除しました');
+            });
+            document.getElementById('githubSaveBtn').addEventListener('click', saveBackupToGithub);
+            document.getElementById('githubLoadBtn').addEventListener('click', loadBackupFromGithub);
 
             document.getElementById('resetDataBtn').addEventListener('click', () => {
                 openConfirm('初期データへリセット', 'ブラウザ内の編集内容を破棄し、初期スライドデータに戻しますか？', () => {
@@ -3617,6 +3970,7 @@
             loadData();
             initEvents();
             switchMainTab('watching');
+            pullFromGithub({ manual: false });
         }
 
         if (document.readyState === 'loading') {

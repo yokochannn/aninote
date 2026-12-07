@@ -10,6 +10,9 @@
         const STORAGE_KEY_NEON_CONN = 'aninote_v3_neon_conn';
         const STORAGE_KEY_NEON_LAST_SYNC = 'aninote_v3_neon_last_sync';
         const STORAGE_KEY_AUTO_BACKUPS = 'aninote_v3_auto_backups';
+const STORAGE_KEY_GITHUB_TOKEN = 'aninote_v3_github_token';
+const STORAGE_KEY_GITHUB_LAST_SYNC = 'aninote_v3_github_last_sync';
+const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
         const MAX_AUTO_BACKUPS = 10;
 
         const GRADIENTS = [
