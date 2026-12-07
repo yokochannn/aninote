@@ -1026,7 +1026,13 @@
                 issues.push({ type: 'summary', text: '総評が未入力' });
             }
 
-            return { issues, needsComplete };
+            // 5. 完了扱いだが記録話数が全話数に届いていないか（完了でよいか判断用）
+            const completedShort = anime.status === 'completed' && totalEp > 0 && epCount < totalEp;
+            if (completedShort) {
+                issues.push({ type: 'statusShort', text: `完了扱いですが記録は${epCount}/${totalEp}話（あと${totalEp - epCount}話）` });
+            }
+
+            return { issues, needsComplete, needsRevert: completedShort };
         }
 
         function renderRecordCheck() {
@@ -1063,7 +1069,7 @@
             `;
 
             const listEl = section.querySelector('#recordCheckList');
-            flagged.forEach(({ anime, issues, needsComplete }) => {
+            flagged.forEach(({ anime, issues, needsComplete, needsRevert }) => {
                 const row = document.createElement('div');
                 row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10';
 
@@ -1081,9 +1087,24 @@
                             完了に変更
                         </button>
                     ` : ''}
+                    ${needsRevert ? `
+                        <button type="button" class="rc-revert-btn shrink-0 self-start sm:self-center px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-700 dark:text-sky-300 border border-sky-500/30 text-xs font-bold transition-colors">
+                            視聴中に戻す
+                        </button>
+                    ` : ''}
                 `;
 
                 row.querySelector('.rc-open-detail').addEventListener('click', () => openAnimeDetail(anime.id, 'archive'));
+                const revertBtn = row.querySelector('.rc-revert-btn');
+                if (revertBtn) {
+                    revertBtn.addEventListener('click', () => {
+                        anime.status = 'watching';
+                        saveData();
+                        updateNavBadges();
+                        renderArchiveView();
+                        showToast(`「${anime.title}」のステータスを視聴中に戻しました`);
+                    });
+                }
                 const completeBtn = row.querySelector('.rc-complete-btn');
                 if (completeBtn) {
                     completeBtn.addEventListener('click', () => {
