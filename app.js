@@ -1305,7 +1305,11 @@
             "BanG Dream! It's MyGO!!!!!": 'BanG Dream!',
             'BanG Dream! Ave Mujica': 'BanG Dream!',
             'ポケットモンスター めざせポケモンマスター': 'ポケットモンスター',
-            'ポケットモンスター リコとロイの旅立ち': 'ポケットモンスター'
+            'ポケットモンスター リコとロイの旅立ち': 'ポケットモンスター',
+            '呪術廻戦 懐玉・玉折／渋谷事変': '呪術廻戦',
+            '呪術廻戦 死滅回游 前編': '呪術廻戦',
+            'お隣の天使様にいつの間にか駄目人間にされていた件2': 'お隣の天使様にいつの間にか駄目人間にされていた件',
+            '俺だけレベルアップな件 Season 2 -Arise from the Shadow-': '俺だけレベルアップな件'
         };
 
         function deriveSeriesKey(title) {
@@ -1319,6 +1323,7 @@
             t = t.replace(/\s+\d+(st|nd|rd|th)\s+season\s*$/i, '');
             t = t.replace(/\s+season\s*\d+\s*$/i, '');
             t = t.replace(/\s+\d+期\s*$/, '');
+            t = t.replace(/\s+第\d+期\s*$/, '');
             t = t.replace(/[Ⅰ-Ⅹ]+(?=\s*～)/, '');
             t = t.replace(/！！$/, '！');
             t = t.replace(/\s+\d+\s*$/, '');

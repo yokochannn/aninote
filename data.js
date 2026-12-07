@@ -369,7 +369,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'koe_no_katachi',
-                title: '聲の形',
+                title: '映画 聲の形',
                 status: 'completed',
                 type: 'Movie',
                 source: 'アニメ感想 メモ用',
@@ -402,7 +402,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 tags: ['異世界', 'ループ', 'バトル'],
                 imageUrl: '',
                 officialUrl: '',
-                relations: [{ relationType: '前作', title: 'Re:ゼロから始める異世界生活 3rd Season' }],
+                relations: [{ relationType: '前作', title: 'Re:ゼロから始める異世界生活 3rd season' }],
                 summary: 'プレアデス監視塔編。暴食と記憶の回廊、スバルの死に戻り攻略の密度が凄まじい。',
                 yokota: createDefaultYokota(6, false),
                 episodes: [
@@ -1254,7 +1254,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'yamanosusume_s1',
-                title: 'ヤマノススメ（1期）',
+                title: 'ヤマノススメ',
                 status: 'completed',
                 type: 'TV',
                 source: '過去アニメNo.0',
@@ -1913,7 +1913,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'shoshimin_s2',
-                title: '小市民シリーズ 2期',
+                title: '小市民シリーズ 第2期',
                 status: 'completed',
                 type: 'TV',
                 source: '2025春アニメ',
@@ -2184,7 +2184,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'ore_dake_level_up_s2',
-                title: '俺だけレベルアップな件 Season2',
+                title: '俺だけレベルアップな件 Season 2 -Arise from the Shadow-',
                 status: 'watching',
                 type: 'TV',
                 source: '2025冬アニメ part1',
@@ -2311,7 +2311,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'rezero_s3',
-                title: 'Re:ゼロから始める異世界生活 3rd Season',
+                title: 'Re:ゼロから始める異世界生活 3rd season',
                 status: 'completed',
                 type: 'TV',
                 source: '2025冬アニメpart2',
@@ -2972,7 +2972,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 tags: ['アクション', 'バトル', '俺TUEEE', '作画'],
                 imageUrl: '',
                 officialUrl: '',
-                relations: [{ relationType: '続編', title: '俺だけレベルアップな件 Season2' }],
+                relations: [{ relationType: '続編', title: '俺だけレベルアップな件 Season 2 -Arise from the Shadow-' }],
                 summary: 'グループ共同評価 Score 66.89 / Tier B。序盤の絶望感（2話：6点）とA-1 Picturesの圧倒的な戦闘作画（9話：6点・11話）、突き抜けたイキリ無双と中二病全開の「起きろ」で2期も観たくなるエンタメ作。',
                 yokota: createDefaultYokota(6, false),
                 episodes: [
@@ -3212,7 +3212,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'jujutsu_s2',
-                title: '呪術廻戦 2期',
+                title: '呪術廻戦 懐玉・玉折／渋谷事変',
                 status: 'watching',
                 type: 'TV',
                 source: '2023夏アニメ',
@@ -3488,7 +3488,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'iseleve',
-                title: '異世界でチート能力を手にした俺は、現実世界をも無双する',
+                title: '異世界でチート能力を手にした俺は、現実世界をも無双する 〜レベルアップは人生を変えた〜',
                 status: 'completed',
                 type: 'TV',
                 source: '2023春アニメpart1',
@@ -4674,7 +4674,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'otonari_tenshi_s2',
-                title: 'お隣の天使様にいつの間にか駄目人間にされていた件 2期',
+                title: 'お隣の天使様にいつの間にか駄目人間にされていた件2',
                 status: 'watching',
                 type: 'TV',
                 source: 'アニメ感想 ドキュメント',
@@ -4720,7 +4720,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'jujutsu_s3',
-                title: '呪術廻戦 3期',
+                title: '呪術廻戦 死滅回游 前編',
                 status: 'watching',
                 type: 'TV',
                 source: 'アニメ感想 ドキュメント',
@@ -4732,7 +4732,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 tags: ['アクション', 'バトル', 'ジャンプ'],
                 imageUrl: '',
                 officialUrl: '',
-                relations: [{ relationType: '前作', title: '呪術廻戦 2期' }],
+                relations: [{ relationType: '前作', title: '呪術廻戦 懐玉・玉折／渋谷事変' }],
                 summary: '劇場先行視聴。作画・背景ともにやりたい放題の圧倒的映像。（1話記録）',
                 yokota: createDefaultYokota(6, false),
                 episodes: [
@@ -4771,7 +4771,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'kisekoi_s2',
-                title: 'その着せ替え人形は恋をする 2期',
+                title: 'その着せ替え人形は恋をする Season 2',
                 status: 'completed',
                 type: 'TV',
                 source: 'アニメ感想 まとめ',
@@ -4911,7 +4911,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 tags: ['異世界', 'ループ', 'バトル', '愛'],
                 imageUrl: '',
                 officialUrl: '',
-                relations: [{ relationType: '続編', title: 'Re:ゼロから始める異世界生活 3rd Season' }],
+                relations: [{ relationType: '続編', title: 'Re:ゼロから始める異世界生活 3rd season' }],
                 summary: '聖域編後半（42〜50話）。パンドラの異次元さや、ロズワールとスバルの「人の弱さ vs 強さ」の信念対立を高評価。特に48話のガーフィール vs エルザ、ラム vs ロズワールの「愛に狂う」対立構図とラムの唯一無二の愛の形に8点★神回。',
                 yokota: createDefaultYokota(6, false),
                 episodes: [
