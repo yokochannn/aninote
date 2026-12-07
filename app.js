@@ -234,6 +234,7 @@
                 watchedAt: item.watchedAt || '',
                 tags: Array.isArray(item.tags) ? item.tags : [],
                 imageUrl: item.imageUrl || '',
+                bannerImage: item.bannerImage || '',
                 officialUrl: item.officialUrl || '',
                 relations: Array.isArray(item.relations) ? item.relations : [],
                 summary: item.summary || '',
@@ -542,6 +543,7 @@
             return {
                 title: (media.title && (media.title.native || media.title.romaji)) || '',
                 imageUrl,
+                bannerImage: media.bannerImage || '',
                 officialUrl,
                 siteUrl: media.siteUrl || '',
                 episodes: media.episodes || '',
@@ -573,6 +575,7 @@
                             studios(isMain: true) { nodes { name } }
                             relations { edges { relationType node { type title { native romaji } } } }
                             coverImage { extraLarge large }
+                            bannerImage
                             externalLinks { url site type }
                         }
                     }
@@ -628,6 +631,7 @@
                 siteUrl
                 studios(isMain: true) { nodes { name } }
                 coverImage { extraLarge large }
+                bannerImage
                 externalLinks { url site type }
             `;
 
@@ -743,7 +747,10 @@
         }
 
         async function bulkFetchMissingMedia() {
-            const targets = state.animes.filter(a => !isValidHttpUrl(a.imageUrl) || !a.studio || !isValidHttpUrl(a.officialUrl));
+            let mediaTried = [];
+            try { mediaTried = JSON.parse(localStorage.getItem('aninote_v3_media_tried') || '[]'); } catch (_) {}
+            const triedSet = new Set(mediaTried);
+            const targets = state.animes.filter(a => !isValidHttpUrl(a.imageUrl) || !a.studio || !isValidHttpUrl(a.officialUrl) || (!a.bannerImage && !triedSet.has(a.id)));
             if (targets.length === 0) {
                 showToast('すべての作品に画像・スタジオ情報が登録済みです');
                 return;
@@ -765,6 +772,8 @@
                         if (!isValidHttpUrl(anime.officialUrl) && info.officialUrl) { anime.officialUrl = info.officialUrl; changed = true; }
                         if (!anime.studio && info.studio) { anime.studio = info.studio; changed = true; }
                         if (!anime.totalEpisodes && info.episodes) { anime.totalEpisodes = info.episodes; changed = true; }
+                        if (!anime.bannerImage && info.bannerImage) { anime.bannerImage = info.bannerImage; changed = true; }
+                        if (!anime.bannerImage && !triedSet.has(anime.id)) { triedSet.add(anime.id); try { localStorage.setItem('aninote_v3_media_tried', JSON.stringify([...triedSet])); } catch (_) {} }
                         if ((!anime.relations || anime.relations.length === 0) && info.relations.length > 0) { anime.relations = info.relations; changed = true; }
                         if (changed) {
                             updated++;
@@ -772,12 +781,18 @@
                         }
                     }
                 } catch (_) {}
-                await new Promise(r => setTimeout(r, 380));
+                await new Promise(r => setTimeout(r, 700));
             }
             btn.disabled = false;
             label.textContent = '画像・スタジオを一括取得';
             renderCurrentView();
-            showToast(`${updated}作品のキービジュアル・スタジオ情報を更新しました`);
+            if (updated > 0) {
+                // 取得した情報をその場でGitHubへ即時保存し、再読み込み後も残るようにする
+                try { await pushToGithub(false); } catch (_) {}
+                showToast(`${updated}作品のキービジュアル・スタジオ情報を更新し、保存しました`);
+            } else {
+                showToast('新しい情報は取得できませんでした');
+            }
         }
 
         /**
@@ -2174,7 +2189,9 @@
             heroBanner.className = `relative overflow-hidden p-5 sm:p-8 bg-gradient-to-r ${getGradient(anime.title)} text-white`;
 
             if (isValidHttpUrl(anime.imageUrl)) {
-                bgImg.src = anime.imageUrl;
+                const hasBanner = isValidHttpUrl(anime.bannerImage);
+                bgImg.src = hasBanner ? anime.bannerImage : anime.imageUrl;
+                bgImg.style.objectPosition = hasBanner ? 'center' : 'center 25%';
                 bgImg.classList.remove('hidden');
                 overlay.classList.remove('hidden');
                 posterImg.src = anime.imageUrl;
