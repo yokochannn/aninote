@@ -1220,7 +1220,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'mushoku_s2',
-                title: '無職転生Ⅱ ～異世界行ったら本気だす～（1クール目）',
+                title: '無職転生Ⅱ ～異世界行ったら本気だす～',
                 status: 'completed',
                 type: 'TV',
                 source: 'アニメ感想 No.01~10',
@@ -2865,7 +2865,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'mushoku_s2_cour2',
-                title: '無職転生Ⅱ ～異世界行ったら本気だす～（2クール目）',
+                title: '無職転生Ⅱ ～異世界行ったら本気だす～',
                 status: 'completed',
                 type: 'TV',
                 source: '2024春アニメpart2',
@@ -2877,7 +2877,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 tags: ['異世界', 'ファンタジー', '家族', '名作'],
                 imageUrl: '',
                 officialUrl: '',
-                relations: [{ relationType: '前作', title: '無職転生Ⅱ ～異世界行ったら本気だす～（1クール目）' }, { relationType: '続編', title: '無職転生Ⅲ ～異世界行ったら本気だす～' }],
+                relations: [{ relationType: '前作', title: '無職転生Ⅱ ～異世界行ったら本気だす～' }, { relationType: '続編', title: '無職転生Ⅲ ～異世界行ったら本気だす～' }],
                 summary: 'グループ共同評価 Score 82.94 / Tier S（Best Episode: 10話）。2話の披露宴での仲間たちの信念と覚悟（7点）、ナナホシ・ノルン回の丁寧な掘り下げ、10話のパウロの死と無音演出に涙が止まらず（7点）、11〜12話の重みあるセリフとノルンの感情爆発（各7点）まで圧巻の2クール目。',
                 yokota: createDefaultYokota(6, false),
                 episodes: [

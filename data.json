@@ -4997,7 +4997,7 @@
   },
   {
     "id": "mushoku_s2",
-    "title": "無職転生Ⅱ ～異世界行ったら本気だす～（1クール目）",
+    "title": "無職転生Ⅱ ～異世界行ったら本気だす～",
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想 No.01~10",
@@ -11489,7 +11489,7 @@
   },
   {
     "id": "mushoku_s2_cour2",
-    "title": "無職転生Ⅱ ～異世界行ったら本気だす～（2クール目）",
+    "title": "無職転生Ⅱ ～異世界行ったら本気だす～",
     "status": "completed",
     "type": "TV",
     "source": "2024春アニメpart2",
@@ -11511,7 +11511,7 @@
     "relations": [
       {
         "relationType": "前作",
-        "title": "無職転生Ⅱ ～異世界行ったら本気だす～（1クール目）"
+        "title": "無職転生Ⅱ ～異世界行ったら本気だす～"
       },
       {
         "relationType": "続編",
