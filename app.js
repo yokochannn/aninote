@@ -3959,6 +3959,7 @@
                         if (!isValidHttpUrl(anime.officialUrl) && info.officialUrl) anime.officialUrl = info.officialUrl;
                         if (!anime.studio && info.studio) anime.studio = info.studio;
                         if (!anime.totalEpisodes && info.episodes) anime.totalEpisodes = info.episodes;
+                        if (!anime.bannerImage && info.bannerImage) anime.bannerImage = info.bannerImage;
                         if ((!anime.relations || anime.relations.length === 0) && info.relations.length > 0) anime.relations = info.relations;
                         saveData();
                         renderDetailView();
