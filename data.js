@@ -1305,7 +1305,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'yusha_yamemasu',
-                title: '勇者、辞めます',
+                title: '勇者、辞めます', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '過去アニメNo.0',
@@ -1326,7 +1326,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'k_on_s1',
-                title: 'けいおん！',
+                title: 'けいおん！', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '過去アニメNo.0',
@@ -1359,7 +1359,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'k_on_s2',
-                title: 'けいおん！！',
+                title: 'けいおん！！', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '過去アニメNo.0',
@@ -1697,7 +1697,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'eupho_chikai',
-                title: '劇場版 響け！ユーフォニアム ～誓いのフィナーレ～',
+                title: '劇場版 響け！ユーフォニアム ～誓いのフィナーレ～', scoreScale: 5,
                 status: 'completed',
                 type: 'Movie',
                 source: '映画感想',
@@ -1718,7 +1718,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'liz_and_blue_bird',
-                title: 'リズと青い鳥',
+                title: 'リズと青い鳥', scoreScale: 5,
                 status: 'completed',
                 type: 'Movie',
                 source: '映画感想',
@@ -4225,7 +4225,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'isekai_meikyuu',
-                title: '異世界迷宮でハーレムを',
+                title: '異世界迷宮でハーレムを', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '2022夏アニメ',
@@ -4260,7 +4260,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'lycoris_recoil',
-                title: 'リコリス・リコイル',
+                title: 'リコリス・リコイル', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '2022夏アニメ',
@@ -4296,7 +4296,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'engage_kiss',
-                title: 'Engage Kiss',
+                title: 'Engage Kiss', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '2022夏アニメ',
@@ -4332,7 +4332,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'youzitsu_s2',
-                title: 'ようこそ実力至上主義の教室へ 2nd Season',
+                title: 'ようこそ実力至上主義の教室へ 2nd Season', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '2022夏アニメ',
@@ -4368,7 +4368,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
             },
             {
                 id: 'tsurekano',
-                title: '継母の連れ子が元カノだった',
+                title: '継母の連れ子が元カノだった', scoreScale: 5,
                 status: 'completed',
                 type: 'TV',
                 source: '2022夏アニメ',
