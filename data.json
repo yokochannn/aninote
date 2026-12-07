@@ -7,6 +7,8 @@
     "source": "アニメ感想 まとめ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "J.C.STAFF",
     "broadcastYear": 2008,
@@ -18,9 +20,22 @@
       "学園",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg",
+    "officialUrl": "http://www.tv-tokyo.co.jp/anime/toradora/",
+    "relations": [
+      {
+        "relationType": "外伝",
+        "title": "とらドラ! SOS!"
+      },
+      {
+        "relationType": "外伝",
+        "title": "とらドラ！ 弁当の極意"
+      },
+      {
+        "relationType": "外伝",
+        "title": "とらどら！亜美モノマネ１５０連発！！"
+      }
+    ],
     "summary": "コメディとシリアスの緩急、モノローグに頼らず行動とセリフで見せる表現力が圧巻。23話の櫛枝の「嘘つき」と大河の叫び、24〜25話の親・家族との向き合い方、1話への見事な回収に「ここまで大きく深く強いテーマだとは思わなかった」と非常に高い満足度。",
     "yokota": {
       "scored": true,
@@ -281,6 +296,8 @@
     "source": "アニメ感想 まとめ / No.61~70",
     "slideScore": 79.58,
     "slideTier": "A+",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "J.C.STAFF",
     "broadcastYear": 2024,
@@ -292,9 +309,14 @@
       "部活",
       "熱い"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158559-yCnnnedsSCie.jpg",
+    "officialUrl": "https://ririsa-official.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "2.5次元の誘惑 第2期"
+      }
+    ],
     "summary": "オタク、コスプレ、恋愛を通して優しい世界を作るために必要なことを学べるアニメ。圧倒的なセリフ量と声優陣（特に榎木淳弥さん）の説得力、多様性を受け入れつつ普遍的な「好き」の熱量を描く構成が素晴らしい。",
     "yokota": {
       "scored": true,
@@ -696,6 +718,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "",
     "broadcastYear": 2026,
@@ -798,6 +822,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "キネマシトラス",
     "broadcastYear": 2018,
@@ -809,8 +835,8 @@
       "オリジナル",
       "メタ構造"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113024-OdzOh0OKFPTN.png",
+    "officialUrl": "https://cinema.revuestarlight.com/",
     "relations": [
       {
         "relationType": "続編",
@@ -904,6 +930,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "キネマシトラス",
     "broadcastYear": 2021,
@@ -914,8 +942,8 @@
       "ミュージカル",
       "傑作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113024-OdzOh0OKFPTN.png",
+    "officialUrl": "https://cinema.revuestarlight.com/",
     "relations": [
       {
         "relationType": "前作",
@@ -964,6 +992,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "キネマシトラス",
     "broadcastYear": 2026,
@@ -974,8 +1004,8 @@
       "ファンタジー",
       "愛"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177637-dZ8hF93HzstV.jpg",
+    "officialUrl": "https://goodbyelara.com/",
     "relations": [],
     "summary": "キネマシトラス15周年オリジナル。古典『人魚姫』の再解釈×2026年滋賀。セル画の温かみと現代的な「本当の愛」の再定義、魔女グレイスとララの対比、そして最終話の「愛のためではなく居たいと思える世界にいるために生きる」という着地が強く響いた。",
     "yokota": {
@@ -1064,6 +1094,8 @@
     "source": "アニメ感想 メモ用 / 作品別スライド",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "A-1 Pictures",
     "broadcastYear": 2016,
@@ -1075,9 +1107,14 @@
       "人間関係",
       "水彩"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21428-dFVIHeZ8McBe.jpg",
+    "officialUrl": "http://grimgar.com/",
+    "relations": [
+      {
+        "relationType": "外伝",
+        "title": "灰と幻想のグリムガル OVA2.5"
+      }
+    ],
     "summary": "特別な力を持たない「等身大の異世界転移もの」。パーティ外の要素を削ぎ落とし、不器用な人間関係・マナトの死の乗り越え方・英雄じゃない人間にも生があるというシビアな現実を水彩画調の背景美術と共に丁寧に描いた作品。",
     "yokota": {
       "scored": true,
@@ -1219,6 +1256,8 @@
     "source": "アニメ感想 まとめ / 共有スライド",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "TROYCA",
     "broadcastYear": 2018,
@@ -1230,8 +1269,8 @@
       "演出",
       "心理"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx101573-Gql3Q3UX1jcu.jpg",
+    "officialUrl": "http://yagakimi.com/",
     "relations": [],
     "summary": "コンセプトは「受容」。演出・モノローグのセリフ・サブタイトル・佐伯沙弥香のキャラクターと情報開示のステップが高評価。一方でキャラクターへの共感の難しさや感情的ピークのないキス表現にはやや苦しんだ。",
     "yokota": {
@@ -1384,6 +1423,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "京都アニメーション",
     "broadcastYear": 2016,
@@ -1439,6 +1480,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 16,
     "studio": "WHITE FOX",
     "broadcastYear": 2026,
@@ -1449,8 +1492,8 @@
       "ループ",
       "バトル"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189046-yaHWtS5FII46.jpg",
+    "officialUrl": "http://re-zero-anime.jp/tv/",
     "relations": [
       {
         "relationType": "前作",
@@ -1562,6 +1605,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "スタジオバインド",
     "broadcastYear": 2026,
@@ -1572,8 +1617,8 @@
       "ファンタジー",
       "家族"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178789-hNXjKFzUq7mk.jpg",
+    "officialUrl": "https://mushokutensei.jp/",
     "relations": [
       {
         "relationType": "前作",
@@ -1703,6 +1748,8 @@
     "source": "アニメ感想 メモ用",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 11,
     "studio": "タツノコプロ",
     "broadcastYear": 2014,
@@ -1713,8 +1760,8 @@
       "サスペンス",
       "社会派"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20513-pVQqYhMwBGoh.jpg",
+    "officialUrl": "http://psycho-pass.com/",
     "relations": [
       {
         "relationType": "前作",
@@ -1791,6 +1838,8 @@
     "source": "アニメ感想No.71~80",
     "slideScore": 87.05,
     "slideTier": "S+",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 6,
     "studio": "ENISHIYA",
     "broadcastYear": 2025,
@@ -1802,8 +1851,8 @@
       "タイムリープ",
       "問題作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185407-7uzY4fA3hokP.jpg",
+    "officialUrl": "https://www.tbs.co.jp/anime/takopi_project/",
     "relations": [],
     "summary": "グループ共同評価 Score 87.05 / Tier S+（Best Episode: 5話）。横田視聴済み（個別メモ未記入・他メンバーの感想および古川担当総評を収録）。",
     "yokota": {
@@ -1964,6 +2013,8 @@
     "source": "アニメ感想No.71~80",
     "slideScore": 84.9,
     "slideTier": "S",
+    "manualTotal": 85.63,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "ENGI",
     "broadcastYear": 2025,
@@ -1975,9 +2026,14 @@
       "師弟",
       "成長"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx165171-an9pyRXwVxJS.jpg",
+    "officialUrl": "https://medalist-pr.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "メダリスト 第2期"
+      }
+    ],
     "summary": "グループ共同評価 Score 84.90 / Tier S（Best Episode: 4話）。いのりの現実を受け入れた上での強い覚悟と目まぐるしい成長、そして対等に向き合い二人三脚で歩む司コーチとの関係性が圧巻。4話の初大会（8点）と13話の6級合格まで一貫して高い熱量。",
     "yokota": {
       "scored": false,
@@ -2315,8 +2371,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 85.63
+    ]
   },
   {
     "id": "ruri_no_houseki",
@@ -2326,6 +2381,8 @@
     "source": "アニメ感想No.71~80",
     "slideScore": 84.54,
     "slideTier": "S",
+    "manualTotal": 83.23,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "スタジオバインド",
     "broadcastYear": 2025,
@@ -2337,8 +2394,8 @@
       "日常",
       "成長"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180929-ytdzqbrOhots.jpg",
+    "officialUrl": "https://rurinohouseki.com",
     "relations": [],
     "summary": "グループ共同評価 Score 84.54 / Tier S（Best Episode: 7話）。鉱物採取を通して「見えているものを通して見えていないものを見る」「採取・観察・検証のサイクル」「好きを突き詰める探究心」という学問・研究の本質を丁寧に描いた傑作。（スライドから1〜11話を取り込み）",
     "yokota": {
@@ -2535,8 +2592,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 83.23
+    ]
   },
   {
     "id": "bang_dream_mygo",
@@ -2546,6 +2602,8 @@
     "source": "アニメ感想No.61~70",
     "slideScore": 78.34,
     "slideTier": "A+",
+    "manualTotal": 77.32,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "サンジゲン",
     "broadcastYear": 2023,
@@ -2557,9 +2615,22 @@
       "人間関係",
       "群像劇"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163571-Atkvuzh1A1Ip.png",
+    "officialUrl": "https://anime.bang-dream.com/mygo",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "BanG Dream! ぽっぴん'どりーむ!"
+      },
+      {
+        "relationType": "続編",
+        "title": "BanG Dream! Ave Mujica"
+      },
+      {
+        "relationType": "外伝",
+        "title": "MyGO!!!!!メンバーの日常"
+      }
+    ],
     "summary": "グループ共同評価 Score 78.34 / Tier A+（Best Episode: 7話）。序盤のギスギスしたバンド解散・再結成の泥沼から、7話のフル尺ライブと春日影の衝撃、10話の燈の凄まじい行動力と詩による引き寄せまで強烈な人間ドラマ。（スライドから1〜11話を取り込み）",
     "yokota": {
       "scored": false,
@@ -2845,8 +2916,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 77.32
+    ]
   },
   {
     "id": "mahoaku",
@@ -2856,6 +2926,8 @@
     "source": "アニメ感想No.51~60",
     "slideScore": 65.41,
     "slideTier": "B",
+    "manualTotal": 66.19,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "ボンズ",
     "broadcastYear": 2024,
@@ -2867,8 +2939,8 @@
       "15分アニメ",
       "魔法少女"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170938-kkeDCKGSUNaV.jpg",
+    "officialUrl": "https://mahoaku-anime.com/",
     "relations": [],
     "summary": "【総評（担当：横田）】2人だけのやさしさに包まれるラブコメ／15分アニメの観やすさは異常。ロミジュリ設定だが引き離す障壁はない甘ふわラブコメでとても癒された。冷酷なはずの参謀ミラと不憫で天然な魔法少女・白夜のギャップ、ボンズの淡い作画タッチ、そして日常甘々ラブコメに完璧に噛み合った15分尺により「もうこれぐらいでいいんだよ」と満足感を与えてくれる作品。（グループScore 65.41 / Tier B）",
     "yokota": {
@@ -3158,8 +3230,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 66.19
+    ]
   },
   {
     "id": "makeine",
@@ -3169,6 +3240,8 @@
     "source": "アニメ感想No.41~50",
     "slideScore": 80.13,
     "slideTier": "S",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "A-1 Pictures",
     "broadcastYear": 2024,
@@ -3180,9 +3253,14 @@
       "学園",
       "作画"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171457-nmMIk0gNiWsm.jpg",
+    "officialUrl": "https://makeine-anime.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "負けヒロインが多すぎる！第2期"
+      }
+    ],
     "summary": "横田式総合スコア 80.81点（Tier S / 各話 40.47点 + 全体 40.34点）。作画9・演出9・声優10という圧倒的なキャラクター表現とアニメーションの完成度が高く評価された作品。（スライドの採点表から1〜12話点数と17項目スコアを取り込み）",
     "yokota": {
       "scored": true,
@@ -3481,6 +3559,8 @@
     "source": "アニメ感想No.31~40",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 87.08,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "Lerche",
     "broadcastYear": 2023,
@@ -3492,8 +3572,8 @@
       "成長",
       "熱い"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx157765-eHNYfzjXfJiG.png",
+    "officialUrl": "https://world-dai-star.com/anime",
     "relations": [],
     "summary": "グループ共同評価 Score 87.40 / Tier S+（Best Episode: 12話）。舞台での圧倒的な演技描写と「センス」の設定が見事に噛み合った傑作。11話で静香の暗部を受け入れるここなの覚醒、12話「オペラ座の怪人」での2人の約束の結実まで8点連続の圧巻の締めくくり。",
     "yokota": {
@@ -3659,8 +3739,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 87.08
+    ]
   },
   {
     "id": "yorukura",
@@ -3670,6 +3749,8 @@
     "source": "アニメ感想No.31~40",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 70.87,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "動画工房",
     "broadcastYear": 2024,
@@ -3681,8 +3762,8 @@
       "創作",
       "音楽"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163078-akhThKoWpWOb.jpg",
+    "officialUrl": "https://yorukura-anime.com/",
     "relations": [],
     "summary": "グループ共同評価 Score 78.05 / Tier A+。渋谷を舞台に匿名クリエイターグループ「JELEE」の4人がそれぞれの生きづらさと向き合うオリジナルアニメ。序盤〜中盤の各メンバー掘り下げや光の演出・毎回新曲EDの熱量が高評価。一方で終盤はテーマの詰め込みとまひるへの共感の難しさに疑問も残った。",
     "yokota": {
@@ -3858,8 +3939,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 70.87
+    ]
   },
   {
     "id": "girls_band_cry",
@@ -3869,6 +3949,8 @@
     "source": "アニメ感想No.31~40",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 88.47,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "東映アニメーション",
     "broadcastYear": 2024,
@@ -3880,9 +3962,14 @@
       "オリジナル",
       "ロック"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx164212-eKh15LQxkTEx.jpg",
+    "officialUrl": "https://girls-band-cry.com/tv/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "ガールズバンドクライ THE MOVIE"
+      }
+    ],
     "summary": "グループ共同評価 Score 85.55 / Tier S+（Best Episode: 8話）。「正しさを押し付ける世の中は間違っている」をテーマに、破天荒でめんどくさいが今を全力で生きる主人公・井芹仁菜とトゲナシトゲアリの正面衝突を描くロックな名作。（スライドから1〜5話の横田感想を取り込み）",
     "yokota": {
       "scored": false,
@@ -4061,8 +4148,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 88.47
+    ]
   },
   {
     "id": "frieren",
@@ -4072,6 +4158,8 @@
     "source": "アニメ感想 No.21~30",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 69.02,
+    "scoreScale": 7,
     "totalEpisodes": 28,
     "studio": "マッドハウス",
     "broadcastYear": 2023,
@@ -4083,9 +4171,22 @@
       "魔法",
       "ドラマ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+    "officialUrl": "https://frieren-anime.jp/",
+    "relations": [
+      {
+        "relationType": "外伝",
+        "title": "葬送のフリーレン ～●●の魔法～"
+      },
+      {
+        "relationType": "続編",
+        "title": "葬送のフリーレン 第2期"
+      },
+      {
+        "relationType": "外伝",
+        "title": "葬送のフリーレン ～●●の魔法～ 2クール"
+      }
+    ],
     "summary": "グループ共同評価 Score 71.06 / Tier A（Best Episode: 27話）。作画・戦闘シーンのクオリティや27話のゼーリエとの対比・ヒンメルとの出会いの説得力（7点）は高く評価。一方で序盤〜中盤は過去回想の多さや緊迫感の薄さにやや辛口な評価となった。",
     "yokota": {
       "scored": false,
@@ -4459,8 +4560,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 69.02
+    ]
   },
   {
     "id": "gundam_seed_freedom",
@@ -4470,6 +4570,8 @@
     "source": "アニメ感想 No.11~20",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 85.48,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "サンライズ",
     "broadcastYear": 2024,
@@ -4481,9 +4583,14 @@
       "バトル",
       "お祭り"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx134761-UCVG3V6t6gJq.jpg",
+    "officialUrl": "https://www.gundam-seed.net/freedom/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "機動戦士ガンダムSEED FREEDOM ZERO"
+      }
+    ],
     "summary": "グループ共同評価 Score 85.09 / Tier S+。TVアニメ未視聴でも劇場での映像と音の表現、勢いの展開とキャラの濃ゆさ強さに圧倒されて大満足。全編通してセリフがバチバチに決まっており、キラとアスランの殴り合い、ストレートに愛を伝える漢気、後半の笑いどころ満載のドッキング戦闘まで最高のエンタメだった。",
     "yokota": {
       "scored": false,
@@ -4522,8 +4629,7 @@
         "summary": "2時間に密度高く詰め込まれた娯楽色満載の快作。「必要だから愛するのではなく、愛しているから必要」というテーマを強引なほど貫き通し、TVアニメの不満点を見事に解決した歴代トップクラスのアニメ映画。",
         "episodes": []
       }
-    ],
-    "manualTotal": 85.48
+    ]
   },
   {
     "id": "hoshikuzu_telepath",
@@ -4533,6 +4639,8 @@
     "source": "アニメ感想 No.11~20",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 80.8,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "Studio五組",
     "broadcastYear": 2023,
@@ -4544,8 +4652,8 @@
       "部活",
       "成長"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155419-tPkRvXYb9ffC.png",
+    "officialUrl": "https://hoshitele-anime.com/",
     "relations": [],
     "summary": "グループ共同評価 Score 85.22 / Tier S+（Best Episode: 9話）。きらら成分満載の平和さがありながら、海果・瞬・遥乃・ユウそれぞれが一歩一歩成長し、人間味ある対立と仲直りを丁寧に描き切った質アニメ。9話の再起と特殊EDが特に印象的。",
     "yokota": {
@@ -4698,8 +4806,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 80.8
+    ]
   },
   {
     "id": "gundam_witch",
@@ -4709,6 +4816,8 @@
     "source": "アニメ感想 No.01~10",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 73.93,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "サンライズ",
     "broadcastYear": 2022,
@@ -4720,9 +4829,22 @@
       "学園",
       "百合"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx139274-0NJTOKWHdDew.png",
+    "officialUrl": "https://g-witch.net/",
+    "relations": [
+      {
+        "relationType": "本編",
+        "title": "機動戦士ガンダム"
+      },
+      {
+        "relationType": "前作",
+        "title": "機動戦士ガンダム 水星の魔女 PROLOGUE"
+      },
+      {
+        "relationType": "続編",
+        "title": "機動戦士ガンダム 水星の魔女 Season2"
+      }
+    ],
     "summary": "グループ共同評価 Score 72.49 / Tier A（Best Episode: 23話）。1クール目（旧5点満点基準）は決闘の茶番感やスレッタの幼さに苦しみつつも12話の怒涛の畳み込みに圧倒された。2クール目（7点満点基準）はエアリアルの真相やグエルとの再戦（14話・17話：7点）で緊迫感が増し、リアタイの熱量もあって楽しく完走。",
     "yokota": {
       "scored": false,
@@ -5003,8 +5125,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 73.93
+    ]
   },
   {
     "id": "mushoku_s2",
@@ -5014,6 +5135,8 @@
     "source": "アニメ感想 No.01~10",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 84.26,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "スタジオバインド",
     "broadcastYear": 2023,
@@ -5025,8 +5148,8 @@
       "学園",
       "恋愛"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146065-IjirxRK26O03.png",
+    "officialUrl": "https://mushokutensei.jp/",
     "relations": [
       {
         "relationType": "続編",
@@ -5111,8 +5234,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 84.26
+    ]
   },
   {
     "id": "yamanosusume_s1",
@@ -5122,6 +5244,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "エイトビット",
     "broadcastYear": 2013,
@@ -5133,9 +5257,18 @@
       "5分アニメ",
       "友情"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx14355-ZsPYtTYa1b4v.jpg",
+    "officialUrl": "http://www.yamanosusume.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "ヤマノススメ セカンドシーズン"
+      },
+      {
+        "relationType": "外伝",
+        "title": "ヤマノススメ 壁って怖くないの？"
+      }
+    ],
     "summary": "5分アニメとして高評価。最終回のあおいちゃんのモノローグ「今見えないものでも挑戦すれば見えるようになる、これから始まる」という前向きな締めが良かった。11話でひなたのおせっかいの思いも言葉にされ、5分アニメなのにちゃんと時間が進んで関係が繋がり増えている感じが良かった。",
     "yokota": {
       "scored": false,
@@ -5178,6 +5311,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "GONZO",
     "broadcastYear": 2009,
@@ -5188,9 +5323,26 @@
       "スポ根",
       "百合"
     ],
-    "imageUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx5671-XVYut4FxhrLQ.png",
     "officialUrl": "",
-    "relations": [],
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "咲-Saki-全国編"
+      },
+      {
+        "relationType": "外伝",
+        "title": "咲-Saki- ピクチャードラマ"
+      },
+      {
+        "relationType": "外伝",
+        "title": "咲-Saki-阿知賀編 episode of side-A"
+      },
+      {
+        "relationType": "外伝",
+        "title": "咲日和 Animation"
+      }
+    ],
     "summary": "麻雀の知識がなくても面白い。会話のテンポ感、スポ根感と百合感のバランス、演出のキレが好印象。（1話記録）",
     "yokota": {
       "scored": false,
@@ -5247,6 +5399,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 12,
     "studio": "EMTスクエアード",
     "broadcastYear": 2022,
@@ -5257,9 +5411,14 @@
       "お仕事",
       "完結"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140457-iC0heNEKV9q1.jpg",
+    "officialUrl": "https://yuuyame.com/",
+    "relations": [
+      {
+        "relationType": "外伝",
+        "title": "勇者、辞めます 研修旅行は目的を見失うな"
+      }
+    ],
     "summary": "最終点数 67点 / 評価 B（BEST EPISODE: 8話）。7話までは普通の魔王軍お仕事アニメだったが、8話以降に勇者の過去と本当の目的が明かされてから急におもしろくなった。一番のキャラは8話のインプ族。アニメでしっかり完結している点と前後半EDの良さも高評価。",
     "yokota": {
       "scored": false,
@@ -5293,8 +5452,7 @@
         "author": "横田"
       }
     ],
-    "otherReviews": [],
-    "scoreScale": 5
+    "otherReviews": []
   },
   {
     "id": "k_on_s1",
@@ -5304,6 +5462,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 14,
     "studio": "京都アニメーション",
     "broadcastYear": 2009,
@@ -5316,8 +5476,8 @@
       "部活",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7791-4tnomla2mMDp.png",
+    "officialUrl": "https://www.tbs.co.jp/anime/k-on/",
     "relations": [
       {
         "relationType": "続編",
@@ -5466,8 +5626,7 @@
         "isBest": false
       }
     ],
-    "otherReviews": [],
-    "scoreScale": 5
+    "otherReviews": []
   },
   {
     "id": "k_on_s2",
@@ -5477,6 +5636,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 24,
     "studio": "京都アニメーション",
     "broadcastYear": 2010,
@@ -5735,8 +5896,7 @@
         "author": "横田"
       }
     ],
-    "otherReviews": [],
-    "scoreScale": 5
+    "otherReviews": []
   },
   {
     "id": "tsurune",
@@ -5746,6 +5906,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "京都アニメーション",
     "broadcastYear": 2018,
@@ -5792,6 +5954,8 @@
     "source": "過去アニメNo.0",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "スタジオディーン",
     "broadcastYear": 2007,
@@ -6055,6 +6219,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "Production I.G",
     "broadcastYear": 2024,
@@ -6111,6 +6277,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "TRIGGER",
     "broadcastYear": 2023,
@@ -6174,6 +6342,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "NUT",
     "broadcastYear": 2023,
@@ -6230,6 +6400,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "東映アニメーション",
     "broadcastYear": 2022,
@@ -6286,6 +6458,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "A-1 Pictures",
     "broadcastYear": 2022,
@@ -6341,6 +6515,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "A-1 Pictures",
     "broadcastYear": 2022,
@@ -6398,6 +6574,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "コミックス・ウェーブ・フィルム",
     "broadcastYear": 2022,
@@ -6454,6 +6632,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "A-1 Pictures",
     "broadcastYear": 2022,
@@ -6516,6 +6696,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "CLAP",
     "broadcastYear": 2022,
@@ -6578,6 +6760,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "東映アニメーション",
     "broadcastYear": 2022,
@@ -6633,6 +6817,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 1,
     "studio": "京都アニメーション",
     "broadcastYear": 2019,
@@ -6685,8 +6871,7 @@
         "author": "横田"
       }
     ],
-    "otherReviews": [],
-    "scoreScale": 5
+    "otherReviews": []
   },
   {
     "id": "liz_and_blue_bird",
@@ -6696,6 +6881,8 @@
     "source": "映画感想",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 1,
     "studio": "京都アニメーション",
     "broadcastYear": 2018,
@@ -6747,8 +6934,7 @@
         "author": "横田"
       }
     ],
-    "otherReviews": [],
-    "scoreScale": 5
+    "otherReviews": []
   },
   {
     "id": "ikoku_nikki",
@@ -6758,6 +6944,8 @@
     "source": "2026冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "朱夏",
     "broadcastYear": 2026,
@@ -6948,6 +7136,8 @@
     "source": "2025 秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "P.A.WORKS",
     "broadcastYear": 2025,
@@ -7040,6 +7230,8 @@
     "source": "2025 夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "CloverWorks",
     "broadcastYear": 2025,
@@ -7217,6 +7409,8 @@
     "source": "2025 夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "Studio五組",
     "broadcastYear": 2025,
@@ -7415,6 +7609,8 @@
     "source": "2025春アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "ラパントラック",
     "broadcastYear": 2025,
@@ -7570,6 +7766,8 @@
     "source": "2025春アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "P.A.WORKS",
     "broadcastYear": 2025,
@@ -7756,6 +7954,8 @@
     "source": "2025冬アニメ part1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "スタジオヴォルン",
     "broadcastYear": 2025,
@@ -8020,6 +8220,8 @@
     "source": "2025冬アニメ part1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "テレコム・アニメーションフィルム",
     "broadcastYear": 2024,
@@ -8317,6 +8519,8 @@
     "source": "2025冬アニメ part1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 65.15,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "ENGI",
     "broadcastYear": 2024,
@@ -8607,8 +8811,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 65.15
+    ]
   },
   {
     "id": "ameku_takao",
@@ -8618,6 +8821,8 @@
     "source": "2025冬アニメ part1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "project No.9",
     "broadcastYear": 2025,
@@ -8707,6 +8912,8 @@
     "source": "2025冬アニメ part1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "A-1 Pictures",
     "broadcastYear": 2025,
@@ -8791,6 +8998,8 @@
     "source": "2025冬アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "サテライト",
     "broadcastYear": 2025,
@@ -8971,6 +9180,8 @@
     "source": "2025冬アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 80.43,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "サンジゲン",
     "broadcastYear": 2025,
@@ -9174,8 +9385,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 80.43
+    ]
   },
   {
     "id": "rezero_s3",
@@ -9185,6 +9395,8 @@
     "source": "2025冬アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 16,
     "studio": "WHITE FOX",
     "broadcastYear": 2024,
@@ -9406,6 +9618,8 @@
     "source": "アニメ批評 No.1-5 / 共有スライド",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "マッドハウス",
     "broadcastYear": 2018,
@@ -9626,6 +9840,8 @@
     "source": "アニメ批評 No.6-10 / 共有スライド",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 83.4,
+    "scoreScale": 7,
     "totalEpisodes": 22,
     "studio": "Production I.G",
     "broadcastYear": 2012,
@@ -9922,8 +10138,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 83.4
+    ]
   },
   {
     "id": "nagi_no_asukara",
@@ -9933,6 +10148,8 @@
     "source": "凪のあすから 共有スライド",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 86.32,
+    "scoreScale": 7,
     "totalEpisodes": 26,
     "studio": "P.A.WORKS",
     "broadcastYear": 2013,
@@ -10095,8 +10312,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 86.32
+    ]
   },
   {
     "id": "amagami",
@@ -10106,6 +10322,8 @@
     "source": "2024秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "ドライブ",
     "broadcastYear": 2024,
@@ -10173,6 +10391,8 @@
     "source": "2024秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "萌 / J.C.STAFF",
     "broadcastYear": 2024,
@@ -10241,6 +10461,8 @@
     "source": "2024秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "FelixFilm",
     "broadcastYear": 2024,
@@ -10348,6 +10570,8 @@
     "source": "2024秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "トムス・エンタテインメント",
     "broadcastYear": 2024,
@@ -10447,6 +10671,8 @@
     "source": "2024夏アニメ / No.51~60",
     "slideScore": 72.27,
     "slideTier": "A",
+    "manualTotal": 72.66,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "TROYCA",
     "broadcastYear": 2024,
@@ -10687,8 +10913,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 72.66
+    ]
   },
   {
     "id": "spice_and_wolf_2024",
@@ -10698,6 +10923,8 @@
     "source": "2024夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "パッショーネ",
     "broadcastYear": 2024,
@@ -10863,6 +11090,8 @@
     "source": "2024春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "Production I.G",
     "broadcastYear": 2024,
@@ -10932,6 +11161,8 @@
     "source": "2024春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 20,
     "studio": "ぴえろ",
     "broadcastYear": 2024,
@@ -11009,6 +11240,8 @@
     "source": "2024春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 69.34,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "Yostar Pictures / studio CANDYBOX",
     "broadcastYear": 2024,
@@ -11154,8 +11387,7 @@
         "isBest": false
       }
     ],
-    "otherReviews": [],
-    "manualTotal": 69.34
+    "otherReviews": []
   },
   {
     "id": "henjin_no_salad_bowl",
@@ -11165,6 +11397,8 @@
     "source": "2024春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "SynergySP / スタジオコメット",
     "broadcastYear": 2024,
@@ -11339,6 +11573,8 @@
     "source": "2024春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 72.8,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "MAPPA",
     "broadcastYear": 2024,
@@ -11503,8 +11739,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 72.8
+    ]
   },
   {
     "id": "mushoku_s2_cour2",
@@ -11514,6 +11749,8 @@
     "source": "2024春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 83.91,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "スタジオバインド",
     "broadcastYear": 2024,
@@ -11689,8 +11926,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 83.91
+    ]
   },
   {
     "id": "yurucamp_s3",
@@ -11700,6 +11936,8 @@
     "source": "2024春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "エイトビット",
     "broadcastYear": 2024,
@@ -11777,6 +12015,8 @@
     "source": "2024冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 61.41,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "寿門堂",
     "broadcastYear": 2024,
@@ -11941,8 +12181,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 61.41
+    ]
   },
   {
     "id": "ore_dake_level_up_s1",
@@ -11952,6 +12191,8 @@
     "source": "2024冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "A-1 Pictures",
     "broadcastYear": 2024,
@@ -12131,6 +12372,8 @@
     "source": "2023秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "david production",
     "broadcastYear": 2023,
@@ -12242,6 +12485,8 @@
     "source": "2023秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 82.89,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "スタジオKAI",
     "broadcastYear": 2023,
@@ -12422,8 +12667,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 82.89
+    ]
   },
   {
     "id": "eminence_s2",
@@ -12433,6 +12677,8 @@
     "source": "2023秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 78.46,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "Nexus",
     "broadcastYear": 2023,
@@ -12592,8 +12838,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 78.46
+    ]
   },
   {
     "id": "kikansha_no_mahou",
@@ -12603,6 +12848,8 @@
     "source": "2023秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "アルボアニメーション",
     "broadcastYear": 2023,
@@ -12758,6 +13005,8 @@
     "source": "2023秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 75.81,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "OLM / TOHO animation STUDIO",
     "broadcastYear": 2023,
@@ -12934,8 +13183,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 75.81
+    ]
   },
   {
     "id": "16bit_sensation",
@@ -12945,6 +13193,8 @@
     "source": "2023秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 57.58,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "st.シルバー",
     "broadcastYear": 2023,
@@ -13013,8 +13263,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 57.58
+    ]
   },
   {
     "id": "ai_no_idenshi",
@@ -13024,6 +13273,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "マッドハウス",
     "broadcastYear": 2023,
@@ -13092,6 +13343,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 23,
     "studio": "MAPPA",
     "broadcastYear": 2023,
@@ -13273,6 +13526,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 70,
+    "scoreScale": 7,
     "totalEpisodes": 15,
     "studio": "J.C.STAFF",
     "broadcastYear": 2023,
@@ -13458,8 +13713,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 70
+    ]
   },
   {
     "id": "zom100",
@@ -13469,6 +13723,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "BUG FILMS",
     "broadcastYear": 2023,
@@ -13643,6 +13899,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "Studio五組 / AXsiZ",
     "broadcastYear": 2023,
@@ -13787,6 +14045,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 41.3,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "横浜アニメーションラボ / クラウドハーツ",
     "broadcastYear": 2023,
@@ -13922,8 +14182,7 @@
         "isBest": false
       }
     ],
-    "otherReviews": [],
-    "manualTotal": 41.3
+    "otherReviews": []
   },
   {
     "id": "level1_unique",
@@ -13933,6 +14192,8 @@
     "source": "2023夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "MAHO FILM",
     "broadcastYear": 2023,
@@ -14042,6 +14303,8 @@
     "source": "2023春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "CygamesPictures",
     "broadcastYear": 2023,
@@ -14217,6 +14480,8 @@
     "source": "2023春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 74,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "日本アニメーション",
     "broadcastYear": 2023,
@@ -14470,8 +14735,7 @@
         "author": "横田"
       }
     ],
-    "otherReviews": [],
-    "manualTotal": 74
+    "otherReviews": []
   },
   {
     "id": "iseleve",
@@ -14481,6 +14745,8 @@
     "source": "2023春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 31,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "ミルパンセ",
     "broadcastYear": 2023,
@@ -14653,8 +14919,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 31
+    ]
   },
   {
     "id": "oshi_no_ko",
@@ -14664,6 +14929,8 @@
     "source": "2023春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 66,
+    "scoreScale": 7,
     "totalEpisodes": 11,
     "studio": "動画工房",
     "broadcastYear": 2023,
@@ -14825,8 +15092,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 66
+    ]
   },
   {
     "id": "kamikatsu",
@@ -14836,6 +15102,8 @@
     "source": "2023春アニメpart1",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "studioぱれっと",
     "broadcastYear": 2023,
@@ -15017,6 +15285,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 11,
     "studio": "ufotable",
     "broadcastYear": 2023,
@@ -15177,6 +15447,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "ドライブ",
     "broadcastYear": 2023,
@@ -15241,6 +15513,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "P.A.WORKS",
     "broadcastYear": 2023,
@@ -15352,6 +15626,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "シンエイ動画",
     "broadcastYear": 2023,
@@ -15483,6 +15759,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "OLM",
     "broadcastYear": 2023,
@@ -15574,6 +15852,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "A-1 Pictures",
     "broadcastYear": 2023,
@@ -15648,6 +15928,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "マッドハウス",
     "broadcastYear": 2023,
@@ -15739,6 +16021,8 @@
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "ライデンフィルム",
     "broadcastYear": 2023,
@@ -15803,6 +16087,8 @@
     "source": "2023冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 11,
     "studio": "OLM",
     "broadcastYear": 2023,
@@ -15980,6 +16266,8 @@
     "source": "2023冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "旭プロダクション",
     "broadcastYear": 2023,
@@ -16056,6 +16344,8 @@
     "source": "2023冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "BAKKEN RECORD",
     "broadcastYear": 2023,
@@ -16143,6 +16433,8 @@
     "source": "2023冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "project No.9",
     "broadcastYear": 2023,
@@ -16317,6 +16609,8 @@
     "source": "2023冬アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "クラウドハーツ",
     "broadcastYear": 2023,
@@ -16419,6 +16713,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "ティー・エヌ・ケー",
     "broadcastYear": 2022,
@@ -16605,6 +16901,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "パッショーネ",
     "broadcastYear": 2022,
@@ -16791,6 +17089,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "MAPPA",
     "broadcastYear": 2022,
@@ -16977,6 +17277,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 24,
     "studio": "エイトビット",
     "broadcastYear": 2022,
@@ -17144,6 +17446,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 84.86,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "CloverWorks",
     "broadcastYear": 2022,
@@ -17315,8 +17619,7 @@
           }
         ]
       }
-    ],
-    "manualTotal": 84.86
+    ]
   },
   {
     "id": "mushikaburi_hime",
@@ -17326,6 +17629,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "マッドハウス",
     "broadcastYear": 2022,
@@ -17462,6 +17767,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "P.A.WORKS",
     "broadcastYear": 2022,
@@ -17648,6 +17955,8 @@
     "source": "2022秋アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "PINE JAM",
     "broadcastYear": 2022,
@@ -17829,6 +18138,8 @@
     "source": "2022夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 12,
     "studio": "パッショーネ",
     "broadcastYear": 2022,
@@ -17998,8 +18309,7 @@
           }
         ]
       }
-    ],
-    "scoreScale": 5
+    ]
   },
   {
     "id": "lycoris_recoil",
@@ -18009,6 +18319,8 @@
     "source": "2022夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 13,
     "studio": "A-1 Pictures",
     "broadcastYear": 2022,
@@ -18189,8 +18501,7 @@
           }
         ]
       }
-    ],
-    "scoreScale": 5
+    ]
   },
   {
     "id": "engage_kiss",
@@ -18200,6 +18511,8 @@
     "source": "2022夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 13,
     "studio": "A-1 Pictures",
     "broadcastYear": 2022,
@@ -18380,8 +18693,7 @@
           }
         ]
       }
-    ],
-    "scoreScale": 5
+    ]
   },
   {
     "id": "youzitsu_s2",
@@ -18391,6 +18703,8 @@
     "source": "2022夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 13,
     "studio": "Lerche",
     "broadcastYear": 2022,
@@ -18570,8 +18884,7 @@
           }
         ]
       }
-    ],
-    "scoreScale": 5
+    ]
   },
   {
     "id": "tsurekano",
@@ -18581,6 +18894,8 @@
     "source": "2022夏アニメ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 5,
     "totalEpisodes": 12,
     "studio": "project No.9",
     "broadcastYear": 2022,
@@ -18750,8 +19065,7 @@
           }
         ]
       }
-    ],
-    "scoreScale": 5
+    ]
   },
   {
     "id": "koori_no_jouheki",
@@ -18761,6 +19075,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 22,
     "studio": "",
     "broadcastYear": "",
@@ -18988,6 +19304,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "",
     "broadcastYear": 2026,
@@ -19062,6 +19380,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "BUG FILMS",
     "broadcastYear": 2026,
@@ -19207,6 +19527,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "",
     "broadcastYear": 2026,
@@ -19289,6 +19611,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2025,
@@ -19345,6 +19669,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2026,
@@ -19418,6 +19744,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "A-1 Pictures",
     "broadcastYear": 2026,
@@ -19473,6 +19801,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "ラパントラック",
     "broadcastYear": 2026,
@@ -19745,6 +20075,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "Lerche",
     "broadcastYear": 2026,
@@ -19814,6 +20146,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 1,
     "studio": "",
     "broadcastYear": 2026,
@@ -19869,6 +20203,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "project No.9",
     "broadcastYear": 2026,
@@ -19965,6 +20301,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2026,
@@ -20019,6 +20357,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "MAPPA",
     "broadcastYear": 2026,
@@ -20079,6 +20419,8 @@
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "CloverWorks",
     "broadcastYear": 2024,
@@ -20216,6 +20558,8 @@
     "source": "アニメ感想 まとめ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "CloverWorks",
     "broadcastYear": 2025,
@@ -20371,6 +20715,8 @@
     "source": "アニメ感想 まとめ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 13,
     "studio": "CloverWorks",
     "broadcastYear": 2025,
@@ -20535,6 +20881,8 @@
     "source": "アニメ感想 まとめ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 64.23,
+    "scoreScale": 7,
     "totalEpisodes": 12,
     "studio": "スタジオカラー / サンライズ",
     "broadcastYear": 2025,
@@ -20680,8 +21028,7 @@
         "isBest": false
       }
     ],
-    "otherReviews": [],
-    "manualTotal": 64.23
+    "otherReviews": []
   },
   {
     "id": "summertime_render",
@@ -20691,6 +21038,8 @@
     "source": "アニメ感想 まとめ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": 77.97,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "OLM",
     "broadcastYear": 2022,
@@ -20838,8 +21187,7 @@
         "isBest": false
       }
     ],
-    "otherReviews": [],
-    "manualTotal": 77.97
+    "otherReviews": []
   },
   {
     "id": "rezero_s2",
@@ -20849,6 +21197,8 @@
     "source": "アニメ感想 まとめ",
     "slideScore": null,
     "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
     "totalEpisodes": 25,
     "studio": "WHITE FOX",
     "broadcastYear": 2020,
@@ -20981,9 +21331,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 94.36,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21011,7 +21366,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 94.36
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636383",
@@ -21019,9 +21374,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 88.6,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2023,
+    "broadcastCour": "",
     "watchedAt": "2023",
     "tags": [],
     "imageUrl": "",
@@ -21049,7 +21409,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 88.6
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636384",
@@ -21057,9 +21417,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 79.7,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2025,
+    "broadcastCour": "",
     "watchedAt": "2025",
     "tags": [],
     "imageUrl": "",
@@ -21087,7 +21452,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 79.7
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636385",
@@ -21095,9 +21460,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 74.16,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2025,
+    "broadcastCour": "",
     "watchedAt": "2025",
     "tags": [],
     "imageUrl": "",
@@ -21125,7 +21495,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 74.16
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636386",
@@ -21133,9 +21503,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 78.38,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21163,7 +21538,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 78.38
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636387",
@@ -21171,9 +21546,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 70.83,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21201,7 +21581,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 70.83
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636388",
@@ -21209,9 +21589,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 71.2,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21239,7 +21624,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 71.2
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636389",
@@ -21247,9 +21632,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 65.55,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21277,7 +21667,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 65.55
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636390",
@@ -21285,9 +21675,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 63.89,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2023,
+    "broadcastCour": "",
     "watchedAt": "2023",
     "tags": [],
     "imageUrl": "",
@@ -21315,7 +21710,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 63.89
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636391",
@@ -21323,9 +21718,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 66.77,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2023,
+    "broadcastCour": "",
     "watchedAt": "2023",
     "tags": [],
     "imageUrl": "",
@@ -21353,7 +21753,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 66.77
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636392",
@@ -21361,9 +21761,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 64.11,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2025,
+    "broadcastCour": "",
     "watchedAt": "2025",
     "tags": [],
     "imageUrl": "",
@@ -21391,7 +21796,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 64.11
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636393",
@@ -21399,9 +21804,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 60.24,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21429,7 +21839,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 60.24
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636394",
@@ -21437,9 +21847,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 56.29,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21467,7 +21882,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 56.29
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636395",
@@ -21475,9 +21890,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 57.48,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21505,7 +21925,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 57.48
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636396",
@@ -21513,9 +21933,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 54.23,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21543,7 +21968,7 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 54.23
+    "otherReviews": []
   },
   {
     "id": "anime_1796657636397",
@@ -21551,9 +21976,14 @@
     "status": "completed",
     "type": "TV",
     "source": "アニメ感想点数表",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": 48.55,
+    "scoreScale": 7,
     "totalEpisodes": "",
     "studio": "",
     "broadcastYear": 2024,
+    "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
     "imageUrl": "",
@@ -21581,6 +22011,6 @@
       "growth": 6
     },
     "episodes": [],
-    "manualTotal": 48.55
+    "otherReviews": []
   }
 ]
