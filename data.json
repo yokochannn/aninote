@@ -9277,8 +9277,8 @@
       "狂気",
       "サスペンス"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx169295-WxoGTeMbje4T.jpg",
+    "officialUrl": "https://anime.bang-dream.com/avemujica/",
     "relations": [
       {
         "relationType": "前作",
@@ -9491,8 +9491,8 @@
       "バトル",
       "群像劇"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163134-yieRFbvUOH9a.jpg",
+    "officialUrl": "http://re-zero-anime.jp/tv/",
     "relations": [
       {
         "relationType": "続編",
@@ -9715,8 +9715,8 @@
       "オリジナル",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99426-ti5BL69Ip3kZ.png",
+    "officialUrl": "http://yorimoi.com/",
     "relations": [],
     "summary": "グループ共同評価 Score 87.10 / Tier S+。淀んだ水が流れ出す1話から、めぐみとの依存と決別（5話：7点）、日向の過去に対し偽善を許さず「ざまぁみろ」を貫いた報瀬の友情（11話：7点）、母の未読メール（12話）と前向きな13話まで、4人の青春と友情を完璧に描き切った名作。",
     "yokota": {
@@ -9937,8 +9937,8 @@
       "ディストピア",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx13601-i42VFuHpqEOJ.jpg",
+    "officialUrl": "http://psycho-pass.com/",
     "relations": [
       {
         "relationType": "続編",
@@ -10245,8 +10245,8 @@
       "オリジナル",
       "P.A.WORKS"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16067-CFX0g435pLob.png",
+    "officialUrl": "http://nagiasu.jp/",
     "relations": [],
     "summary": "グループ共同評価 Score 82.36 / Tier S（Best Episode: 26話）。海と陸の世界観のインパクト、錯綜する思春期の恋愛模様と「変わりたくない／変わらざるを得ない」テーマ。1話の強い引きや4〜5話の多面的な心情描写・うみうしの演出（各7点）が高評価。（スライドから1〜9話の横田感想を取り込み）",
     "yokota": {
@@ -10416,8 +10416,8 @@
       "ラブコメ",
       "ハーレム"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx164172-GY2aqItIuqtR.jpg",
+    "officialUrl": "https://amagami-anime.com/",
     "relations": [],
     "summary": "マガジン系お約束ラブコメ。1話視聴時点で目のライティングなど作画が少し気になり様子見。（1話記録）",
     "yokota": {
@@ -10486,9 +10486,14 @@
       "魔法少女",
       "コメディ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171025-alBpVzKrgy1b.jpg",
+    "officialUrl": "https://magilumiere-pr.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "株式会社マジルミエ 第2期"
+      }
+    ],
     "summary": "お仕事系魔法少女という切り口と、面接でアウトプットできない就活生が危機的状況で有能さを発揮する1話の掴みは好印象。（1話記録）",
     "yokota": {
       "scored": false,
@@ -10556,8 +10561,8 @@
       "日常",
       "メイド"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx172190-i1IqizIUcKkN.jpg",
+    "officialUrl": "https://kimihameidosama-anime.com/",
     "relations": [],
     "summary": "元殺し屋メイドが人の情を学んでいく日常ラブコメ。2話の冷酷な過去と「雪」の名付けの対比・善意の塊の主人公に好印象。（1〜4話記録）",
     "yokota": {
@@ -10664,9 +10669,26 @@
       "異世界",
       "ファンタジー"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141182-xNtdR0PenhRR.jpg",
+    "officialUrl": "https://seireigensouki.com/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "精霊幻想記"
+      },
+      {
+        "relationType": "外伝",
+        "title": "セリア先生のわくわくまじかる教室season2"
+      },
+      {
+        "relationType": "外伝",
+        "title": "セリア先生のどきどきインタビュールーム"
+      },
+      {
+        "relationType": "続編",
+        "title": "精霊幻想記3"
+      }
+    ],
     "summary": "セリア先生の可愛さとチープさを楽しみつつ視聴した2期。展開の遅さと翻訳演出の重複が気になった。（1〜6話記録）",
     "yokota": {
       "scored": false,
@@ -10767,8 +10789,8 @@
       "アンドロイド",
       "感動"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154963-Ju6Ey3P5YHs2.jpg",
+    "officialUrl": "https://atri-anime.com/",
     "relations": [],
     "summary": "グループ共同評価 Score 72.27 / Tier A（Best Episode: 9話）。ヒューマノイドに「心」はあるのかを問うノベルゲーム原作アニメ。5話の潮汐発電と涙の回収、6話の初恋のお姉さん判明、9話のログ問題と水菜萌の言葉（7点）、10話の重い過去回想（7点）が特に高評価。",
     "yokota": {
@@ -11019,9 +11041,14 @@
       "旅",
       "会話劇"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145728-YUKXjN2E81Pq.jpg",
+    "officialUrl": "https://spice-and-wolf.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "狼と香辛料 MERCHANT MEETS THE WISE WOLF 2期"
+      }
+    ],
     "summary": "行商人ロレンスと賢狼ホロの旅を描くリメイク版。序盤の貨幣取引と緊迫感ある駆け引き（1・3・6話：6点）は好評価。中盤の破産展開とロレンスの無力さにはやや辛口。（1〜11話記録）",
     "yokota": {
       "scored": false,
@@ -11186,9 +11213,18 @@
       "怪獣",
       "ジャンプ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179999-8FuSR5TlOCD1.jpg",
+    "officialUrl": "https://kaiju-no8.net/en/",
+    "relations": [
+      {
+        "relationType": "本編",
+        "title": "怪獣８号"
+      },
+      {
+        "relationType": "本編",
+        "title": "怪獣8号 第1期総集編"
+      }
+    ],
     "summary": "Production I.Gの映像と、諦めかけた夢へのリベンジが真逆の立場（怪獣化）になるアイロニーに期待した1話。（1話記録）",
     "yokota": {
       "scored": false,
@@ -11256,8 +11292,8 @@
       "宮廷",
       "ミステリー"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170503-PCr24JL8F8f9.jpg",
+    "officialUrl": "https://www.nhk-character.com/karasu/",
     "relations": [],
     "summary": "分かりやすい世界観導入と、表はへらへらしながら計算高く信念を持つ雪哉のキャラ性に期待した序盤。（1〜2話記録）",
     "yokota": {
@@ -11336,8 +11372,8 @@
       "青春",
       "コメディ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx160589-tqLLm7trgCSa.jpg",
+    "officialUrl": "https://anime.shochiku.co.jp/bluearchive-anime/",
     "relations": [],
     "summary": "ゲーム第1幕（対策委員会編）のアニメ化。気合の入ったOP（1話：6点）、便利屋68のコミカルな熱さ、ホシノの水族館メモロビ＆退学書（8話：6点）、カイザー戦＆黒服との大人同士の対立までしっかり完走。",
     "yokota": {
@@ -11493,8 +11529,8 @@
       "日常",
       "岐阜"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx166828-iDbw5IGYR40D.jpg",
+    "officialUrl": "https://www.tbs.co.jp/anime/hensara/",
     "relations": [],
     "summary": "平坂読×カントクによる岐阜ご当地逆異世界コメディ。適応力抜群のサラ（9話：6点）とホームレス・カルト教祖・パチカスと迷走するリヴィアの強烈な対比、転売ヤーや法的措置まで盛り込んだカオスなギャグを最後まで楽しく完走。",
     "yokota": {
@@ -11669,7 +11705,7 @@
       "コメディ",
       "青春"
     ],
-    "imageUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx124703-6kSUmYMWvG0L.jpg",
     "officialUrl": "",
     "relations": [],
     "summary": "グループ共同評価 Score 74.78 / Tier A（Best Episode: 9話）。序盤はギャグ過多にやや苦戦したが、7話の藤堂のイップス克服（6点）、9話の智将・要圭復活の強烈なギャップ（6点）、そして12話で各キャラの野球への向き合い方と作品の奥行きに気づき7点をつけた快作。",
@@ -11845,8 +11881,8 @@
       "家族",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx146065-IjirxRK26O03.png",
+    "officialUrl": "https://mushokutensei.jp/",
     "relations": [
       {
         "relationType": "前作",
@@ -12111,8 +12147,8 @@
       "コメディ",
       "ラブコメ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163076-5wQKtU3FoMxd.jpg",
+    "officialUrl": "https://akuyakulv99-anime.com/",
     "relations": [],
     "summary": "グループ共同評価 Score 60.59 / Tier B。チープなCGながら、素直でスマートかつレベリング狂いの主人公ユミエラのズレたキャラ性と、パトリックとの純粋で程よいラブコメ（5話：6点、11話告白）で最後まで楽しく完走。",
     "yokota": {
@@ -12287,8 +12323,8 @@
       "俺TUEEE",
       "作画"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+    "officialUrl": "https://sololeveling-anime.net/",
     "relations": [
       {
         "relationType": "続編",
@@ -12468,9 +12504,14 @@
       "能力バトル",
       "ジャンプ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154116-3ydDI9hhvPgw.png",
+    "officialUrl": "http://undead-unluck.net/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "アンデッドアンラック Winter編"
+      }
+    ],
     "summary": "概念を否定する能力バトルとユニオンのルール設定、ジーナなど濃ゆいキャラ描写が面白い序盤。（1〜5話記録）",
     "yokota": {
       "scored": false,
@@ -12581,9 +12622,14 @@
       "熱い",
       "感動"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx156632-QnKMOaso3n2y.jpg",
+    "officialUrl": "https://anime-umamusume.jp/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "ウマ娘 プリティーダービー 1st Anniversary Special Animation"
+      }
+    ],
     "summary": "グループ共同評価 Score 78.95 / Tier A+（Best Episode: 11話）。キタサンブラックの憧れと挫折・覚醒（1・2・8・9話：7点）、ダイヤちゃんの重圧（6話：7点）、終盤の「衰え」との泥臭い葛藤（11話：7点）、ライバル視点の12話、そして魂の唸り声と有終の美に泣いた13話（7点）まで高評価連発。",
     "yokota": {
       "scored": false,
@@ -12773,9 +12819,22 @@
       "コメディ",
       "中二病"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161964-JpkEbHI8ivaP.jpg",
+    "officialUrl": "https://shadow-garden.jp/2nd/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "陰の実力者になりたくて！"
+      },
+      {
+        "relationType": "外伝",
+        "title": "かげじつ！せかんど"
+      },
+      {
+        "relationType": "続編",
+        "title": "劇場版 陰の実力者になりたくて！ 残響編"
+      }
+    ],
     "summary": "グループ共同評価 Score 78.07 / Tier A+（Best Episode: 3話）。無法都市編のリカバリーアトミック、ジョン・スミス編の勘違い劇とスコップ掘り、1期OP回収、そして1期1話へ繋がるまさかの現代帰還まで終始ぶっ飛びと高クオリティで爆笑完走。",
     "yokota": {
       "scored": false,
@@ -12944,9 +13003,14 @@
       "学園",
       "魔法"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx163142-RjFeJrTnDA2B.png",
+    "officialUrl": "https://returners-magic.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "帰還者の魔法は特別です 第2期"
+      }
+    ],
     "summary": "【総評（横田）】作業BGM感覚で視聴。主人公デジールがほどよくうざく、うざすぎないスマートなやり直しキャラで、ツンデレのロマンティカがほどよく可愛い手軽さで見れた。1期は仲間を集め育てる序章という印象。",
     "yokota": {
       "scored": false,
@@ -13101,9 +13165,18 @@
       "歴史",
       "推理"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx161645-QLbzHXiYRgV2.jpg",
+    "officialUrl": "https://kusuriyanohitorigoto.jp/season1/",
+    "relations": [
+      {
+        "relationType": "外伝",
+        "title": "猫猫のひとりごと"
+      },
+      {
+        "relationType": "続編",
+        "title": "薬屋のひとりごと 第2期"
+      }
+    ],
     "summary": "安定したクオリティと合理的で不快感のない猫猫のキャラ性・悠木碧さんの演技（4話のガチギレ等）が抜群。11話ですべての事件と人間関係・過去が繋がった伏線回収（7点）が圧巻。（1クール目 1〜12話記録）",
     "yokota": {
       "scored": false,
