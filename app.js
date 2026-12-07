@@ -175,10 +175,13 @@
             const eps = anime.episodes || [];
             const scoredEps = eps.filter(e => typeof e.score === 'number' && !isNaN(e.score));
             const epCount = eps.length;
-            const avg7 = scoredEps.length > 0
+            const scale = anime.scoreScale === 5 ? 5 : 7;
+            const avgRaw = scoredEps.length > 0
                 ? scoredEps.reduce((s, e) => s + e.score, 0) / scoredEps.length
                 : null;
-            const fifty = avg7 !== null ? (avg7 / 7) * 50 : null;
+            // avg7 は7点満点へ換算した平均（旧5点方式は ×7/5 で換算）
+            const avg7 = avgRaw !== null ? (scale === 5 ? (avgRaw * 7) / 5 : avgRaw) : null;
+            const fifty = avgRaw !== null ? (avgRaw / scale) * 50 : null;
             const maxScore = scoredEps.length > 0 ? Math.max(...scoredEps.map(e => e.score)) : 0;
             const bestCount = eps.filter(isGodEpisode).length;
 
@@ -189,7 +192,10 @@
             } else if (yokotaCalc.scored) {
                 total100 = yokotaCalc.overall * 2;
             }
-            return { epCount, scoredCount: scoredEps.length, avg7, fifty, maxScore, bestCount, yokotaCalc, total100 };
+            // 総合得点の直接入力がある場合はそちらを優先
+            const isManual = typeof anime.manualTotal === 'number' && !isNaN(anime.manualTotal);
+            if (isManual) total100 = anime.manualTotal;
+            return { epCount, scoredCount: scoredEps.length, avgRaw, avg7, fifty, maxScore, bestCount, yokotaCalc, total100, scoreScale: scale, isManual };
         }
 
         let toastTimer = null;
@@ -219,6 +225,8 @@
                 source: item.source || 'ローカル追加',
                 slideScore: typeof item.slideScore === 'number' ? item.slideScore : null,
                 slideTier: item.slideTier || '',
+                manualTotal: (typeof item.manualTotal === 'number' && !isNaN(item.manualTotal)) ? item.manualTotal : null,
+                scoreScale: item.scoreScale === 5 ? 5 : 7,
                 totalEpisodes: item.totalEpisodes || '',
                 studio: item.studio || '',
                 broadcastYear: item.broadcastYear || '',
@@ -1218,6 +1226,10 @@
                 renderArchiveStats(container, empty);
                 return;
             }
+            if (state.archiveViewMode === 'series') {
+                renderArchiveSeries(withMetrics, container, empty);
+                return;
+            }
 
             if (withMetrics.length === 0) {
                 empty.classList.remove('hidden');
@@ -1255,6 +1267,174 @@
                     container.appendChild(sec);
                 });
             }
+        }
+
+
+        /**
+         * ============================================================
+         * シリーズ（フランチャイズ）統合
+         * タイトルから期・クール等の表記を取り除いて系列を推定し、
+         * relations（続編／前作）の情報で補強して作品を束ねる。
+         * ============================================================
+         */
+        const SERIES_TITLE_OVERRIDES = {
+            'リズと青い鳥': '響け！ユーフォニアム',
+            '劇場版 響け！ユーフォニアム ～誓いのフィナーレ～': '響け！ユーフォニアム',
+            '青春ブタ野郎はサンタクロースの夢を見ない': '青春ブタ野郎',
+            "BanG Dream! It's MyGO!!!!!": 'BanG Dream!',
+            'BanG Dream! Ave Mujica': 'BanG Dream!',
+            'ポケットモンスター めざせポケモンマスター': 'ポケットモンスター',
+            'ポケットモンスター リコとロイの旅立ち': 'ポケットモンスター'
+        };
+
+        function deriveSeriesKey(title) {
+            if (!title) return '';
+            if (SERIES_TITLE_OVERRIDES[title]) return SERIES_TITLE_OVERRIDES[title];
+            let t = String(title).trim();
+            t = t.replace(/^劇場版\s*/, '');
+            t = t.replace(/[（(]\dクール目[）)]\s*$/, '');
+            t = t.replace(/[（(]1期[）)]\s*$/, '');
+            t = t.replace(/\s*[-―]ファーストキッスは終わらない-\s*$/, '');
+            t = t.replace(/\s+\d+(st|nd|rd|th)\s+season\s*$/i, '');
+            t = t.replace(/\s+season\s*\d+\s*$/i, '');
+            t = t.replace(/\s+\d+期\s*$/, '');
+            t = t.replace(/[Ⅰ-Ⅹ]+(?=\s*～)/, '');
+            t = t.replace(/！！$/, '！');
+            t = t.replace(/\s+\d+\s*$/, '');
+            return t.trim();
+        }
+
+        // withMetrics（{anime, m} の配列）からシリーズグループを作る
+        function buildSeriesGroups(withMetrics) {
+            const parent = new Map();
+            const find = x => {
+                if (!parent.has(x)) parent.set(x, x);
+                let root = x;
+                while (parent.get(root) !== root) root = parent.get(root);
+                let cur = x;
+                while (parent.get(cur) !== cur) { const nxt = parent.get(cur); parent.set(cur, root); cur = nxt; }
+                return root;
+            };
+            const union = (a, b) => {
+                const ra = find(a), rb = find(b);
+                if (ra !== rb) parent.set(ra, rb);
+            };
+
+            const keyOf = new Map();
+            withMetrics.forEach(({ anime }) => keyOf.set(anime.id, deriveSeriesKey(anime.title)));
+            const keyToIds = new Map();
+            withMetrics.forEach(({ anime }) => {
+                const k = keyOf.get(anime.id);
+                if (!keyToIds.has(k)) keyToIds.set(k, []);
+                keyToIds.get(k).push(anime.id);
+            });
+            keyToIds.forEach(ids => {
+                for (let i = 1; i < ids.length; i++) union(ids[0], ids[i]);
+            });
+            // relations（続編／前作）でタイトル一致する作品同士を結ぶ
+            const byTitle = new Map(withMetrics.map(({ anime }) => [anime.title, anime.id]));
+            withMetrics.forEach(({ anime }) => {
+                (anime.relations || []).forEach(rel => {
+                    const targetId = byTitle.get(rel.title);
+                    if (targetId) union(anime.id, targetId);
+                });
+            });
+
+            const groups = new Map();
+            withMetrics.forEach(item => {
+                const root = find(item.anime.id);
+                if (!groups.has(root)) groups.set(root, []);
+                groups.get(root).push(item);
+            });
+
+            const result = [];
+            groups.forEach(items => {
+                if (items.length < 2) return;
+                const sorted = [...items].sort((x, y) => {
+                    const ya = parseInt(x.anime.broadcastYear, 10) || 9999;
+                    const yb = parseInt(y.anime.broadcastYear, 10) || 9999;
+                    if (ya !== yb) return ya - yb;
+                    const wa = x.anime.watchedAt || '9999';
+                    const wb = y.anime.watchedAt || '9999';
+                    if (wa !== wb) return wa.localeCompare(wb);
+                    return x.anime.title.localeCompare(y.anime.title, 'ja');
+                });
+                const scored = sorted.map(x => x.m.total100).filter(v => v !== null);
+                const avgTotal = scored.length > 0 ? scored.reduce((s, v) => s + v, 0) / scored.length : null;
+                const name = deriveSeriesKey(sorted[0].anime.title);
+                result.push({ name, items: sorted, avgTotal, scoredCount: scored.length });
+            });
+            result.sort((a, b) => {
+                const sa = a.avgTotal ?? -1;
+                const sb = b.avgTotal ?? -1;
+                if (sb !== sa) return sb - sa;
+                return b.items.length - a.items.length;
+            });
+            return result;
+        }
+
+        function renderArchiveSeries(withMetrics, container, empty) {
+            const groups = buildSeriesGroups(withMetrics);
+            if (groups.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            document.getElementById('archiveResultCount').textContent =
+                `シリーズ統合：${groups.length}シリーズ（2作品以上のグループのみ表示）`;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'space-y-6';
+
+            groups.forEach(g => {
+                const sec = document.createElement('section');
+                sec.className = 'space-y-3';
+                const tierCls = getTierBadgeClass(g.avgTotal);
+                const tierLabel = getTierLabel(g.avgTotal);
+                const head = document.createElement('div');
+                head.className = 'flex flex-wrap items-center gap-2 px-1';
+                head.innerHTML = `
+                    <h3 class="text-base sm:text-lg font-black">${escapeHtml(g.name)}</h3>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">${g.items.length}作品</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${tierCls}">${escapeHtml(tierLabel)}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">シリーズ平均総合：<strong class="text-slate-800 dark:text-slate-100">${g.avgTotal !== null ? g.avgTotal.toFixed(1) : '-'}</strong>/100${g.scoredCount > 0 && g.scoredCount < g.items.length ? `（採点済み${g.scoredCount}作品の平均）` : ''}</span>
+                `;
+                sec.appendChild(head);
+
+                const list = document.createElement('div');
+                list.className = 'space-y-2';
+                g.items.forEach(({ anime, m }, idx) => {
+                    const grad = getGradient(anime.title);
+                    const hasImage = isValidHttpUrl(anime.imageUrl);
+                    const row = document.createElement('article');
+                    row.className = 'cine-card group bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 hover:border-amber-400/50 rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition-all';
+                    row.addEventListener('click', () => openAnimeDetail(anime.id, 'archive'));
+                    row.innerHTML = `
+                        <div class="shrink-0 w-8 text-center">
+                            <span class="text-[10px] font-black text-slate-400">${idx + 1}</span>
+                        </div>
+                        <div class="w-11 aspect-[3/4] rounded-lg overflow-hidden bg-gradient-to-br ${grad} shrink-0">
+                            ${hasImage ? `<img src="${escapeHtml(anime.imageUrl)}" alt="${escapeHtml(anime.title)}" loading="lazy" class="w-full h-full object-cover object-center" onerror="this.style.display='none'">` : ''}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-extrabold truncate group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors">${escapeHtml(anime.title)}</h4>
+                            <div class="flex flex-wrap items-center gap-x-3 text-[11px] text-slate-500 dark:text-slate-400">
+                                <span>各話: <strong class="text-slate-700 dark:text-slate-200">${m.fifty !== null ? m.fifty.toFixed(1) : '-'}</strong>/50</span>
+                                <span>${m.epCount}話記録</span>
+                                ${anime.watchedAt ? `<span>${escapeHtml(formatWatchedAt(anime.watchedAt))} 視聴</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="shrink-0 text-right">
+                            <span class="inline-block px-2.5 py-1 rounded-xl text-sm font-black ${m.total100 !== null ? 'gold-badge' : 'bg-slate-200 dark:bg-white/10 text-slate-500 dark:text-slate-400'}">${m.total100 !== null ? m.total100.toFixed(1) : '未採点'}</span>
+                        </div>
+                    `;
+                    list.appendChild(row);
+                });
+                sec.appendChild(list);
+                wrap.appendChild(sec);
+            });
+
+            container.appendChild(wrap);
         }
 
         function renderArchiveRanking(withMetrics, container, empty) {
@@ -1434,7 +1614,7 @@
                 if (uniqueKeys.length === 0) return;
 
                 const scoredEps = getYokotaScoredEpisodes(anime);
-                const epSum = scoredEps.reduce((s, e) => s + e.score, 0);
+                const epSum = scoredEps.reduce((s, e) => s + (anime.scoreScale === 5 ? (e.score * 7) / 5 : e.score), 0);
                 const epCount = scoredEps.length;
 
                 uniqueKeys.forEach(key => {
@@ -1523,7 +1703,7 @@
                 yokotaEps.forEach(ep => {
                     if (typeof ep.score === 'number' && !isNaN(ep.score)) {
                         totalScoredEps += 1;
-                        totalScoreSum += ep.score;
+                        totalScoreSum += anime.scoreScale === 5 ? (ep.score * 7) / 5 : ep.score;
                     }
                     if (isGodEpisode(ep)) {
                         godCollection.push({ anime, ep, m: calcAnimeMetrics(anime) });
@@ -2028,6 +2208,18 @@
                     slideScoreEl.classList.remove('hidden');
                 } else {
                     slideScoreEl.classList.add('hidden');
+                }
+            }
+            const scoreNoteEl = document.getElementById('detailScoreNoteBadge');
+            if (scoreNoteEl) {
+                const notes = [];
+                if (m.isManual) notes.push('総合点は直接入力');
+                if (m.scoreScale === 5) notes.push('旧5点方式（7点換算）');
+                if (notes.length > 0) {
+                    scoreNoteEl.textContent = notes.join('・');
+                    scoreNoteEl.classList.remove('hidden');
+                } else {
+                    scoreNoteEl.classList.add('hidden');
                 }
             }
             document.getElementById('heroEp50').innerHTML = `${m.fifty !== null ? m.fifty.toFixed(1) : '-'}<span class="opacity-60">/50</span>`;
@@ -2636,6 +2828,8 @@
             document.getElementById('editAnimeTags').value = (anime.tags || []).join(', ');
             document.getElementById('editAnimeImageUrl').value = anime.imageUrl || '';
             document.getElementById('editAnimeOfficialUrl').value = anime.officialUrl || '';
+            document.getElementById('editAnimeManualTotal').value = typeof anime.manualTotal === 'number' ? anime.manualTotal : '';
+            document.getElementById('editAnimeScoreScale').value = anime.scoreScale === 5 ? '5' : '7';
             openModal('animeModal');
         }
 
@@ -3550,7 +3744,12 @@
                     imageUrl: document.getElementById('addImageUrlInput').value.trim(),
                     officialUrl: document.getElementById('addOfficialUrlInput').value.trim(),
                     relations: rels,
-                    summary: document.getElementById('addSummaryInput').value.trim()
+                    summary: document.getElementById('addSummaryInput').value.trim(),
+                    manualTotal: (() => {
+                        const v = parseFloat(document.getElementById('addManualTotalInput').value);
+                        return (!isNaN(v) && v >= 0 && v <= 100) ? v : null;
+                    })(),
+                    scoreScale: document.getElementById('addScoreScaleSelect').value === '5' ? 5 : 7
                 });
 
                 state.animes.unshift(newAnime);
@@ -3927,6 +4126,9 @@
                 anime.tags = tagsRaw ? [...new Set(tagsRaw.split(/[,、\s]+/).map(t => t.replace(/^#/, '').trim()).filter(Boolean))] : [];
                 anime.imageUrl = document.getElementById('editAnimeImageUrl').value.trim();
                 anime.officialUrl = document.getElementById('editAnimeOfficialUrl').value.trim();
+                const mtVal = parseFloat(document.getElementById('editAnimeManualTotal').value);
+                anime.manualTotal = (!isNaN(mtVal) && mtVal >= 0 && mtVal <= 100) ? mtVal : null;
+                anime.scoreScale = document.getElementById('editAnimeScoreScale').value === '5' ? 5 : 7;
                 saveData();
                 closeModal('animeModal');
                 renderDetailView();
