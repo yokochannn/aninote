@@ -5649,8 +5649,8 @@
       "日常",
       "卒業"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7791-4tnomla2mMDp.png",
+    "officialUrl": "https://www.tbs.co.jp/anime/k-on/",
     "relations": [
       {
         "relationType": "前作",
@@ -5919,9 +5919,14 @@
       "弓道",
       "青春"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100402-eDxanr9DiBuV.jpg",
+    "officialUrl": "http://tsurune.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "ツルネ ―風舞高校弓道部― 第十四話「矢場い」"
+      }
+    ],
     "summary": "横田視聴完了。最終点数 81点 / 評価 S。（スライドに個別各話メモ未記載）",
     "yokota": {
       "scored": false,
@@ -5966,9 +5971,26 @@
       "サスペンス",
       "ループ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1889-NqhWV3QwBXZl.jpg",
+    "officialUrl": "http://oyashirosama.com/web/kai/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "ひぐらしのなく頃に"
+      },
+      {
+        "relationType": "続編",
+        "title": "ひぐらしのなく頃に礼"
+      },
+      {
+        "relationType": "外伝",
+        "title": "うら☆ひぐ"
+      },
+      {
+        "relationType": "外伝",
+        "title": "ひぐらしのなく頃に煌"
+      }
+    ],
     "summary": "解答編。諦めかけていた梨花が仲間や羽入を信じ、運命と宿命に抗って部活組総力戦で勝利を掴み取るまでのカタルシス。14〜15話の鷹野三四の過酷な過去と意志の硬さも強い印象を残した。",
     "yokota": {
       "scored": false,
@@ -6290,9 +6312,18 @@
       "オールスター",
       "熱い"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142684-Ce7iZaaqO35y.png",
+    "officialUrl": "https://ssss-movie.net/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "SSSS.DYNAZENON"
+      },
+      {
+        "relationType": "前作",
+        "title": "SSSS.DYNAZENON Movie"
+      }
+    ],
     "summary": "横田スコア 71点（部分42/60・全体29/40｜グループ最終72点 A）。こんなに雰囲気に酔える作品はなかなかない。絵もBGMも挿入歌もキャラ全員集合で盛り上がり、UNION→インパーフェクト→uni-verseの激熱演出と六花への告白シーンに頬が緩んだ。",
     "yokota": {
       "scored": false,
@@ -6355,8 +6386,8 @@
       "青春",
       "熱い"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140499-Yr7YLk6suS0K.jpg",
+    "officialUrl": "https://bluegiant-movie.jp/",
     "relations": [],
     "summary": "圧倒的な熱量、演出も音もとんでもないクオリティ。努力の鬼で太くぶれない主人公の確固たる意志が周囲へ伝播していく強さと底知れない怖さ。演奏中の線画や魂の描写に劇場での没入感・緊張感・激情を感じた。",
     "yokota": {
@@ -6413,8 +6444,8 @@
       "名作",
       "CG"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx128207-SWpfVJMRfQ9X.jpg",
+    "officialUrl": "https://slamdunk-movie.jp/",
     "relations": [],
     "summary": "原作既読でも関係なしにすごい。山王戦を軸にテンポ感を崩さず圧倒的臨場感で描き切り、映画館で新しいスポーツ観戦の形を観た。原作調のCGも違和感ゼロで「漫画がアニメーションになるってこういうことか」と感嘆。",
     "yokota": {
@@ -6470,9 +6501,14 @@
       "青春",
       "ドラマ"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx145739-M28GhqugtiJE.jpg",
+    "officialUrl": "https://movies.shochiku.co.jp/kagaminokojo/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "かがみの孤城の前と後"
+      }
+    ],
     "summary": "孤城に集められる舞台設定や主人公が感情を吐露するシーン、孤城の代償性、いじめや人間関係について考えさせるテーマと最後のラブコメは好印象。一方で展開があからさまに分かりやすすぎる点とファンタジーの境界設定は少し残念だった。",
     "yokota": {
       "scored": false,
@@ -6528,9 +6564,18 @@
       "学園",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151384-gv0q8wOE6D58.jpg",
+    "officialUrl": "https://kaguya.love/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "かぐや様は告らせたい-ウルトラロマンティック-"
+      },
+      {
+        "relationType": "続編",
+        "title": "かぐや様は告らせたい 大人への階段"
+      }
+    ],
     "summary": "横田スコア 85点（部分48/60・全体37/40）。これまでのかぐや様のすべてが詰まった笑いあり涙ありの大満足映画。四宮と白銀がお互いを本当に好きだからこそ一喜一憂し苦しむキャラの立体感、本音と建て前の丁寧な描写、テンポ感とメリハリが抜群。",
     "yokota": {
       "scored": false,
@@ -6586,8 +6631,8 @@
       "ロードムービー",
       "新海誠"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142770-dDaDIRnsv5jN.jpg",
+    "officialUrl": "https://suzume-tojimari-movie.jp/",
     "relations": [],
     "summary": "横田スコア 71点（部分41/60・全体30/40）。わりと飽きずに最後まで観られ、すずめちゃんもちゃんと描かれていた。猫の扱いや震災リンクの現実感と非現実感のバランスはやや微妙に感じたが、ハッピーエンドでよかった。",
     "yokota": {
@@ -6644,9 +6689,14 @@
       "アクション",
       "ゲーム"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx140999-8nRYAPkywhbl.jpg",
+    "officialUrl": "https://sao-p.net/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "劇場版 ソードアート・オンライン プログレッシブ 星なき夜のアリア"
+      }
+    ],
     "summary": "横田スコア 64点（部分37/60・全体27/40｜グループ最終69点 B）。作画・音楽・声優陣の芝居はさすがのクオリティで、一番心が動いたのは仲間想いのキバオウの「ありがとな、キリト。」。戦闘は見飽きた感もあり、ストーリーを進めず無難に楽しむファン向け作品という印象。",
     "yokota": {
       "scored": false,
@@ -6709,8 +6759,8 @@
       "恋愛",
       "CLAP"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx142769-kNyyqpwC9gGV.jpg",
+    "officialUrl": "https://natsuton.com/",
     "relations": [],
     "summary": "グループ最終評価 74点 / A。ボーイミーツガールの王道を丁寧にまとめた良作。駅での出会いの再現や水族館のジンベイザメの演出、トンネルの代償が「時間」というシステム、失った過去に決別する終わり方まで説得力があり、観終わった後から良さが染みてきた。",
     "yokota": {
@@ -6772,9 +6822,14 @@
       "音楽",
       "バトル"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141902-fTyoTk8F8qOl.jpg",
+    "officialUrl": "https://www.onepiece-film.jp/",
+    "relations": [
+      {
+        "relationType": "本編",
+        "title": "ONE PIECE"
+      }
+    ],
     "summary": "ウタというキャラクターの人生が濃く描写されており、本編にあまり触れない制限下でもよく描いていた。思い描く「新時代」の違いがお互いのバックボーン込みで納得できた点が一番良かった。ストーリーよりキャラとシャンクスの底知れなさが魅力。",
     "yokota": {
       "scored": false,
@@ -6831,8 +6886,8 @@
       "部活",
       "名作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101992-VZSoKfiRXscs.jpg",
+    "officialUrl": "http://movie3.anime-eupho.com/",
     "relations": [
       {
         "relationType": "関連",
@@ -6894,8 +6949,8 @@
       "青春",
       "傑作"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100178-MVATisQLOhkp.png",
+    "officialUrl": "http://liz-bluebird.com/",
     "relations": [
       {
         "relationType": "関連",
@@ -6957,8 +7012,8 @@
       "日常",
       "人間関係"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177385-TBpvkGdF28R7.png",
+    "officialUrl": "https://ikoku-anime.com/",
     "relations": [],
     "summary": "両親を失った少女・朝と、人付き合いが苦手な小説家の叔母・槙生が、共同生活と母の残した日記を通じて互いの「普通」を問い直す日常ドラマ。会話の間合いや距離感、モノローグの例えの豊かさが一級品。3話の卒業式や7話の母の日記を巡る心理描写（7点）が特に強烈だった。（横田 1〜7話記録＋生田・倉岡・古川感想収録）",
     "yokota": {
@@ -7149,8 +7204,8 @@
       "アンドロイド",
       "恋愛"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195153-yiRxZP5pPJLi.png",
+    "officialUrl": "https://towanoyuugure.com/",
     "relations": [],
     "summary": "2037年から200年後の世界へ目覚めたアキラとアンドロイド・ユウグレの旅。AIと人間の結婚（エルシー）というテーマ設定と近未来のほどよい作り込みが興味深い。（0〜4話記録）",
     "yokota": {
@@ -7243,8 +7298,8 @@
       "学園",
       "優しい世界"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181444-Ut9DDUZdfHwg.jpg",
+    "officialUrl": "http://kaoruhana-anime.com/",
     "relations": [],
     "summary": "隣り合う底辺校・千鳥とお嬢様校・桔梗の壁を越える、不器用だが真っ直ぐで優しい凛太郎と薫子の王道純愛ストーリー。作画の質の高さと周囲の家族・友人たちの温かさ、そして13話のストレートな告白と薫子視点の振り返り（7点）が抜群に気持ちよかった。",
     "yokota": {
@@ -7422,8 +7477,8 @@
       "学園",
       "コミュ障"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179966-g0EU7rVe2Og7.jpg",
+    "officialUrl": "https://silentwitch.net/",
     "relations": [],
     "summary": "極度の人見知りながら七賢人〈沈黙の魔女〉であるモニカが、正体を隠して王子を護衛する学園ファンタジー。モニカの愛らしい芝居とハイクオリティな魔法作画・劇伴、重い過去やケイシーの裏切り・政治闘争の緩急が面白かった。（1〜12話記録）",
     "yokota": {
@@ -7622,9 +7677,14 @@
       "学園",
       "日常の謎"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx181182-lnlfAByYD7X6.png",
+    "officialUrl": "https://shoshimin-anime.com/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "小市民シリーズ"
+      }
+    ],
     "summary": "秋季限定栗きんとん事件〜冬季限定ボンボンショコラ事件を描いた2期。小鳩のイキリ推理には相変わらずヘイトが溜まりつつも、6話で瓜野を完璧に詰める小佐内さんの狂気と優しさ（6点）や陰謀家ぶりが強烈な見どころだった。（横田式17項目採点値あり）",
     "yokota": {
       "scored": true,
@@ -7779,8 +7839,8 @@
       "大学生",
       "オリジナル"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx185939-hqt1He153el8.jpg",
+    "officialUrl": "https://hibimeshi.com/",
     "relations": [],
     "summary": "多摩地区（都立大モデル）の食文化研究部を舞台にした等身大の女子大生グルメ日常アニメ。リアルな飯テロ作画・音と、3話の高尾山（7点）や10話の帰省回（7点）など「大学生の今しかない充実感と空気感」の解像度が抜群に高く、続きが見たくなる良作。",
     "yokota": {
@@ -8233,9 +8293,14 @@
       "青春",
       "学園"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx170942-KKcLfQzV57nG.jpg",
+    "officialUrl": "https://aonohako-anime.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "アオのハコ Season２"
+      }
+    ],
     "summary": "序盤〜中盤は主人公・大喜のモノローグ過多やピュアすぎる少女漫画ノリ・停滞感にかなり苦しんだが、千夏先輩の魅力と雛の負けヒロインムーブに支えられて視聴継続。24話の雛の散り際と落ち葉の演出（6点）では思わず真剣に向き合えた。",
     "yokota": {
       "scored": false,
@@ -8532,9 +8597,14 @@
       "タイムリープ",
       "魔女"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158709-WFA0RHloDvPl.jpg",
+    "officialUrl": "https://unnamedmemory.com/",
+    "relations": [
+      {
+        "relationType": "続編",
+        "title": "Unnamed Memory Act.2"
+      }
+    ],
     "summary": "Act.1（1〜12話）＋Act.2（13〜24話）の2クール。駆け足で分かりにくい展開も多々あったが、ティナーシャの可愛さと声の芝居、過去改変と時間軸の仕掛けに惹かれ、最終24話の二重構成とタイトル回収（7点）で大満足の完走。",
     "yokota": {
       "scored": false,
@@ -8833,8 +8903,8 @@
       "医療",
       "推理"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176642-lgDtPlodCMRm.jpg",
+    "officialUrl": "https://atdk-a.com/",
     "relations": [],
     "summary": "青い血や医学知識を活かした医療ミステリー。1話のパワーワードと掴みは面白かったが、2話は容疑者の絞り込みやキャラクター面でやや渋め。（1〜2話記録）",
     "yokota": {
@@ -8925,9 +8995,22 @@
       "俺TUEEE",
       "作画"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx176496-9BDMjAZGEbq4.png",
+    "officialUrl": "https://sololeveling-anime.net/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "俺だけレベルアップな件"
+      },
+      {
+        "relationType": "前作",
+        "title": "俺だけレベルアップな件 -ReAwakening-"
+      },
+      {
+        "relationType": "続編",
+        "title": "俺だけレベルアップな件 - Beyond the System -"
+      }
+    ],
     "summary": "圧倒的な作画クオリティと突き抜けたイキリ無双の爽快感。頭を空っぽにして戦闘を楽しめる思考放棄エンタメとして抜群。（1〜2話記録）",
     "yokota": {
       "scored": false,
@@ -9011,8 +9094,8 @@
       "コメディ",
       "熱い"
     ],
-    "imageUrl": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx180052-i29SxOyEBtXB.jpg",
+    "officialUrl": "https://isekai-red-anime.com/",
     "relations": [],
     "summary": "戦隊ヒーローがそのまま異世界転生するシュールさと、想定以上にしっかりした国政・魔導の背景や絆創戦隊キズナファイブの過去編、終盤の闇落ちブラックのアイロニーまで緩急つけて完走まで楽しめた快作。",
     "yokota": {
