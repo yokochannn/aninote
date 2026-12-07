@@ -2193,10 +2193,12 @@
                 bgImg.src = hasBanner ? anime.bannerImage : anime.imageUrl;
                 bgImg.style.objectPosition = hasBanner ? 'center' : 'center 25%';
                 // バナーは横長前提の画なので、ぼかしを外して見えるようにする（ポスター流用時は従来どおりぼかす）
-                bgImg.classList.toggle('blur-md', !hasBanner);
-                bgImg.style.opacity = hasBanner ? '0.9' : '';
+                // ※クラス切替に頼らずインラインスタイルで確実に適用する
+                bgImg.style.filter = hasBanner ? 'none' : 'blur(12px)';
+                bgImg.style.opacity = hasBanner ? '1' : '0.45';
+                bgImg.style.transform = hasBanner ? 'none' : 'scale(1.05)';
                 overlay.style.background = hasBanner
-                    ? 'linear-gradient(to right, rgba(11,15,25,0.80), rgba(11,15,25,0.55), rgba(11,15,25,0.35))'
+                    ? 'linear-gradient(to right, rgba(11,15,25,0.72), rgba(11,15,25,0.45), rgba(11,15,25,0.25))'
                     : '';
                 bgImg.classList.remove('hidden');
                 overlay.classList.remove('hidden');
