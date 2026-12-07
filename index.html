@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniNote — シネマティック・アニメ感想＆横田式採点アプリ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://graphql.anilist.co">
+    <link rel="dns-prefetch" href="https://graphql.anilist.co">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cine-bg bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col pb-24 transition-colors duration-200 selection:bg-amber-400 selection:text-slate-950">
+
+    <!-- ==========================================
+         ヘッダー
+    =========================================== -->
+    <header class="cine-surface sticky top-0 z-30 bg-white/85 dark:bg-[#0B0F19]/80 border-b border-slate-200 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- ブランドロゴ -->
+            <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/25 shrink-0 group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg font-extrabold tracking-tight leading-none">AniNote</h1>
+                        <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            ローカル保存のみ
+                        </span>
+                    </div>
+                    <p id="headerSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">シネマティック・アニメ感想＆横田式採点</p>
+                </div>
+            </button>
+
+            <!-- 右側アクション -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="openSettingsBtn" type="button" title="設定・バックアップ" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-200/80 dark:border-white/10 text-xs font-bold transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span class="hidden sm:inline">設定</span>
+                </button>
+                <button id="themeToggleBtn" type="button" title="ライト／ダーク切替" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+                    <svg class="w-5 h-5 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         メインコンテンツ領域
+    =========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+        <!-- ======================================
+             TAB 1: 視聴中・記録ビュー
+        ======================================= -->
+        <div id="viewWatching" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center gap-2">
+                        <span>視聴中・記録</span>
+                        <span id="watchingCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brand-600/20 text-brand-600 dark:text-brand-300 border border-brand-500/30">0作品</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">今追いかけている作品をワンタップで「＋1話記録」・完走したら横田式17項目採点へ</p>
+                </div>
+                <button id="watchingGoAddBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-brand-600/25 transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span>視聴中の作品を追加</span>
+                </button>
+            </div>
+
+            <div id="watchingGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <div id="watchingEmpty" class="hidden cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-3xl p-10 text-center space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-500/15 text-brand-400 flex items-center justify-center">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <p class="font-bold text-base">現在「視聴中」の作品はありません</p>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">「＋ 追加」タブから今期アニメを登録するか、アーカイブ・サジェストからステータスを「視聴中」に変更してください。</p>
+            </div>
+        </div>
+
+        <!-- ======================================
+             TAB 2: アーカイブビュー（全作品図鑑）
+        ======================================= -->
+        <div id="viewArchive" class="hidden space-y-5">
+            <!-- 記録チェックパネル -->
+            <section id="recordCheckSection" class="cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-4"></section>
+
+            <!-- 統計サマリー -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-4">
+                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">登録作品数</p>
+                    <p class="mt-1 text-2xl font-black"><span id="statWorks">0</span><span class="text-xs font-medium text-slate-400 ml-1">作品</span></p>
+                </div>
+                <div class="cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-4">
+                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">記録済み総話数</p>
+                    <p class="mt-1 text-2xl font-black text-brand-500 dark:text-brand-400"><span id="statEpisodes">0</span><span class="text-xs font-medium text-slate-400 ml-1">話</span></p>
+                </div>
+                <div class="cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-4">
+                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">総合スコア平均</p>
+                    <p class="mt-1 text-2xl font-black text-amber-500 dark:text-amber-400"><span id="statAvg100">-</span><span class="text-xs font-medium text-slate-400 ml-1">/100</span></p>
+                </div>
+                <div class="cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-4">
+                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">★神回数（8点）</p>
+                    <p class="mt-1 text-2xl font-black text-emerald-500 dark:text-emerald-400"><span id="statBestEps">0</span><span class="text-xs font-medium text-slate-400 ml-1">回</span></p>
+                </div>
+            </section>
+            <!-- アーカイブ表示モード切替バー（図鑑一覧 / 総合ランキング / ★神回まとめ / 統計） -->
+            <section class="flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex flex-wrap p-1 rounded-2xl cine-card bg-slate-200/70 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10 gap-1">
+                    <button type="button" data-archive-mode="grid" class="archive-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">📚 図鑑一覧</button>
+                    <button type="button" data-archive-mode="ranking" class="archive-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">🏆 総合ランキング</button>
+                    <button type="button" data-archive-mode="best" class="archive-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">★ 神回まとめ <span id="archiveBestModeCount" class="ml-1 text-[10px] opacity-85"></span></button>
+                    <button type="button" data-archive-mode="stats" class="archive-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">📊 統計</button>
+                </div>
+            </section>
+
+            <!-- 検索・絞り込みパネル -->
+            <section class="cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-2xl p-4 space-y-3">
+                <!-- ステータス絞り込みピル（5区分＋すべて） -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-white/10">
+                    <div id="archiveStatusPills" class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-status="completed" class="archive-status-pill px-3 py-1.5 rounded-xl text-xs font-bold transition-all">視聴完了</button>
+                        <button type="button" data-status="all" class="archive-status-pill px-3 py-1.5 rounded-xl text-xs font-bold transition-all">すべて</button>
+                        <button type="button" data-status="watching" class="archive-status-pill px-3 py-1.5 rounded-xl text-xs font-bold transition-all">視聴中</button>
+                        <button type="button" data-status="plan" class="archive-status-pill px-3 py-1.5 rounded-xl text-xs font-bold transition-all">視聴予定</button>
+                        <button type="button" data-status="on_hold" class="archive-status-pill px-3 py-1.5 rounded-xl text-xs font-bold transition-all">一時中断</button>
+                        <button type="button" data-status="dropped" class="archive-status-pill px-3 py-1.5 rounded-xl text-xs font-bold transition-all">視聴中止</button>
+                    </div>
+                    <button id="bulkFetchMediaBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 text-xs font-bold transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span id="bulkFetchBtnText">画像・スタジオを一括取得</span>
+                    </button>
+                </div>
+
+                <!-- キーワード検索 & セレクト群 -->
+                <div class="flex flex-col lg:flex-row gap-2.5">
+                    <div class="relative flex-1">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <input type="text" id="searchInput" placeholder="作品名・スタジオ・各話の感想・総評を検索..." class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-transparent focus:border-amber-400 outline-none text-sm">
+                        <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                        <select id="typeFilter" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm outline-none cursor-pointer">
+                            <option value="all">すべての形式</option>
+                            <option value="TV">TVアニメ</option>
+                            <option value="Movie">映画・劇場版</option>
+                        </select>
+                        <select id="studioFilter" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm outline-none cursor-pointer">
+                            <option value="all">すべてのスタジオ</option>
+                        </select>
+                        <select id="watchedFilter" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm outline-none cursor-pointer">
+                            <option value="all">すべての視聴時期</option>
+                        </select>
+                        <select id="groupBySelect" class="px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm outline-none cursor-pointer">
+                            <option value="none">グループ化：なし</option>
+                            <option value="season">放送年・クール別</option>
+                            <option value="watched">視聴時期別</option>
+                        </select>
+                        <select id="sortSelect" class="col-span-2 sm:col-span-1 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-xs sm:text-sm font-semibold outline-none cursor-pointer">
+                            <option value="total-desc">総合点が高い順 (100点)</option>
+                            <option value="avg-desc">各話平均が高い順</option>
+                            <option value="watched-desc">視聴時期が新しい順</option>
+                            <option value="season-desc">放送時期が新しい順</option>
+                            <option value="ep-desc">記録話数が多い順</option>
+                            <option value="title-asc">タイトル順</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- タグチップバー -->
+                <div id="tagChipsBar" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+            </section>
+
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                <span id="archiveResultCount">0件を表示中</span>
+                <button id="resetArchiveFiltersBtn" type="button" class="hidden text-amber-500 hover:underline font-bold">フィルターをリセット</button>
+            </div>
+
+            <!-- 作品カード一覧コンテナ -->
+            <div id="archiveContainer" class="space-y-6"></div>
+
+            <div id="archiveEmpty" class="hidden cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-3xl p-12 text-center space-y-2">
+                <p class="font-bold text-base">条件に一致する作品がありません</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">ステータスや検索条件を変更してみてください。</p>
+            </div>
+        </div>
+
+        <!-- ======================================
+             TAB 3: ＋ 作品追加 ＆ データ管理ビュー
+        ======================================= -->
+        <div id="viewAdd" class="hidden max-w-3xl mx-auto space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">新しいアニメを登録</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">AniListから候補を選んでキービジュアル・制作スタジオ・話数・関連作を自動入力できます</p>
+            </div>
+
+            <form id="addTabForm" class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                <!-- タイトル＋AniList検索 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">作品タイトル <span class="text-rose-500">*</span></label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="addTitleInput" required placeholder="例：葬送のフリーレン" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-white/10 focus:border-amber-400 outline-none text-sm">
+                        <button type="button" id="addTabAutoFetchBtn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shrink-0 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <span>AniList候補を検索</span>
+                        </button>
+                    </div>
+                    <!-- AniList候補パネル -->
+                    <div id="addCandidateResults" class="hidden mt-3 p-3 rounded-2xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-white/10 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">検索候補をタップして自動入力</span>
+                            <button type="button" id="closeAddCandidatesBtn" class="text-[11px] text-slate-400 hover:text-slate-200">閉じる</button>
+                        </div>
+                        <div id="addCandidateGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- 初期ステータス5区分 -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">初期ステータス</label>
+                    <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="addStatus" value="watching" checked class="peer hidden">
+                            <div class="py-2 px-2 text-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:border-brand-600 text-xs font-bold transition-all">視聴中</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="addStatus" value="completed" class="peer hidden">
+                            <div class="py-2 px-2 text-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 text-xs font-bold transition-all">視聴完了</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="addStatus" value="plan" class="peer hidden">
+                            <div class="py-2 px-2 text-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 peer-checked:bg-amber-500 peer-checked:text-slate-950 peer-checked:border-amber-500 text-xs font-bold transition-all">視聴予定</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="addStatus" value="on_hold" class="peer hidden">
+                            <div class="py-2 px-2 text-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 text-xs font-bold transition-all">一時中断</div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="addStatus" value="dropped" class="peer hidden">
+                            <div class="py-2 px-2 text-center rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-slate-800/60 peer-checked:bg-rose-600 peer-checked:text-white peer-checked:border-rose-600 text-xs font-bold transition-all">視聴中止</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 形式・総話数・放送年・クール -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">形式</label>
+                        <select id="addTypeInput" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                            <option value="TV">TVアニメ</option>
+                            <option value="Movie">映画・劇場版</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">総話数</label>
+                        <input type="number" id="addTotalEpInput" min="1" max="999" placeholder="例：12" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">放送/公開年</label>
+                        <input type="number" id="addYearInput" min="1960" max="2035" placeholder="例：2026" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div id="addCourWrap">
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">クール</label>
+                        <select id="addCourInput" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                            <option value="">未設定</option>
+                            <option value="冬">冬 (1月)</option>
+                            <option value="春">春 (4月)</option>
+                            <option value="夏">夏 (7月)</option>
+                            <option value="秋">秋 (10月)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 視聴時期・制作スタジオ・タグ -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-xs font-bold text-slate-500 dark:text-slate-400">視聴時期</label>
+                            <button type="button" id="addSetThisMonthBtn" class="text-[11px] font-bold text-amber-500 hover:underline">今月をセット</button>
+                        </div>
+                        <input type="month" id="addWatchedAtInput" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">制作スタジオ</label>
+                        <input type="text" id="addStudioInput" placeholder="例：京都アニメーション" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">タグ（カンマ区切り）</label>
+                        <input type="text" id="addTagsInput" placeholder="例：SF, 青春, 音楽" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                </div>
+
+                <!-- キービジュアル & 公式サイトURL -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">キービジュアル画像URL</label>
+                        <input type="url" id="addImageUrlInput" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">公式サイトURL</label>
+                        <input type="url" id="addOfficialUrlInput" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                </div>
+
+                <div id="addImgPreviewWrap" class="hidden flex items-center gap-3 p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10">
+                    <img id="addImgPreview" src="" alt="プレビュー" class="w-14 h-20 object-cover object-center rounded-xl">
+                    <p class="text-xs text-slate-500 dark:text-slate-400">キービジュアルが設定されています</p>
+                </div>
+                <input type="hidden" id="addRelationsJson" value="[]">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">総評・初期メモ（任意）</label>
+                    <textarea id="addSummaryInput" rows="3" placeholder="視聴前の期待やメモなど..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none"></textarea>
+                </div>
+
+                <div class="flex justify-end pt-2">
+                    <button type="submit" class="px-6 py-3 rounded-xl gold-badge font-extrabold text-sm transition-transform active:scale-95">
+                        この作品を登録する
+                    </button>
+                </div>
+            </form>
+
+            <!-- データ管理メニュー -->
+            <section class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div>
+                    <h3 class="text-base font-extrabold">ローカルデータ管理</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">元ファイル（Googleスライド等）には一切触れず、ブラウザ内データのみを操作します。</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="addTabBulkFetchBtn" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>未取得の画像・スタジオを一括補完</span>
+                    </button>
+                    <button id="exportJsonBtn" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-bold transition-colors">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>JSONバックアップ</span>
+                    </button>
+                    <label class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                        <span>JSONから復元</span>
+                        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden">
+                    </label>
+                    <button id="resetDataBtn" type="button" class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/25 text-rose-500 dark:text-rose-400 text-xs sm:text-sm font-bold transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>初期データに戻す</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ======================================
+             TAB 4: サジェスト＆採点DNA分析ビュー
+        ======================================= -->
+        <div id="viewSuggest" class="hidden space-y-6">
+            <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">採点DNA分析 ＆ 次の一本</h2>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">横田式17項目と過去の採点傾向からあなたの好みを分析し、未登録のおすすめ作品を提案します</p>
+            </div>
+
+            <!-- DNA分析 & タグ・スタジオ傾向 -->
+            <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base font-extrabold">あなたの採点DNA（3軸バランス）</h3>
+                        <span id="dnaTypeBadge" class="px-3 py-1 rounded-full text-xs font-black gold-badge">分析中</span>
+                    </div>
+                    <p id="dnaSummaryText" class="text-xs sm:text-sm text-slate-500 dark:text-slate-300 leading-relaxed"></p>
+                    <div id="dnaBars" class="space-y-3 pt-1"></div>
+                </div>
+
+                <div class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                    <h3 class="text-base font-extrabold">高評価になりやすいタグ・スタジオ・年代</h3>
+                    <div class="space-y-3.5">
+                        <div>
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">平均スコア上位タグ</p>
+                            <div id="suggestTopTags" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 dark:border-white/10">
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">高評価の制作スタジオ</p>
+                            <div id="suggestTopStudios" class="flex flex-wrap gap-2"></div>
+                        </div>
+                        <div class="pt-2.5 border-t border-slate-100 dark:border-white/10">
+                            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-2">年代別の評価傾向</p>
+                            <div id="suggestEraStats" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 視聴予定（plan）リスト -->
+            <section class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-base font-extrabold flex items-center gap-2">
+                        <span>視聴予定リスト</span>
+                        <span id="planCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300">0作品</span>
+                    </h3>
+                    <button id="planGoAddBtn" type="button" class="text-xs font-bold text-amber-500 hover:underline">＋ 手動で追加</button>
+                </div>
+                <div id="planListContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                <p id="planEmptyMsg" class="hidden text-xs sm:text-sm text-slate-500 dark:text-slate-400 py-4 text-center">現在「視聴予定」の作品はありません。下のおすすめ作品からワンタップで追加できます。</p>
+            </section>
+
+            <!-- AniList連動 未登録おすすめ提案 -->
+            <section class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-extrabold">あなたの好みからおすすめ（AniList連携）</h3>
+                        <p id="recommendReasonText" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">高評価作品のタグ・ジャンル・制作スタジオ傾向から未視聴のおすすめ候補を表示します（候補の閲覧のみで登録は行いません）</p>
+                    </div>
+                    <button id="fetchRecommendBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>おすすめを取得 / 更新</span>
+                    </button>
+                </div>
+                <div id="recommendGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+        </div>
+
+        <!-- ======================================
+             作品詳細ビュー
+        ======================================= -->
+        <div id="viewDetail" class="hidden space-y-5">
+            <!-- 上部ナビバー -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="backFromDetailBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl cine-card bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-bold hover:border-amber-400/50 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    <span>一覧に戻る</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="detailStatusSelect" class="px-3 py-2 rounded-xl cine-card bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-bold outline-none cursor-pointer">
+                        <option value="watching">📺 視聴中</option>
+                        <option value="completed">✅ 視聴完了</option>
+                        <option value="plan">📌 視聴予定</option>
+                        <option value="on_hold">⏸️ 一時中断</option>
+                        <option value="dropped">🛑 視聴中止</option>
+                    </select>
+                    <button id="openYokotaFromDetailBtn" type="button" class="px-3.5 py-2 rounded-xl gold-badge text-xs sm:text-sm font-extrabold transition-transform active:scale-95">
+                        横田式 17項目採点
+                    </button>
+                    <button id="openOtherReviewsBtn" type="button" class="hidden px-3 py-2 rounded-xl cine-card bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold text-indigo-500 dark:text-indigo-300 hover:border-indigo-400 transition-colors">
+                        他メンバーの感想
+                    </button>
+                    <button id="editAnimeMetaBtn" type="button" class="px-3 py-2 rounded-xl cine-card bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-semibold hover:border-brand-400 transition-colors">
+                        作品情報編集
+                    </button>
+                    <button id="copyAllReviewsBtn" type="button" title="感想をコピー" class="p-2 rounded-xl cine-card bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-300 hover:text-amber-400 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </button>
+                    <button id="deleteAnimeBtn" type="button" title="作品を削除" class="p-2 rounded-xl cine-card bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-white/10 text-slate-400 hover:text-rose-500 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 作品ヒーローカード（シネマティック・ダーク＋3軸SVGレーダー） -->
+            <section class="cine-card rounded-3xl overflow-hidden border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/70 shadow-2xl">
+                <div id="detailHeroBanner" class="relative overflow-hidden p-5 sm:p-8 bg-gradient-to-r from-indigo-700 via-purple-700 to-slate-900 text-white">
+                    <img id="detailHeroBgImg" src="" alt="" class="hidden absolute inset-0 w-full h-full object-cover object-center scale-105 blur-md opacity-45 pointer-events-none" onerror="this.classList.add('hidden')">
+                    <div id="detailHeroOverlay" class="hidden absolute inset-0 bg-gradient-to-r from-[#0B0F19]/92 via-[#0B0F19]/75 to-[#0B0F19]/60 pointer-events-none"></div>
+
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center gap-6">
+                        <!-- 左：ポスター＆タイトル・メタデータ -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-5 flex-1 min-w-0">
+                            <div id="detailPosterWrap" class="hidden shrink-0 w-28 sm:w-36 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl ring-2 ring-white/20 bg-slate-900">
+                                <img id="detailPosterImg" src="" alt="" class="w-full h-full object-cover object-center" onerror="document.getElementById('detailPosterWrap').classList.add('hidden')">
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                    <span id="detailSourceBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-sm"></span>
+                                    <span id="detailTypeBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm"></span>
+                                    <span id="detailSeasonBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm"></span>
+                                    <span id="detailStudioBadge" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/35 border border-indigo-300/30 backdrop-blur-sm"></span>
+                                    <span id="detailWatchedBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-black/35 backdrop-blur-sm"></span>
+                                </div>
+                                <h2 id="detailTitle" class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow"></h2>
+                                <div id="detailTagsList" class="flex flex-wrap items-center gap-1.5 mt-3"></div>
+                                <div id="detailRelationsWrap" class="hidden flex flex-wrap items-center gap-1.5 mt-3 text-[11px]"></div>
+
+                                <div class="flex flex-wrap items-center gap-2 mt-4">
+                                    <a id="detailOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white text-slate-950 hover:bg-slate-100 text-xs font-extrabold shadow-md transition-all">
+                                        <svg class="w-3.5 h-3.5 text-brand-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                        <span>公式ページを開く</span>
+                                    </a>
+                                    <a id="detailSearchOfficialLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/35 hover:bg-black/50 text-white border border-white/20 text-xs font-semibold backdrop-blur-sm transition-colors">
+                                        <span>公式サイトを検索</span>
+                                    </a>
+                                    <button id="detailAutoFetchBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/15 text-xs font-semibold backdrop-blur-sm transition-colors">
+                                        <span>AniList情報を補完</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右：3スコア（各話/50・全体/50・総合/100）＆ 3軸SVGレーダーチャート -->
+                        <div class="shrink-0 flex items-center justify-between sm:justify-center gap-4 bg-black/45 backdrop-blur-xl border border-white/15 rounded-2xl p-4">
+                            <div class="text-center space-y-2 min-w-[118px]">
+                                <div class="gold-badge rounded-2xl px-3.5 py-2">
+                                    <p class="text-[9px] font-black uppercase tracking-wider opacity-80">総合スコア</p>
+                                    <div class="flex items-baseline justify-center gap-0.5">
+                                        <span id="detailTotal100" class="text-2xl sm:text-3xl font-black tracking-tight">-</span>
+                                        <span class="text-[11px] font-bold opacity-80">/100</span>
+                                    </div>
+                                    <span id="detailTierBadge" class="inline-block text-[10px] font-black">未採点</span>
+                                </div>
+                                <div id="detailSlideScoreBadge" class="hidden rounded-xl bg-white/10 border border-white/15 px-2.5 py-1 text-[10px] text-amber-200 font-bold"></div>
+                                <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                                    <div class="bg-white/10 rounded-lg px-2 py-1">
+                                        <p class="text-white/70">各話</p>
+                                        <p id="heroEp50" class="font-extrabold text-white">-</p>
+                                    </div>
+                                    <div class="bg-white/10 rounded-lg px-2 py-1">
+                                        <p class="text-white/70">全体</p>
+                                        <p id="heroOverall50" class="font-extrabold text-emerald-300">-</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="heroRadarWrap" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center shrink-0"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 折れ線グラフ（★神回アイコン＆3話ライン付き） -->
+                <div id="scoreChartWrapper" class="hidden p-4 sm:p-5 border-t border-slate-100 dark:border-white/10">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <p class="text-xs font-bold text-slate-500 dark:text-slate-400">各話スコア推移（クリックで該当話数へジャンプ）</p>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+                            <span class="inline-flex items-center gap-1"><span class="text-amber-400">★</span>神回</span>
+                            <span class="inline-flex items-center gap-1"><span class="w-3 border-t border-dashed border-amber-400 inline-block"></span>3話ライン</span>
+                            <span>1〜8点</span>
+                        </div>
+                    </div>
+                    <div id="scoreChartBars" class="w-full overflow-x-auto bg-slate-50 dark:bg-slate-950/60 rounded-2xl border border-slate-200/70 dark:border-white/10 p-3"></div>
+                </div>
+            </section>
+
+            <!-- 詳細サブタブ（各話感想 / 総評 / 横田式スコア内訳） -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex p-1 rounded-2xl cine-card bg-slate-200/70 dark:bg-slate-900/80 border border-slate-200 dark:border-white/10">
+                    <button type="button" data-detail-tab="episodes" class="detail-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">各話感想</button>
+                    <button type="button" data-detail-tab="summary" class="detail-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">総評・考察</button>
+                    <button type="button" data-detail-tab="yokota" class="detail-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">横田式内訳</button>
+                </div>
+                <button id="addEpisodeBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-brand-600/20 transition-all active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span>各話感想を入力</span>
+                </button>
+            </div>
+
+            <!-- サブタブ1: 各話感想リスト -->
+            <div id="detailPanelEpisodes" class="space-y-4">
+                <!-- 著者1タップ切替バー（基本は横田、他メンバーがいれば1タップで切替） -->
+                <div id="epAuthorSwitcher" class="hidden flex flex-wrap items-center gap-1.5"></div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2">
+                        <select id="epScoreFilter" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 font-semibold outline-none">
+                            <option value="all">すべての点数</option>
+                            <option value="best">★ 神回のみ</option>
+                            <option value="7">7点以上</option>
+                            <option value="6">6点以上</option>
+                            <option value="5">5点以下</option>
+                        </select>
+                        <button id="toggleEpOrderBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 font-semibold hover:border-amber-400 transition-colors">話数：昇順 ↑</button>
+                    </div>
+                    <span id="epFilterCount" class="text-slate-500 dark:text-slate-400"></span>
+                </div>
+                <div id="episodesList" class="space-y-3.5"></div>
+                <div id="episodesEmpty" class="hidden cine-card bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-3xl p-10 text-center space-y-3">
+                    <p class="font-bold text-sm">各話の感想はまだありません</p>
+                    <button id="emptyAddEpBtn" type="button" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">最初の感想を記録する</button>
+                </div>
+            </div>
+
+            <!-- サブタブ2: 総評・考察 -->
+            <div id="detailPanelSummary" class="hidden">
+                <div class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-base font-extrabold">作品全体の総評・考察メモ</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black gold-badge">著者：横田</span>
+                        </div>
+                        <button id="toggleEditSummaryBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-xs font-bold transition-colors">総評を編集</button>
+                    </div>
+                    <div id="summaryDisplay" class="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-slate-700 dark:text-slate-200"></div>
+                    <div id="summaryEditorWrap" class="hidden space-y-3">
+                        <textarea id="summaryTextarea" rows="8" placeholder="作品全体の総評・テーマ分析・印象に残った演出などを自由に記録..." class="w-full p-4 rounded-2xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-white/10 focus:border-amber-400 outline-none text-sm leading-relaxed"></textarea>
+                        <div class="flex justify-end gap-2">
+                            <button id="cancelSummaryBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">キャンセル</button>
+                            <button id="saveSummaryBtn" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">保存する</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 他メンバーの総評（著者名つきで並列表示） -->
+                <div id="otherSummariesContainer" class="hidden space-y-3 mt-4"></div>
+            </div>
+
+            <!-- サブタブ3: 横田式スコア内訳 -->
+            <div id="detailPanelYokota" class="hidden space-y-4">
+                <div class="cine-card bg-white dark:bg-slate-900/65 border border-slate-200 dark:border-white/10 rounded-3xl p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base font-extrabold">横田式・全体評価（50点満点）内訳</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">STORY(20点) + QUALITY(15点) + CHARACTER(15点)</p>
+                        </div>
+                        <button id="editYokotaFromTabBtn" type="button" class="px-4 py-2 rounded-xl gold-badge text-xs font-extrabold">17項目を採点・編集</button>
+                    </div>
+                    <div id="yokotaDetailBars" class="space-y-4"></div>
+                    <div id="yokotaDetailGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-slate-100 dark:border-white/10"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         固定ボトムナビゲーション（4タブ構成）
+    =========================================== -->
+    <nav class="cine-surface fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0B0F19]/92 border-t border-slate-200 dark:border-white/10 shadow-2xl">
+        <div class="max-w-3xl mx-auto px-2 py-1.5 grid grid-cols-4 gap-1">
+            <button type="button" data-main-tab="watching" class="bottom-nav-btn relative flex flex-col items-center justify-center py-2 rounded-2xl transition-all">
+                <span id="navWatchingBadge" class="hidden absolute top-1 right-1/4 translate-x-3 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-black flex items-center justify-center">0</span>
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[10px] sm:text-xs font-bold">視聴中</span>
+            </button>
+            <button type="button" data-main-tab="archive" class="bottom-nav-btn flex flex-col items-center justify-center py-2 rounded-2xl transition-all">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                <span class="text-[10px] sm:text-xs font-bold">アーカイブ</span>
+            </button>
+            <button type="button" data-main-tab="add" class="bottom-nav-btn flex flex-col items-center justify-center py-2 rounded-2xl transition-all">
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[10px] sm:text-xs font-bold">＋ 追加</span>
+            </button>
+            <button type="button" data-main-tab="suggest" class="bottom-nav-btn relative flex flex-col items-center justify-center py-2 rounded-2xl transition-all">
+                <span id="navPlanBadge" class="hidden absolute top-1 right-1/4 translate-x-3 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-black flex items-center justify-center">0</span>
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                <span class="text-[10px] sm:text-xs font-bold">サジェスト</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         ボトムシート 1: 各話感想の追加・編集
+    =========================================== -->
+    <div id="episodeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border-t sm:border border-slate-200 dark:border-white/10 w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+                <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+            </div>
+            <div class="px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between shrink-0">
+                <h3 id="episodeModalTitle" class="text-base sm:text-lg font-extrabold truncate">各話の感想を追加</h3>
+                <button type="button" class="close-modal-btn p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10" data-target="episodeModal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="episodeForm" class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+                <input type="hidden" id="editEpisodeId">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">話数ラベル <span class="text-rose-500">*</span></label>
+                        <input type="text" id="epLabelInput" required placeholder="例：1話" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">点数メモ（任意）</label>
+                        <input type="text" id="epScoreNoteInput" placeholder="例：6→7点 / 演出最高" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 outline-none text-sm">
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <label class="text-xs font-bold text-slate-500 dark:text-slate-400">評価点数（7点基準・例外8点）</label>
+                    <button type="button" id="epBestToggleBtn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 transition-all">
+                        <span>★</span><span>神回マーク</span>
+                    </button>
+                </div>
+                <div id="scorePicker" class="grid grid-cols-5 sm:grid-cols-9 gap-1.5"></div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">あらすじ・要約（任意）</label>
+                    <input type="text" id="epPlotInput" placeholder="話の展開メモなど..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">感想本文 <span class="text-rose-500">*</span></label>
+                    <textarea id="epReviewInput" rows="5" required placeholder="この回の感想を入力..." class="w-full p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 focus:border-amber-400 outline-none text-sm leading-relaxed"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" class="close-modal-btn px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold" data-target="episodeModal">キャンセル</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-600/20">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ボトムシート 2: 横田式 全体評価（17項目採点）
+    =========================================== -->
+    <div id="yokotaModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border-t sm:border border-slate-200 dark:border-white/10 w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+                <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+            </div>
+            <div class="px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <h3 class="text-base sm:text-lg font-extrabold truncate">横田式 全体評価（17項目採点）</h3>
+                    <p id="yokotaModalAnimeTitle" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                </div>
+                <button type="button" class="close-modal-btn p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10" data-target="yokotaModal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- リアルタイム計算プレビューバー -->
+            <div class="px-6 py-3 bg-slate-50 dark:bg-slate-950/70 border-b border-slate-200 dark:border-white/10 grid grid-cols-3 gap-2 text-center shrink-0">
+                <div class="rounded-xl bg-white dark:bg-white/5 p-2 border border-slate-200 dark:border-white/10">
+                    <p class="text-[10px] font-bold text-slate-400">各話評価</p>
+                    <p id="ykLiveEp50" class="text-base font-black">-</p>
+                </div>
+                <div class="rounded-xl bg-white dark:bg-white/5 p-2 border border-slate-200 dark:border-white/10">
+                    <p class="text-[10px] font-bold text-slate-400">全体評価</p>
+                    <p id="ykLiveOverall50" class="text-base font-black text-emerald-500 dark:text-emerald-400">-</p>
+                </div>
+                <div class="rounded-xl gold-badge p-2">
+                    <p class="text-[10px] font-black opacity-80">総合スコア</p>
+                    <p id="ykLiveTotal100" class="text-base font-black">-</p>
+                </div>
+            </div>
+
+            <!-- 17項目スライダー本体 -->
+            <form id="yokotaForm" class="flex flex-col flex-1 min-h-0">
+                <div id="yokotaSlidersContainer" class="p-5 sm:p-6 space-y-6 overflow-y-auto flex-1"></div>
+                <div class="px-5 sm:px-6 py-3.5 bg-white/95 dark:bg-[#0B0F19]/95 border-t border-slate-200 dark:border-white/10 flex justify-end gap-2 shrink-0">
+                    <button type="button" class="close-modal-btn px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold" data-target="yokotaModal">キャンセル</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl gold-badge text-xs sm:text-sm font-extrabold">採点を保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         モーダル 3: 作品情報編集
+    =========================================== -->
+    <div id="animeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border-t sm:border border-slate-200 dark:border-white/10 w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between shrink-0">
+                <h3 class="text-base sm:text-lg font-extrabold">作品情報・タグ・画像を編集</h3>
+                <button type="button" class="close-modal-btn p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10" data-target="animeModal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="animeEditForm" class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+                <input type="hidden" id="editAnimeId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">作品タイトル <span class="text-rose-500">*</span></label>
+                    <input type="text" id="editAnimeTitle" required class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">形式</label>
+                        <select id="editAnimeType" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                            <option value="TV">TVアニメ</option>
+                            <option value="Movie">映画</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">総話数</label>
+                        <input type="number" id="editAnimeTotalEp" min="1" max="999" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">放送年</label>
+                        <input type="number" id="editAnimeYear" min="1960" max="2035" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">クール</label>
+                        <select id="editAnimeCour" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                            <option value="">未設定</option>
+                            <option value="冬">冬</option>
+                            <option value="春">春</option>
+                            <option value="夏">夏</option>
+                            <option value="秋">秋</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">視聴時期</label>
+                        <input type="month" id="editAnimeWatchedAt" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">制作スタジオ</label>
+                        <input type="text" id="editAnimeStudio" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">カスタムタグ（カンマ区切り）</label>
+                    <input type="text" id="editAnimeTags" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">キービジュアル画像URL</label>
+                    <input type="url" id="editAnimeImageUrl" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">公式サイトURL</label>
+                    <input type="url" id="editAnimeOfficialUrl" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-sm outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" class="close-modal-btn px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold" data-target="animeModal">キャンセル</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-extrabold">更新する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         モーダル 4: 汎用確認ダイアログ（alert/confirm代替）
+    =========================================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/10 w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4">
+            <h3 id="confirmTitle" class="text-base font-extrabold">確認</h3>
+            <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold" data-target="confirmModal">キャンセル</button>
+                <button id="confirmOkBtn" type="button" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">実行する</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ボトムシート 5: 他メンバーの感想（サブ閲覧専用）
+    =========================================== -->
+    <div id="otherReviewsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border-t sm:border border-slate-200 dark:border-white/10 w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+                <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+            </div>
+            <div class="px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-base sm:text-lg font-extrabold truncate">他メンバーの感想（サブ閲覧）</h3>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-500 dark:text-indigo-300 border border-indigo-500/30 shrink-0">横田視聴済み作品</span>
+                    </div>
+                    <p id="otherReviewsModalTitle" class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"></p>
+                </div>
+                <button type="button" class="close-modal-btn p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10" data-target="otherReviewsModal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="otherReviewerTabs" class="px-6 py-2.5 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-white/10 flex items-center gap-1.5 overflow-x-auto shrink-0"></div>
+            <div id="otherReviewsBody" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ボトムシート 6: クイック記録（視聴中作品専用）
+    =========================================== -->
+    <div id="quickRecordModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border-t sm:border border-slate-200 dark:border-white/10 w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+                <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+            </div>
+            <div class="px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-brand-600 text-white shrink-0">クイック記録</span>
+                        <h3 id="quickRecordTitle" class="text-base sm:text-lg font-extrabold truncate"></h3>
+                    </div>
+                    <p id="quickRecordSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                </div>
+                <button type="button" class="close-modal-btn p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10" data-target="quickRecordModal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form id="quickRecordForm" class="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+                <input type="hidden" id="quickRecordAnimeId">
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-white/10">
+                    <label for="quickEpNumInput" class="text-xs font-bold text-slate-500 dark:text-slate-400">記録する話数</label>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-slate-400">第</span>
+                        <input type="number" id="quickEpNumInput" min="1" max="9999" required class="w-20 px-2.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-center text-sm font-extrabold outline-none focus:border-amber-400">
+                        <span class="text-xs font-bold text-slate-400">話</span>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-bold text-slate-500 dark:text-slate-400">点数（7点満点）</label>
+                        <button type="button" id="quickBestToggleBtn" class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 transition-all">
+                            <span>★</span><span>神回フラグ</span>
+                        </button>
+                    </div>
+                    <div id="quickScorePicker" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5"></div>
+                </div>
+                <div>
+                    <label for="quickReviewInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">感想コメント <span class="text-rose-500">*</span></label>
+                    <textarea id="quickReviewInput" rows="4" required placeholder="観終わった直後の感想をサクッと記録..." class="w-full p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 focus:border-amber-400 outline-none text-sm leading-relaxed"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" class="close-modal-btn px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold" data-target="quickRecordModal">キャンセル</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-600/20">保存する</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         モーダル 7: 最終話到達時のステータス変更提案
+    =========================================== -->
+    <div id="finalEpSuggestModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border border-amber-400/40 w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl gold-badge flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="text-base font-extrabold">最終話まで記録しました！</h3>
+                    <p id="finalEpSuggestTitle" class="text-xs text-slate-500 dark:text-slate-400 truncate"></p>
+                </div>
+            </div>
+            <p id="finalEpSuggestMessage" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div class="flex flex-col gap-2 pt-1">
+                <button id="finalEpMarkCompletedBtn" type="button" class="w-full py-2.5 px-4 rounded-xl gold-badge text-xs sm:text-sm font-extrabold transition-transform active:scale-95">
+                    視聴完了に変更する（横田式採点へ）
+                </button>
+                <button type="button" class="close-modal-btn w-full py-2.5 px-4 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs sm:text-sm font-bold" data-target="finalEpSuggestModal">
+                    このまま「視聴中」を続ける
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         ボトムシート 8: 設定（バックアップ・Neon連携）
+    =========================================== -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-slate-950/80 backdrop-blur-md">
+        <div class="sheet-anim bg-white dark:bg-[#111827] border-t sm:border border-slate-200 dark:border-white/10 w-full max-w-xl rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+                <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+            </div>
+            <div class="px-6 py-3.5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <h3 class="text-base sm:text-lg font-extrabold">設定 — バックアップ</h3>
+                </div>
+                <button type="button" class="close-modal-btn p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10" data-target="settingsModal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
+                <!-- バックアップ 1: JSONファイル -->
+                <section class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-sm font-extrabold">JSONファイル バックアップ</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">手元にファイルとして書き出し・復元できます</p>
+                        </div>
+                        <span id="lastExportDateBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">最終書き出し：未実行</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button id="settingsExportJsonBtn" type="button" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-emerald-600/20 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>JSONを書き出す</span>
+                        </button>
+                        <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-xs sm:text-sm font-bold cursor-pointer transition-colors">
+                            <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span>JSONから復元する</span>
+                            <input type="file" id="settingsImportJsonInput" accept=".json,application/json" class="hidden">
+                        </label>
+                    </div>
+                </section>
+
+                <!-- バックアップ 2: 自動バックアップ（直近10世代） -->
+                <section class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-sm font-extrabold">自動バックアップ（直近10回分）</h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">保存するたびに変更前の状態をブラウザ内へ自動で残します</p>
+                        </div>
+                        <span id="autoBackupCountBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">0 / 10件</span>
+                    </div>
+                    <div id="autoBackupList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+                </section>
+
+                <!-- バックアップ 3: Neon (Postgres) -->
+                <section class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-sm font-extrabold flex items-center gap-1.5">
+                                <span>Neon（Postgres）バックアップ</span>
+                            </h4>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">自分のNeonデータベースへデータを保存・復元できます</p>
+                        </div>
+                        <span id="neonConnStatusBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-slate-200/80 dark:bg-white/10 text-slate-500 dark:text-slate-400">未設定</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="neonConnInput" class="block text-xs font-bold text-slate-500 dark:text-slate-400">Neon 接続文字列（Connection String）</label>
+                        <div class="flex gap-1.5">
+                            <input type="password" id="neonConnInput" autocomplete="off" spellcheck="false" placeholder="postgresql://user:pass@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-white/10 focus:border-amber-400 outline-none text-xs font-mono">
+                            <button id="toggleNeonMaskBtn" type="button" title="表示切替" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-600 dark:text-slate-300 shrink-0">表示</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="saveNeonConnBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors">接続情報を保存</button>
+                            <button id="clearNeonConnBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 dark:text-rose-400 border border-rose-500/25 text-xs font-bold transition-colors">接続情報を削除</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10">
+                        <button id="neonSaveBtn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl gold-badge text-xs sm:text-sm font-extrabold disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95">
+                            <span>Neonに今のデータを保存</span>
+                        </button>
+                        <button id="neonLoadBtn" type="button" class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                            <span>Neonから読み込んで戻す</span>
+                        </button>
+                    </div>
+
+                    <div id="neonStatusBox" class="p-3 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-white/10 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed space-y-1">
+                        <p id="neonLastSyncText">Neon最終保存：未実行</p>
+                        <p id="neonStatusMessage" class="hidden font-semibold"></p>
+                    </div>
+
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        ※接続文字列はこのブラウザ内（localStorage）だけに保存され、JSON書き出しには含まれません。Neon未接続時や通信エラー時は、これまで通りブラウザの保存でそのまま動作します。
+                    </p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs sm:text-sm font-bold shadow-2xl max-w-[90vw] text-center"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
