@@ -21491,15 +21491,24 @@
     "slideTier": "",
     "manualTotal": 94.36,
     "scoreScale": 7,
-    "totalEpisodes": "",
-    "studio": "",
+    "totalEpisodes": 13,
+    "studio": "Kyoto Animation",
     "broadcastYear": 2024,
     "broadcastCour": "",
     "watchedAt": "2024",
     "tags": [],
-    "imageUrl": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx109731-EwHzbtywdcyG.png",
+    "officialUrl": "https://anime-eupho.com/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "特別編 響け！ユーフォニアム～アンサンブルコンテスト～"
+      },
+      {
+        "relationType": "外伝",
+        "title": "響け！ユーフォニアム３Extra Episode"
+      }
+    ],
     "summary": "",
     "yokota": {
       "scored": false,
