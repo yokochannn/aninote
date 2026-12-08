@@ -4085,7 +4085,8 @@
                 state.selectedEpIsBest = !state.selectedEpIsBest;
                 updateEpBestToggleUI();
             });
-            document.getElementById('epScore50Input').addEventListener('input', e => {
+            const epScore50El = document.getElementById('epScore50Input');
+            if (epScore50El) epScore50El.addEventListener('input', e => {
                 const v = parseFloat(e.target.value);
                 state.selectedPickerScore = isNaN(v) ? null : Math.min(50, Math.max(0, v));
             });
