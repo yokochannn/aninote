@@ -14787,7 +14787,7 @@
   {
     "id": "kaiju_no_8",
     "title": "怪獣8号",
-    "status": "watching",
+    "status": "dropped",
     "type": "TV",
     "source": "2024春アニメpart1",
     "slideScore": null,
@@ -14798,14 +14798,14 @@
     "studio": "Production I.G",
     "broadcastYear": "2024",
     "broadcastCour": "春",
-    "watchedAt": "2024年春",
+    "watchedAt": "",
     "tags": [
       "アクション",
       "バトル",
       "怪獣",
       "ジャンプ"
     ],
-    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179999-8FuSR5TlOCD1.jpg",
+    "imageUrl": "https://www.animatetimes.com/news/details.php?id=1702566509",
     "bannerImage": "",
     "officialUrl": "https://kaiju-no8.net/en/",
     "relations": [
@@ -15905,7 +15905,7 @@
   },
   {
     "id": "yurucamp_s3",
-    "title": "ゆるキャン△ SEASON3",
+    "title": "ゆるキャン△ SEASON３",
     "status": "watching",
     "type": "TV",
     "source": "2024春アニメpart2",
@@ -15913,20 +15913,33 @@
     "slideTier": "",
     "manualTotal": null,
     "scoreScale": 7,
-    "totalEpisodes": 12,
+    "totalEpisodes": "12",
     "studio": "エイトビット",
-    "broadcastYear": 2024,
+    "broadcastYear": "2024",
     "broadcastCour": "春",
-    "watchedAt": "2024年春",
+    "watchedAt": "",
     "tags": [
       "日常",
       "キャンプ",
       "癒し"
     ],
-    "imageUrl": "",
-    "bannerImage": "",
-    "officialUrl": "",
-    "relations": [],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx155908-2ZOxqbagDxNv.jpg",
+    "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/155908-K8ZgYWWJj3P4.jpg",
+    "officialUrl": "https://yurucamp.jp/third/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "ゆるキャン△ SEASON２"
+      },
+      {
+        "relationType": "外伝",
+        "title": "ゆるキャン△ SEASON３OVA"
+      },
+      {
+        "relationType": "続編",
+        "title": "ゆるキャン△ SEASON４"
+      }
+    ],
     "summary": "リアルな背景描写と「寂しさがあるからこそ楽しみになる」という原点の軸が沁みた3期序盤。（1〜2話記録）",
     "yokota": {
       "scored": false,
