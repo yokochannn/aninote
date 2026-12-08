@@ -34,11 +34,11 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 items: [
                     { key: 'setting', label: '1. 設定（世界観）', weight: 0.2, min: 0, max: 10 },
                     { key: 'structure', label: '2. 構成', weight: 0.2666666667, min: 0, max: 10 },
-                    { key: 'conflict', label: '3. 対立・葛藤', weight: 0.27, min: 0, max: 10 },
-                    { key: 'arc', label: '4. キャラクターアーク', weight: 0.33, min: 0, max: 10 },
-                    { key: 'theme', label: '5. テーマ', weight: 0.13, min: 0, max: 10 },
-                    { key: 'dialogue', label: '6. セリフ', weight: 0.13, min: 0, max: 10 },
-                    { key: 'storyOverall', label: '7. 総合（共感・意外性・信憑性）', weight: 0.67, min: 0, max: 10 },
+                    { key: 'conflict', label: '3. 対立・葛藤', weight: 0.2666666667, min: 0, max: 10 },
+                    { key: 'arc', label: '4. キャラクターアーク', weight: 0.3333333333, min: 0, max: 10 },
+                    { key: 'theme', label: '5. テーマ', weight: 0.1333333333, min: 0, max: 10 },
+                    { key: 'dialogue', label: '6. セリフ', weight: 0.1333333333, min: 0, max: 10 },
+                    { key: 'storyOverall', label: '7. 総合（共感・意外性・信憑性）', weight: 0.6666666667, min: 0, max: 10 },
                     { key: 'scriptAdjust', label: '8. 脚本（黄金法則 加減点 ±2）', weight: 1.0, min: -2, max: 2, isAdjust: true }
                 ]
             },
@@ -48,7 +48,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 max: 15,
                 color: 'from-amber-400 to-orange-500',
                 items: [
-                    { key: 'art', label: '1. 作画', weight: 0.248, min: 0, max: 10 },
+                    { key: 'art', label: '1. 作画', weight: 0.2, min: 0, max: 10 },
                     { key: 'direction', label: '2. 演出', weight: 0.4, min: 0, max: 10 },
                     { key: 'music', label: '3. 音楽', weight: 0.2, min: 0, max: 10 },
                     { key: 'voice', label: '4. 声優', weight: 0.2, min: 0, max: 10 }
@@ -96,7 +96,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'コメディとシリアスの緩急、モノローグに頼らず行動とセリフで見せる表現力が圧巻。23話の櫛枝の「嘘つき」と大河の叫び、24〜25話の親・家族との向き合い方、1話への見事な回収に「ここまで大きく深く強いテーマだとは思わなかった」と非常に高い満足度。',
-                yokota: { scored: true, setting: 7, structure: 9, conflict: 9, arc: 9, theme: 9, dialogue: 9, storyOverall: 9, scriptAdjust: 1, art: 7, direction: 8, music: 8, voice: 9, design: 8, motivation: 9, depth: 9, relationship: 10, growth: 9 },
+                yokota: { scored: true, setting: 8, structure: 9, conflict: 9, arc: 9, theme: 10, dialogue: 9, storyOverall: 9, scriptAdjust: 1, art: 7, direction: 8, music: 9, voice: 10, design: 9, motivation: 9, depth: 9, relationship: 10, growth: 9 },
                 episodes: [
                     { id: 'td1', num: 1, label: '1話', score: 5, review: '強面の見た目に反しておせっかいな竜児と人形のような見た目に反して凶暴な大河。1話としては申し分なくキャラの説明と陰のニュアンスが伝わってきた。' },
                     { id: 'td2', num: 2, label: '2話', score: 7, isBest: true, review: '誤解・偏見への鬱憤を電柱にぶつけるシーンは心の叫び。大事なことはモノローグじゃなく声に出すセリフと行動で表現されていてよい。' },
@@ -121,7 +121,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                     { id: 'td21', num: 21, label: '21話', score: 7, review: '本音を言わない櫛枝と元外面女の亜美の喧嘩が見応えあり。最後の大河の吐露に次への期待が高まる。' },
                     { id: 'td22', num: 22, label: '22話', score: 5, review: '今回は事後でまだ抽象化されたセリフ多かったな。今見えてるものを見失うのはいやと保守的な櫛枝と、好きだから竜児の気持ちを決めつけて尊重しすぎる大河。竜児は周り以上に自分に真剣に向き合えよ。' },
                     { id: 'td23', num: 23, label: '23話', score: 8, isBest: true, scoreNote: '超絶面白い回', review: '最後の5分だけでも十分すぎる内容。櫛枝の大立ち回り「嘘つき」のインパクトと、大河の感情が溢れる叫び。これがとらドラ！か…。' },
-                    { id: 'td24', num: 24, label: '24話', score: 8, scoreNote: '8 or 7点', review: '逃げてたら大人になれないまで考えて行動で示してくるのが自然な動きでやっぱこのアニメすごい。' },
+                    { id: 'td24', num: 24, label: '24話', score: 7, scoreNote: '8 or 7点', review: '逃げてたら大人になれないまで考えて行動で示してくるのが自然な動きでやっぱこのアニメすごい。' },
                     { id: 'td25', num: 25, label: '25話', score: 7, review: '1話と繋がることで物語全体を捉え直すことができた。見たことがない、そう簡単には手に入らない、それが幸せだと最後にわかって深い余韻。' }
                 ]
             },
@@ -143,7 +143,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'オタク、コスプレ、恋愛を通して優しい世界を作るために必要なことを学べるアニメ。圧倒的なセリフ量と声優陣（特に榎木淳弥さん）の説得力、多様性を受け入れつつ普遍的な「好き」の熱量を描く構成が素晴らしい。',
-                yokota: { scored: true, setting: 7, structure: 8, conflict: 8, arc: 8, theme: 9, dialogue: 9, storyOverall: 8, scriptAdjust: 1, art: 7, direction: 7, music: 7, voice: 9, design: 8, motivation: 8, depth: 8, relationship: 8, growth: 8 },
+                yokota: { scored: true, setting: 6, structure: 7, conflict: 8, arc: 7, theme: 9, dialogue: 9, storyOverall: 8, scriptAdjust: 0, art: 7, direction: 7, music: 7, voice: 8, design: 8, motivation: 8, depth: 7, relationship: 7, growth: 7 },
                 episodes: [
                     { id: 'rr1', num: 1, label: '1話', score: 5, review: '榎木淳弥の声ってキモさなくていいな。オタクを肯定してくれるし純粋にオタクできてて楽しそう。' },
                     { id: 'rr2', num: 2, label: '2話', score: 5, review: 'メイン3人とも育ちがいいというか性根が腐ってないから、突飛なコスプレし始めたり主人公好きなモデル女出てきても許容できる。' },
@@ -350,7 +350,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'コンセプトは「受容」。演出・モノローグのセリフ・サブタイトル・佐伯沙弥香のキャラクターと情報開示のステップが高評価。一方でキャラクターへの共感の難しさや感情的ピークのないキス表現にはやや苦しんだ。',
-                yokota: { scored: true, setting: 7, structure: 8, conflict: 8, arc: 7, theme: 8, dialogue: 8, storyOverall: 6, scriptAdjust: 0, art: 8, direction: 9, music: 7, voice: 8, design: 7, motivation: 7, depth: 8, relationship: 8, growth: 7 },
+                yokota: { scored: true, setting: 8, structure: 7, conflict: 7, arc: 7, theme: 8, dialogue: 8, storyOverall: 7, scriptAdjust: 0, art: 6, direction: 9, music: 7, voice: 8, design: 7, motivation: 7, depth: 8, relationship: 9, growth: 7 },
                 episodes: [
                     { id: 'yk1', num: 1, label: '1話', score: 6, review: '「辞書で引けば意味はわかるけど私のものになってはくれない」。青春真っ只中で恋愛に冷めている感覚を丁寧に表現。' },
                     { id: 'yk2', num: 2, label: '2話', score: 5, review: '佐伯沙弥香が拗ねてるのかわいい。初めて共感できる人に出会って特別を手に入れた燈子と、変わらずあれよと思う侑の対比が顕著。' },
@@ -4785,7 +4785,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'リッチな作画・演出や五条くんの人に頼れる成長、ジュジュ様の掘り下げが好印象。過剰な演出や都会陽キャノリに胃もたれする場面もありつつ、22話のマリンのピュアさ（6点）や23話のジュジュ様回は高評価。',
-                yokota: createDefaultYokota(6, false),
+                yokota: { scored: true, setting: 6, structure: 6, conflict: 5, arc: 6, theme: 6, dialogue: 6, storyOverall: 6, scriptAdjust: 0, art: 7, direction: 7, music: 7, voice: 8, design: 7, motivation: 6, depth: 5, relationship: 6, growth: 5 },
                 episodes: [
                     { id: 'ksk13', num: 13, label: '13話', score: 5, review: 'いちいち動くし演出凝ってて人も金かかってんなー。バニーコスはふーんえっちじゃんでした。都会高校生の圧倒的陽波動で胃もたれしそう。五条くんがコンプレックスに思ってた自分の趣味を周りがなにも思ってなくて、価値観のブレイクスルーがあったところは結構大きかったけどあっさりだったな。' },
                     { id: 'ksk14', num: 14, label: '14話', score: 5, review: '五条くんマリンのこと好きすぎるやろ。相変わらず演出コテコテだけど普通パートを凝らしている感じはある。液体のり使ったり新たな出会いがコスをアップデートしてきてる。' },
@@ -4817,7 +4817,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: '大学生編。序盤の掛け合いや6話の対立構図は悪くないものの、全体として感情が乗りにくく、麻衣さんの振る舞いやセリフ頼みの展開・ご都合感にやや厳しめの評価。',
-                yokota: createDefaultYokota(6, false),
+                yokota: { scored: true, setting: 5, structure: 6, conflict: 5, arc: 5, theme: 5, dialogue: 5, storyOverall: 5, scriptAdjust: 0, art: 6, direction: 6, music: 6, voice: 7, design: 6, motivation: 5, depth: 5, relationship: 5, growth: 5 },
                 episodes: [
                     { id: 'abs1', num: 1, label: '1話', score: 5, review: '祥子ちゃんが一番かわいい。新キャラ出てきて大学生編入ったけど女友達ばっかで特殊環境すぎるね。咲太たちのゆるボケツッコミは和む。今はフラットな感じで楽に見れそう。' },
                     { id: 'abs2', num: 2, label: '2話', score: 5, review: '個性全開で天然系の卯月が思春期症候群で周囲の人間に合わせて空気を読むようになってしまった。過去の亡霊として馴染めず友達ができなかった話もあり、アイドルとしての不安も抱えているため次回どう乗り越えるかだな。' },
@@ -4850,7 +4850,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'マチュの「普通への違和感」やクランバトル、三角関係の面白さ（4話：6点）に惹かれつつ、中盤以降は後出し情報や宇宙世紀ネタ・政治劇でやや混乱。最終話で「自分のために生きる・自由」へと戻して着地した点を評価。',
-                yokota: createDefaultYokota(6, false),
+                yokota: { scored: true, setting: 6, structure: 6, conflict: 6, arc: 5, theme: 6, dialogue: 5, storyOverall: 5, scriptAdjust: 0, art: 9, direction: 6, music: 7, voice: 8, design: 7, motivation: 6, depth: 4, relationship: 5, growth: 5 },
                 episodes: [
                     { id: 'gqx1', num: 1, label: '1話', score: 5, review: '映画館でも一応見たけど、マチュはきれいに巻き込まれたな。運び屋のニャアンとの出会いも再会も偶然のような必然の感覚があって掴まれた。スペースコロニーもクランバトルも設定として社会性が覗けてわくわくする。' },
                     { id: 'gqx2', num: 2, label: '2話', score: 4, review: 'シャアの過去if？らしいけど、ここだけBGMが異常に古臭くてコテコテだし、本家知らない身としてはどうでもよかったし、はやくマチュ出してほしかった。脳波で制御は直感的でいいね。' },

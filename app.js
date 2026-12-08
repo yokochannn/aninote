@@ -134,31 +134,43 @@
         }
 
         // 横田シート採点方式 厳密計算
-        function calcYokotaScores(y) {
+        function calcYokotaScores(y, anime) {
             if (!y) return { scored: false, story: 0, quality: 0, character: 0, overall: 0 };
             const n = (k, def = 0) => (typeof y[k] === 'number' && !isNaN(y[k]) ? y[k] : def);
+            // STORY（/20）：横田シート（アニメ分析点数計算シート）の厳密係数
             const story =
-                n('setting') * 0.2 +
-                n('structure') * 0.2666666667 +
-                n('conflict') * 0.27 +
-                n('arc') * 0.33 +
-                n('theme') * 0.13 +
-                n('dialogue') * 0.13 +
-                n('storyOverall') * 0.67 +
+                n('setting') * (6 / 30) +
+                n('structure') * (8 / 30) +
+                n('conflict') * (8 / 30) +
+                n('arc') * (10 / 30) +
+                n('theme') * (4 / 30) +
+                n('dialogue') * (4 / 30) +
+                n('storyOverall') * (20 / 30) +
                 n('scriptAdjust') * 1.0;
 
-            const quality =
-                n('art') * 0.248 +
-                n('direction') * 0.4 +
-                n('music') * 0.2 +
-                n('voice') * 0.2;
+            // QUALITY（/15）：作画の重みは「視聴年−放送年」で変動するシートの式どおり
+            let artWeight = 1 / 5;
+            if (anime) {
+                const by = typeof anime.broadcastYear === 'number' ? anime.broadcastYear : parseInt(anime.broadcastYear, 10);
+                const wm = String(anime.watchedAt || '').match(/\d{4}/);
+                const wy = wm ? parseInt(wm[0], 10) : NaN;
+                if (!isNaN(by) && !isNaN(wy)) artWeight = (1 + (wy - by) / 50) / 5;
+            }
+            const quality = (
+                n('art') * artWeight +
+                n('direction') * (10 / 25) +
+                n('music') * (5 / 25) +
+                n('voice') * (5 / 25)
+            ) * (15 / 10);
 
-            const character =
-                n('design') * 0.07142857143 +
-                n('motivation') * 0.1785714286 +
-                n('depth') * 0.3571428571 +
-                n('relationship') * 0.2142857143 +
-                n('growth') * 0.1785714286;
+            // CHARACTER（/15）：分母28の係数 × 15/10
+            const character = (
+                n('design') * (2 / 28) +
+                n('motivation') * (5 / 28) +
+                n('depth') * (10 / 28) +
+                n('relationship') * (6 / 28) +
+                n('growth') * (5 / 28)
+            ) * (15 / 10);
 
             const overall = story + quality + character;
             return {
@@ -185,7 +197,7 @@
             const maxScore = scoredEps.length > 0 ? Math.max(...scoredEps.map(e => e.score)) : 0;
             const bestCount = eps.filter(isGodEpisode).length;
 
-            const yokotaCalc = calcYokotaScores(anime.yokota);
+            const yokotaCalc = calcYokotaScores(anime.yokota, anime);
             let total100 = null;
             if (fifty !== null && yokotaCalc.scored) {
                 total100 = fifty + yokotaCalc.overall;
@@ -1976,7 +1988,7 @@
          */
         function renderSuggestView() {
             // 1. 採点DNA（STORY / QUALITY / CHARACTER 達成率）
-            const scoredList = state.animes.map(a => calcYokotaScores(a.yokota)).filter(y => y.scored);
+            const scoredList = state.animes.map(a => calcYokotaScores(a.yokota, a)).filter(y => y.scored);
             const dnaBars = document.getElementById('dnaBars');
             const dnaBadge = document.getElementById('dnaTypeBadge');
             const dnaSummary = document.getElementById('dnaSummaryText');
@@ -2855,7 +2867,7 @@
             const anime = state.animes.find(a => a.id === state.editingYokotaAnimeId);
             if (!anime) return;
             const yObj = readYokotaFormValues();
-            const yCalc = calcYokotaScores(yObj);
+            const yCalc = calcYokotaScores(yObj, anime);
             const m = calcAnimeMetrics({ ...anime, yokota: yObj });
 
             document.getElementById('ykGroupSub_STORY').textContent = `${yCalc.story.toFixed(2)} / 20`;
