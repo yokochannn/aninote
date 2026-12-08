@@ -24,24 +24,24 @@
     "relations": [],
     "summary": "",
     "yokota": {
-      "scored": false,
-      "setting": 5,
-      "structure": 5,
-      "conflict": 5,
-      "arc": 5,
-      "theme": 5,
-      "dialogue": 5,
-      "storyOverall": 5,
+      "scored": true,
+      "setting": 7,
+      "structure": 7,
+      "conflict": 8,
+      "arc": 8,
+      "theme": 7,
+      "dialogue": 8,
+      "storyOverall": 8,
       "scriptAdjust": 0,
-      "art": 5,
-      "direction": 5,
-      "music": 5,
-      "voice": 5,
-      "design": 5,
-      "motivation": 5,
-      "depth": 5,
-      "relationship": 5,
-      "growth": 5
+      "art": 6,
+      "direction": 7,
+      "music": 7,
+      "voice": 7,
+      "design": 8,
+      "motivation": 7,
+      "depth": 8,
+      "relationship": 9,
+      "growth": 8
     },
     "episodes": [
       {
@@ -26462,6 +26462,14 @@
         "review": "名付けもあかねのままで、夕焼けの茜色が映えてたし、晴れて弟子入りやな。師匠の声が優しさと威厳とがいいバランスでさすがに良かった。",
         "author": "横田",
         "isBest": false
+      },
+      {
+        "id": "ep_1796738668381",
+        "num": 2,
+        "label": "2話",
+        "score": 6,
+        "isBest": false,
+        "review": "父の落語がすごかったと証明するため、という動機を変わらず持ち続けていること、それを自分で決めてやり続けてるの信念があるな。\n初高座の「まんじゅう怖い」で空気を自分のものにしてたし、小学生のころから稽古してきた実力も頷けるファーストインプレッションだった。\n若手実力派も色気とその緩急で場を支配するのがすげぇなって思わされる演出と芝居だった。\n落語というもの自体の面白さや魅力を表現するという部分だけでもわかりやすく描けてるし、ここからキャラクターを掘ったり、芸を磨いたり、落語界のもろもろも要素としてありそうで楽しみだね。"
       }
     ],
     "otherReviews": []
