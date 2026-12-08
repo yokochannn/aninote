@@ -3330,6 +3330,8 @@
         const GH_SYNC_CONFIG = { owner: 'yokochannn', repo: 'aninote', path: 'data.json', branch: 'main' };
         let ghSyncTimer = null;
         let ghSyncInFlight = false;
+        let ghSyncPending = false;
+        let ghSyncFailCount = 0;
         let ghApplyingRemote = false;
 
         function getSavedGithubToken() {
@@ -3442,59 +3444,71 @@
         }
 
         // GitHubへ現在のデータをコミット（Git Data API 経由）
+        // 競合（別の端末・タブや外部コミットでheadが進んだ）場合は、最新のheadを
+        // 読み直して数回リトライする。保存中に追加の編集があった場合も取りこぼさない。
         async function pushToGithub(manual = false) {
             const token = getSavedGithubToken();
             if (!token) {
                 if (manual) setGithubStatusMessage('先にGitHubトークンを保存してください。', 'warn');
                 return false;
             }
-            if (ghSyncInFlight) return false;
+            if (ghSyncInFlight) { ghSyncPending = true; return false; }
             const raw = JSON.stringify(state.animes, null, 2);
             const hash = ghSimpleHash(JSON.stringify(state.animes));
             if (!manual && localStorage.getItem(STORAGE_KEY_GITHUB_LAST_HASH) === hash) return true;
 
             ghSyncInFlight = true;
+            let succeeded = false;
             try {
                 const base = ghRepoBase();
-                const ref = await ghApi(`${base}/git/ref/heads/${GH_SYNC_CONFIG.branch}`);
-                const headSha = ref.object.sha;
-                const headCommit = await ghApi(`${base}/git/commits/${headSha}`);
                 const blob = await ghApi(`${base}/git/blobs`, {
                     method: 'POST',
                     body: { content: ghB64Encode(raw), encoding: 'base64' }
                 });
-                const tree = await ghApi(`${base}/git/trees`, {
-                    method: 'POST',
-                    body: {
-                        base_tree: headCommit.tree.sha,
-                        tree: [{ path: GH_SYNC_CONFIG.path, mode: '100644', type: 'blob', sha: blob.sha }]
-                    }
-                });
-                const commit = await ghApi(`${base}/git/commits`, {
-                    method: 'POST',
-                    body: {
-                        message: `AniNote data sync (${state.animes.length} works)`,
-                        tree: tree.sha,
-                        parents: [headSha]
-                    }
-                });
-                try {
-                    await ghApi(`${base}/git/refs/heads/${GH_SYNC_CONFIG.branch}`, {
-                        method: 'PATCH',
-                        body: { sha: commit.sha }
+                let lastErr = null;
+                for (let attempt = 0; attempt < 4; attempt++) {
+                    if (attempt > 0) await new Promise(r => setTimeout(r, 700 * attempt));
+                    const ref = await ghApi(`${base}/git/ref/heads/${GH_SYNC_CONFIG.branch}`);
+                    const headSha = ref.object.sha;
+                    const headCommit = await ghApi(`${base}/git/commits/${headSha}`);
+                    const tree = await ghApi(`${base}/git/trees`, {
+                        method: 'POST',
+                        body: {
+                            base_tree: headCommit.tree.sha,
+                            tree: [{ path: GH_SYNC_CONFIG.path, mode: '100644', type: 'blob', sha: blob.sha }]
+                        }
                     });
-                } catch (err) {
-                    if (err.status === 422) {
-                        setGithubStatusMessage('GitHub側のデータが新しいため、自動保存を保留しました。「GitHubから読み込んで戻す」で取り込んでから編集してください。', 'warn');
-                        showToast('GitHub側が新しいため同期を保留しました');
-                        return false;
+                    const commit = await ghApi(`${base}/git/commits`, {
+                        method: 'POST',
+                        body: {
+                            message: `AniNote data sync (${state.animes.length} works)`,
+                            tree: tree.sha,
+                            parents: [headSha]
+                        }
+                    });
+                    try {
+                        await ghApi(`${base}/git/refs/heads/${GH_SYNC_CONFIG.branch}`, {
+                            method: 'PATCH',
+                            body: { sha: commit.sha }
+                        });
+                        lastErr = null;
+                        break;
+                    } catch (err) {
+                        if (err.status === 422) { lastErr = err; continue; }
+                        throw err;
                     }
-                    throw err;
+                }
+                if (lastErr) {
+                    setGithubStatusMessage('GitHub側のデータが新しいため、自動保存を保留しました。「GitHubから読み込んで戻す」で取り込んでから編集してください。', 'warn');
+                    showToast('GitHub側が新しいため同期を保留しました');
+                    return false;
                 }
                 try {
                     localStorage.setItem(STORAGE_KEY_GITHUB_LAST_HASH, hash);
                     localStorage.setItem(STORAGE_KEY_GITHUB_LAST_SYNC, new Date().toISOString());
                 } catch (_) {}
+                succeeded = true;
+                ghSyncFailCount = 0;
                 if (manual) {
                     setGithubStatusMessage(`GitHubに ${state.animes.length}作品 のデータを保存しました。`, 'success');
                     showToast(`GitHubに ${state.animes.length}作品を保存しました`);
@@ -3509,6 +3523,21 @@
                 return false;
             } finally {
                 ghSyncInFlight = false;
+                const currentHash = ghSimpleHash(JSON.stringify(state.animes));
+                const hasUnsaved = localStorage.getItem(STORAGE_KEY_GITHUB_LAST_HASH) !== currentHash;
+                if (getSavedGithubToken() && hasUnsaved && !ghApplyingRemote) {
+                    if (succeeded || ghSyncPending) {
+                        // 保存中の追加編集・競合リクエストは間を置いて自動で再送する
+                        ghSyncPending = false;
+                        if (ghSyncTimer) clearTimeout(ghSyncTimer);
+                        ghSyncTimer = setTimeout(() => { pushToGithub(false); }, 1200);
+                    } else if (ghSyncFailCount < 5) {
+                        // 失敗時は少し待って自動リトライ（上限あり）
+                        ghSyncFailCount++;
+                        if (ghSyncTimer) clearTimeout(ghSyncTimer);
+                        ghSyncTimer = setTimeout(() => { pushToGithub(false); }, 15000);
+                    }
+                }
             }
         }
 
