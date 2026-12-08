@@ -21426,14 +21426,14 @@
   {
     "id": "pokemon_riko_roy",
     "title": "ポケットモンスター リコとロイの旅立ち",
-    "status": "watching",
+    "status": "dropped",
     "type": "TV",
     "source": "2023春アニメpart2",
     "slideScore": null,
     "slideTier": "",
     "manualTotal": null,
     "scoreScale": 7,
-    "totalEpisodes": "",
+    "totalEpisodes": 162,
     "studio": "OLM",
     "broadcastYear": 2023,
     "broadcastCour": "春",
@@ -21443,9 +21443,9 @@
       "冒険",
       "成長"
     ],
-    "imageUrl": "",
-    "bannerImage": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx158871-GBM9AMDfDRSu.jpg",
+    "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/158871-PtipBrtn93hB.jpg",
+    "officialUrl": "https://www.tv-tokyo.co.jp/anime/pocketmonster2023/",
     "relations": [
       {
         "relationType": "前作",
@@ -21550,7 +21550,7 @@
   {
     "id": "mashle",
     "title": "マッシュル-MASHLE-",
-    "status": "watching",
+    "status": "dropped",
     "type": "TV",
     "source": "2023春アニメpart2",
     "slideScore": null,
