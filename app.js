@@ -129,7 +129,9 @@
             return 'bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300';
         }
 
-        function isGodEpisode(ep) {
+        function isGodEpisode(ep, scale) {
+            // 神回は7点方式で8点のときのみ（50点方式の映画は対象外）
+            if (scale === 50) return false;
             return Boolean(ep && typeof ep.score === 'number' && ep.score === 8);
         }
 
@@ -187,15 +189,15 @@
             const eps = anime.episodes || [];
             const scoredEps = eps.filter(e => typeof e.score === 'number' && !isNaN(e.score));
             const epCount = eps.length;
-            const scale = anime.scoreScale === 5 ? 5 : 7;
+            const scale = anime.scoreScale === 5 ? 5 : anime.scoreScale === 50 ? 50 : 7;
             const avgRaw = scoredEps.length > 0
                 ? scoredEps.reduce((s, e) => s + e.score, 0) / scoredEps.length
                 : null;
             // avg7 は7点満点へ換算した平均（旧5点方式は ×7/5 で換算）
-            const avg7 = avgRaw !== null ? (scale === 5 ? (avgRaw * 7) / 5 : avgRaw) : null;
+            const avg7 = avgRaw !== null ? (scale === 5 ? (avgRaw * 7) / 5 : scale === 50 ? (avgRaw * 7) / 50 : avgRaw) : null;
             const fifty = avgRaw !== null ? (avgRaw / scale) * 50 : null;
             const maxScore = scoredEps.length > 0 ? Math.max(...scoredEps.map(e => e.score)) : 0;
-            const bestCount = eps.filter(isGodEpisode).length;
+            const bestCount = eps.filter(ep => isGodEpisode(ep, scale)).length;
 
             const yokotaCalc = calcYokotaScores(anime.yokota, anime);
             let total100 = null;
@@ -238,7 +240,7 @@
                 slideScore: typeof item.slideScore === 'number' ? item.slideScore : null,
                 slideTier: item.slideTier || '',
                 manualTotal: (typeof item.manualTotal === 'number' && !isNaN(item.manualTotal)) ? item.manualTotal : null,
-                scoreScale: item.scoreScale === 5 ? 5 : 7,
+                scoreScale: item.scoreScale === 5 ? 5 : item.scoreScale === 50 ? 50 : 7,
                 totalEpisodes: item.totalEpisodes || '',
                 studio: item.studio || '',
                 broadcastYear: item.broadcastYear || '',
@@ -964,7 +966,7 @@
                                     <div class="flex items-center gap-2">
                                         <span class="text-xs font-extrabold">${escapeHtml(latestEp.label)}</span>
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${getScoreBadgeClass(latestEp.score)}">${typeof latestEp.score === 'number' ? `${latestEp.score}点` : '未採点'}</span>
-                                        ${isGodEpisode(latestEp) ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black gold-badge">★神回</span>' : ''}
+                                        ${isGodEpisode(latestEp, anime.scoreScale) ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-black gold-badge">★神回</span>' : ''}
                                     </div>
                                     <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(latestEp.review)}</p>
                                 </div>
@@ -1156,7 +1158,7 @@
             // 統計更新
             const totalWorks = state.animes.length;
             const totalEps = state.animes.reduce((s, a) => s + (a.episodes ? a.episodes.length : 0), 0);
-            const bestEps = state.animes.reduce((s, a) => s + (a.episodes || []).filter(isGodEpisode).length, 0);
+            const bestEps = state.animes.reduce((s, a) => s + (a.episodes || []).filter(ep => isGodEpisode(ep, a.scoreScale)).length, 0);
             const scored100 = state.animes.map(a => calcAnimeMetrics(a).total100).filter(v => v !== null);
             const avg100 = scored100.length > 0 ? (scored100.reduce((s, v) => s + v, 0) / scored100.length).toFixed(1) : '-';
 
@@ -1590,7 +1592,7 @@
             const godEntries = [];
             withMetrics.forEach(({ anime, m }) => {
                 (anime.episodes || []).forEach(ep => {
-                    if (isGodEpisode(ep)) {
+                    if (isGodEpisode(ep, anime.scoreScale)) {
                         godEntries.push({ anime, m, ep });
                     }
                 });
@@ -1667,7 +1669,7 @@
                 if (uniqueKeys.length === 0) return;
 
                 const scoredEps = getYokotaScoredEpisodes(anime);
-                const epSum = scoredEps.reduce((s, e) => s + (anime.scoreScale === 5 ? (e.score * 7) / 5 : e.score), 0);
+                const epSum = scoredEps.reduce((s, e) => s + (anime.scoreScale === 5 ? (e.score * 7) / 5 : anime.scoreScale === 50 ? (e.score * 7) / 50 : e.score), 0);
                 const epCount = scoredEps.length;
 
                 uniqueKeys.forEach(key => {
@@ -1756,9 +1758,9 @@
                 yokotaEps.forEach(ep => {
                     if (typeof ep.score === 'number' && !isNaN(ep.score)) {
                         totalScoredEps += 1;
-                        totalScoreSum += anime.scoreScale === 5 ? (ep.score * 7) / 5 : ep.score;
+                        totalScoreSum += anime.scoreScale === 5 ? (ep.score * 7) / 5 : anime.scoreScale === 50 ? (ep.score * 7) / 50 : ep.score;
                     }
-                    if (isGodEpisode(ep)) {
+                    if (isGodEpisode(ep, anime.scoreScale)) {
                         godCollection.push({ anime, ep, m: calcAnimeMetrics(anime) });
                     }
                 });
@@ -2278,6 +2280,7 @@
                 const notes = [];
                 if (m.isManual) notes.push('総合点は直接入力');
                 if (m.scoreScale === 5) notes.push('旧5点方式（7点換算）');
+                if (m.scoreScale === 50) notes.push('映画（50点満点）');
                 if (notes.length > 0) {
                     scoreNoteEl.textContent = notes.join('・');
                     scoreNoteEl.classList.remove('hidden');
@@ -2368,7 +2371,7 @@
 
             const dotsSvg = pts.map(p => {
                 const fill = p.ep.score >= 7 ? '#fbbf24' : (p.ep.score >= 5 ? '#818cf8' : '#f43f5e');
-                const isGod = isGodEpisode(p.ep);
+                const isGod = isGodEpisode(p.ep, anime.scoreScale);
                 return `
                     <g class="chart-ep-pt cursor-pointer" data-ep-id="${escapeHtml(p.ep.id)}">
                         <circle cx="${p.x}" cy="${p.y}" r="${isGod ? 6 : 4.5}" fill="${fill}" stroke="#0B0F19" stroke-width="2"/>
@@ -2474,7 +2477,7 @@
                 ? (a.num ?? parseEpNum(a.label)) - (b.num ?? parseEpNum(b.label))
                 : (b.num ?? parseEpNum(b.label)) - (a.num ?? parseEpNum(a.label)));
 
-            if (state.epScoreFilter === 'best') eps = eps.filter(isGodEpisode);
+            if (state.epScoreFilter === 'best') eps = eps.filter(ep => isGodEpisode(ep, anime.scoreScale));
             else if (state.epScoreFilter === '7') eps = eps.filter(e => typeof e.score === 'number' && e.score >= 7);
             else if (state.epScoreFilter === '6') eps = eps.filter(e => typeof e.score === 'number' && e.score >= 6);
             else if (state.epScoreFilter === '5') eps = eps.filter(e => typeof e.score === 'number' && e.score <= 5);
@@ -2492,7 +2495,7 @@
 
             eps.forEach(ep => {
                 const authorLabel = ep.author || state.activeEpAuthor || '横田';
-                const isGod = isGodEpisode(ep);
+                const isGod = isGodEpisode(ep, anime.scoreScale);
                 const card = document.createElement('article');
                 card.id = `ep-card-${ep.id}`;
                 card.className = `cine-card bg-white dark:bg-slate-900/70 border ${isGod ? 'border-amber-400/50' : (isYokotaView ? 'border-slate-200 dark:border-white/10' : 'border-indigo-500/30')} rounded-2xl p-5 space-y-3 transition-all`;
@@ -2684,6 +2687,21 @@
 
         function renderScorePicker() {
             const picker = document.getElementById('scorePicker');
+            const wrap50 = document.getElementById('scoreInput50Wrap');
+            const labelEl = document.getElementById('epScoreLabel');
+            const anime = state.animes.find(x => x.id === state.currentAnimeId);
+            const is50 = Boolean(anime && anime.scoreScale === 50);
+            if (wrap50) {
+                wrap50.classList.toggle('hidden', !is50);
+                wrap50.classList.toggle('flex', is50);
+            }
+            if (labelEl) labelEl.textContent = is50 ? '評価点数（50点満点）' : '評価点数（7点基準・例外8点）';
+            picker.classList.toggle('hidden', is50);
+            if (is50) {
+                const inp = document.getElementById('epScore50Input');
+                if (inp) inp.value = typeof state.selectedPickerScore === 'number' ? state.selectedPickerScore : '';
+                return;
+            }
             picker.innerHTML = '';
             const scores = [1, 2, 3, 4, 5, 6, 7, 8, null];
             scores.forEach(sc => {
@@ -2728,7 +2746,7 @@
                 document.getElementById('epScoreNoteInput').value = '';
                 document.getElementById('epPlotInput').value = '';
                 document.getElementById('epReviewInput').value = '';
-                state.selectedPickerScore = 5;
+                state.selectedPickerScore = anime.scoreScale === 50 ? null : 5;
                 state.selectedEpIsBest = false;
             }
             updateEpBestToggleUI();
@@ -2892,7 +2910,7 @@
             document.getElementById('editAnimeImageUrl').value = anime.imageUrl || '';
             document.getElementById('editAnimeOfficialUrl').value = anime.officialUrl || '';
             document.getElementById('editAnimeManualTotal').value = typeof anime.manualTotal === 'number' ? anime.manualTotal : '';
-            document.getElementById('editAnimeScoreScale').value = anime.scoreScale === 5 ? '5' : '7';
+            document.getElementById('editAnimeScoreScale').value = anime.scoreScale === 5 ? '5' : anime.scoreScale === 50 ? '50' : '7';
             openModal('animeModal');
         }
 
@@ -3812,7 +3830,7 @@
                         const v = parseFloat(document.getElementById('addManualTotalInput').value);
                         return (!isNaN(v) && v >= 0 && v <= 100) ? v : null;
                     })(),
-                    scoreScale: document.getElementById('addScoreScaleSelect').value === '5' ? 5 : 7
+                    scoreScale: document.getElementById('addScoreScaleSelect').value === '5' ? 5 : document.getElementById('addScoreScaleSelect').value === '50' ? 50 : 7
                 });
 
                 state.animes.unshift(newAnime);
@@ -4002,7 +4020,7 @@
                     `【${anime.title}】総合: ${m.total100 !== null ? m.total100.toFixed(1) : '-'}/100`,
                     anime.summary ? `\n■ 総評\n${anime.summary}` : '',
                     '\n■ 各話感想',
-                    ...(anime.episodes || []).map(e => `${e.label} (${typeof e.score === 'number' ? e.score + '点' : '未採点'}${isGodEpisode(e) ? ' ★神回' : ''})\n${e.review}`)
+                    ...(anime.episodes || []).map(e => `${e.label} (${typeof e.score === 'number' ? e.score + '点' : '未採点'}${isGodEpisode(e, anime.scoreScale) ? ' ★神回' : ''})\n${e.review}`)
                 ];
                 const ta = document.createElement('textarea');
                 ta.value = lines.filter(Boolean).join('\n\n');
@@ -4066,6 +4084,22 @@
             document.getElementById('epBestToggleBtn').addEventListener('click', () => {
                 state.selectedEpIsBest = !state.selectedEpIsBest;
                 updateEpBestToggleUI();
+            });
+            document.getElementById('epScore50Input').addEventListener('input', e => {
+                const v = parseFloat(e.target.value);
+                state.selectedPickerScore = isNaN(v) ? null : Math.min(50, Math.max(0, v));
+            });
+            const addTypeSel = document.getElementById('addTypeInput');
+            if (addTypeSel) addTypeSel.addEventListener('change', () => {
+                const s = document.getElementById('addScoreScaleSelect');
+                if (addTypeSel.value === 'Movie') s.value = '50';
+                else if (s.value === '50') s.value = '7';
+            });
+            const editTypeSel = document.getElementById('editAnimeType');
+            if (editTypeSel) editTypeSel.addEventListener('change', () => {
+                const s = document.getElementById('editAnimeScoreScale');
+                if (editTypeSel.value === 'Movie') s.value = '50';
+                else if (s.value === '50') s.value = '7';
             });
             document.getElementById('episodeForm').addEventListener('submit', e => {
                 e.preventDefault();
@@ -4192,7 +4226,15 @@
                 anime.officialUrl = document.getElementById('editAnimeOfficialUrl').value.trim();
                 const mtVal = parseFloat(document.getElementById('editAnimeManualTotal').value);
                 anime.manualTotal = (!isNaN(mtVal) && mtVal >= 0 && mtVal <= 100) ? mtVal : null;
-                anime.scoreScale = document.getElementById('editAnimeScoreScale').value === '5' ? 5 : 7;
+                const newScaleVal = document.getElementById('editAnimeScoreScale').value;
+                const newScale = newScaleVal === '5' ? 5 : newScaleVal === '50' ? 50 : 7;
+                const oldScale = anime.scoreScale === 5 ? 5 : anime.scoreScale === 50 ? 50 : 7;
+                if ((oldScale === 50) !== (newScale === 50)) {
+                    (anime.episodes || []).forEach(e => {
+                        if (typeof e.score === 'number' && !isNaN(e.score)) e.score = Math.round((e.score * newScale / oldScale) * 10) / 10;
+                    });
+                }
+                anime.scoreScale = newScale;
                 saveData();
                 closeModal('animeModal');
                 renderDetailView();
