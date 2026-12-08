@@ -26911,7 +26911,7 @@
   {
     "id": "fate_strange_fake",
     "title": "Fate/strange Fake",
-    "status": "watching",
+    "status": "completed",
     "type": "TV",
     "source": "アニメ感想 ドキュメント",
     "slideScore": null,
@@ -26943,24 +26943,24 @@
     ],
     "summary": "偽りの聖杯戦争を描く群像バトル。全員集合し飽きる暇がない展開。（10話記録）",
     "yokota": {
-      "scored": false,
-      "setting": 6,
-      "structure": 6,
-      "conflict": 6,
+      "scored": true,
+      "setting": 9,
+      "structure": 7,
+      "conflict": 7,
       "arc": 6,
-      "theme": 6,
-      "dialogue": 6,
-      "storyOverall": 6,
+      "theme": 7,
+      "dialogue": 7,
+      "storyOverall": 8,
       "scriptAdjust": 0,
-      "art": 6,
-      "direction": 6,
-      "music": 6,
-      "voice": 6,
-      "design": 6,
+      "art": 9,
+      "direction": 7,
+      "music": 7,
+      "voice": 7,
+      "design": 8,
       "motivation": 6,
       "depth": 6,
-      "relationship": 6,
-      "growth": 6
+      "relationship": 8,
+      "growth": 7
     },
     "episodes": [
       {
@@ -27064,6 +27064,14 @@
         "score": 5,
         "isBest": false,
         "review": "椿の両親がヤバい魔術師で魔法使いになりたいとかいう発言でもやばさが分かっておもしろいし、吸血鬼が支配してる感じね。\n彩加もセイバーと覚悟を決めて盛り上がってきた。"
+      },
+      {
+        "id": "ep_1796740303371",
+        "num": 13,
+        "label": "13話",
+        "score": 7,
+        "isBest": false,
+        "review": "え、これ最終回？展開盛りだくさんでZERO聖杯戦争出てくるし、それをセイバーが全肯定するのも大好きすぎて面白かったし、13話にして汝がマスターかをやり直してておもしろかったし、椿自身が冥府の結界を破壊して、すげぇ使徒もでてきたり、めちゃくちゃでよくわかんないけどおもしろいことだけはわかる回だった\nフラット君ブチ殺されて、アヤカの所在もわからんし、暗殺者がこの聖杯戦争をぶっ壊すと宣言して終わったけどどうなっちゃうんだというわくわくもあって楽しかった。"
       }
     ],
     "otherReviews": [
