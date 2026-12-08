@@ -21476,9 +21476,9 @@
       "恋愛",
       "ネトゲ"
     ],
-    "imageUrl": "",
-    "bannerImage": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154965-vZbBRjtmLp7S.jpg",
+    "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154965-9AwJG3nVokqG.jpg",
+    "officialUrl": "https://yamadalv999-anime.com/",
     "relations": [],
     "summary": "水瀬いのり・内山昂輝のハマり役とOPの良さが光るネトゲ恋愛もの。（1〜5話記録）",
     "yokota": {
@@ -21507,9 +21507,8 @@
         "num": 1,
         "label": "1話",
         "score": 4,
-        "review": "アクティブ系女の子主人公が新鮮。水瀬いのりと内山昂輝の声がハマり役。",
-        "author": "横田",
-        "isBest": false
+        "isBest": false,
+        "review": "少女漫画かな\n女の子主人公だし、なんかアクティブ系で新鮮だな\n単純に声がいい。水瀬いのりも水瀬いのり感そんな無くていい\n内山昂輝もこういうキャラははまり役だよな"
       },
       {
         "id": "ym99_2",
@@ -21553,7 +21552,7 @@
   {
     "id": "yusha_ga_shinda",
     "title": "勇者が死んだ！",
-    "status": "watching",
+    "status": "dropped",
     "type": "TV",
     "source": "2023春アニメpart2",
     "slideScore": null,
@@ -21570,9 +21569,9 @@
       "コメディ",
       "ギャグ"
     ],
-    "imageUrl": "",
-    "bannerImage": "",
-    "officialUrl": "",
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx148109-cwAINDGwAHB2.jpg",
+    "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/148109-dVFhmQTxQ1IQ.jpg",
+    "officialUrl": "https://heroisdead.com/",
     "relations": [],
     "summary": "ニーハイ愛にぶれない主人公の変態コメディ。（1〜2話記録）",
     "yokota": {
