@@ -219,7 +219,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'のちの世阿弥（鬼夜叉）が「良い」や「花」を突き詰める物語。勝者と敗者の歴史を繋ぐ舞（8話）、初心を取り戻す12話、犬王の「個の極致」と後世へ紡がれる普遍の芸（能）の対比（13話）まで一貫して高い完成度。',
-                yokota: { scored: true, setting: 8, structure: 8, conflict: 8, arc: 9, theme: 9, dialogue: 8, storyOverall: 9, scriptAdjust: 1, art: 8, direction: 9, music: 8, voice: 8, design: 7, motivation: 9, depth: 9, relationship: 8, growth: 9 },
+                yokota: { scored: false, setting: 8, structure: 8, conflict: 8, arc: 9, theme: 9, dialogue: 8, storyOverall: 9, scriptAdjust: 1, art: 8, direction: 9, music: 8, voice: 8, design: 7, motivation: 9, depth: 9, relationship: 8, growth: 9 },
                 episodes: [
                     { id: 'wd1', num: 1, label: '1話', score: 6, review: '「人の形は舞うためにできていない」という冒頭のセリフが衝撃的。最後の舞は躍動感と魂を感じさせるアニメーションだった。' },
                     { id: 'wd2', num: 2, label: '2話', score: 7, isBest: true, review: '女の舞えなかった悔いと生への渇望が乱舞へ昇華され、「良い」の原点を身をもって知れたアークが力強い。' },
@@ -245,7 +245,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [{ relationType: '続編', title: '劇場版 少女☆歌劇 レヴュースタァライト' }],
                 summary: '第12話で「反復から変化へ」「きらめきの奪い合いから新たなきらめきの創造へ」「与えられた物語から自分たちでつくる物語へ」と舞台のあり方そのものを書き換えたメタ構造に圧倒的なカタルシス。',
-                yokota: { scored: true, setting: 9, structure: 9, conflict: 8, arc: 8, theme: 9, dialogue: 8, storyOverall: 8, scriptAdjust: 1, art: 8, direction: 10, music: 9, voice: 8, design: 8, motivation: 8, depth: 8, relationship: 9, growth: 8 },
+                yokota: { scored: false, setting: 9, structure: 9, conflict: 8, arc: 8, theme: 9, dialogue: 8, storyOverall: 8, scriptAdjust: 1, art: 8, direction: 10, music: 9, voice: 8, design: 8, motivation: 8, depth: 8, relationship: 9, growth: 8 },
                 episodes: [
                     { id: 'rs1', num: 1, label: '1話', score: 6, review: '学園スポコンかと思いきやバトルアニメという意外性とシュールさ。演出に明確な意味があると感じさせる導入。' },
                     { id: 'rs2', num: 2, label: '2話', score: 6, review: '渇望のレヴュー。トップスターのきらめきへの憧れと焦燥感。純那の「自分だけの星」と華恋の信念の対比。' },
@@ -271,7 +271,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [{ relationType: '前作', title: '少女☆歌劇 レヴュースタァライト' }],
                 summary: '終わってクレジットが流れたときに鳥肌が立った。一本の映画というよりアニメ1クール分を一気に観たような濃密さ。「列車は必ず次の駅へ――では舞台は？あなたたちは？」にすべてが集約。髪飾りを外す視覚表現、まひる＆ひかりのレヴュー、他者に変化を迫りつつ観察者から変われていなかった大場ななの皮肉な構造が秀逸。',
-                yokota: { scored: true, setting: 9, structure: 9, conflict: 9, arc: 9, theme: 10, dialogue: 9, storyOverall: 10, scriptAdjust: 2, art: 9, direction: 10, music: 10, voice: 9, design: 8, motivation: 9, depth: 9, relationship: 9, growth: 9 },
+                yokota: { scored: false, setting: 9, structure: 9, conflict: 9, arc: 9, theme: 10, dialogue: 9, storyOverall: 10, scriptAdjust: 2, art: 9, direction: 10, music: 10, voice: 9, design: 8, motivation: 9, depth: 9, relationship: 9, growth: 9 },
                 episodes: [
                     { id: 'rsm1', num: 1, label: '本編', score: 7, isBest: true, review: 'ワイルドスクリーンバロックを通して進路・覚悟・別れを確かめ合う。過去の約束から脱却し「私だけの舞台」へ進む決断を映像表現で描き切った傑作。' }
                 ]
@@ -292,7 +292,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: 'キネマシトラス15周年オリジナル。古典『人魚姫』の再解釈×2026年滋賀。セル画の温かみと現代的な「本当の愛」の再定義、魔女グレイスとララの対比、そして最終話の「愛のためではなく居たいと思える世界にいるために生きる」という着地が強く響いた。',
-                yokota: { scored: true, setting: 8, structure: 8, conflict: 8, arc: 8, theme: 9, dialogue: 8, storyOverall: 8, scriptAdjust: 1, art: 8, direction: 8, music: 8, voice: 8, design: 8, motivation: 8, depth: 8, relationship: 8, growth: 8 },
+                yokota: { scored: false, setting: 8, structure: 8, conflict: 8, arc: 8, theme: 9, dialogue: 8, storyOverall: 8, scriptAdjust: 1, art: 8, direction: 8, music: 8, voice: 8, design: 8, motivation: 8, depth: 8, relationship: 8, growth: 8 },
                 episodes: [
                     { id: 'sl1', num: 1, label: '1話', score: 7, isBest: true, review: '古典人魚姫を踏襲しつつやり直しから始まる真新しさ。琵琶湖と満月のシチュエーション、セル画の温かみが完璧で感動。' },
                     { id: 'sl2', num: 2, label: '2話', score: 5, review: '本当の愛を手に入れた時、母とおなじ光で照らすことができるようになる。滋賀で一体何が待ち受けてるかと思ったらかなり現実で状況飲み込めないのはリアルだった。どうやら滋賀に母っぽい人がいるし、居候先は女の子の家みたいだけどどんな愛を見つけるのか楽しみだ。' },
@@ -383,7 +383,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [],
                 summary: '終始上下を使ったり斜めにズレていたりと絵づくりは完璧。「ずっと一緒に生きるのを手伝ってほしい」の手話＆セリフにすべてが集約。罪や過去と連続したまま簡単に変われないリアルな人と人の繋がりを描き切っている点に強く惹かれた。',
-                yokota: { scored: true, setting: 8, structure: 8, conflict: 9, arc: 8, theme: 9, dialogue: 8, storyOverall: 9, scriptAdjust: 1, art: 10, direction: 10, music: 9, voice: 9, design: 9, motivation: 8, depth: 9, relationship: 9, growth: 8 },
+                yokota: { scored: false, setting: 8, structure: 8, conflict: 9, arc: 8, theme: 9, dialogue: 8, storyOverall: 9, scriptAdjust: 1, art: 10, direction: 10, music: 9, voice: 9, design: 9, motivation: 8, depth: 9, relationship: 9, growth: 8 },
                 episodes: [
                     { id: 'knk1', num: 1, label: '本編', score: 7, isBest: true, review: '冒頭の「a part of the light」の意味と完璧なカメラワーク・画面構成。明確な形がない繋がりのリアルさを突きつけられた。' }
                 ]
@@ -462,7 +462,7 @@ const STORAGE_KEY_GITHUB_LAST_HASH = 'aninote_v3_github_last_hash';
                 officialUrl: '',
                 relations: [{ relationType: '前作', title: 'PSYCHO-PASS サイコパス' }],
                 summary: '集合的サイコパスを巡る鹿矛囲とシビュラシステムの対立。「社会が人の未来を選ぶのではない。人が社会の未来を選ぶ」と貫いた常守朱の強靭な信念と、霜月との皮肉な対比が印象的。',
-                yokota: { scored: true, setting: 8, structure: 7, conflict: 8, arc: 7, theme: 9, dialogue: 8, storyOverall: 7, scriptAdjust: 0, art: 7, direction: 7, music: 8, voice: 8, design: 7, motivation: 7, depth: 7, relationship: 7, growth: 7 },
+                yokota: { scored: true, setting: 9, structure: 8, conflict: 8, arc: 8, theme: 9, dialogue: 8, storyOverall: 8, scriptAdjust: 0, art: 7, direction: 7, music: 8, voice: 9, design: 7, motivation: 8, depth: 8, relationship: 8, growth: 8 },
                 episodes: [
                     { id: 'pp1', num: 1, label: '1話', score: 5, review: '朱が監視官として信念に従って奮闘。新たな敵の予感。' },
                     { id: 'pp8', num: 8, label: '8話', score: 7, isBest: true, scoreNote: '7 or 8→7点', review: '鹿矛囲の正体と東金財団の陰謀が一気に明かされる高密度な回。' },
