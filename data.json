@@ -45,7 +45,53 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1796737246049",
+        "num": 1,
+        "label": "1話",
+        "score": 4,
+        "isBest": false,
+        "author": "横田",
+        "review": "コミカルさで押してきてきてほしいがまだハマれてない"
+      },
+      {
+        "id": "ep_1796737255818",
+        "num": 2,
+        "label": "2話",
+        "score": 5,
+        "isBest": false,
+        "author": "横田",
+        "review": "特になし。まだ付与魔術でイージーなわからせやってるだけ。"
+      },
+      {
+        "id": "ep_1796737265754",
+        "num": 3,
+        "label": "3話",
+        "score": 4,
+        "isBest": false,
+        "author": "横田",
+        "review": "特になし"
+      },
+      {
+        "id": "ep_1796737274562",
+        "num": 4,
+        "label": "4話",
+        "score": 4,
+        "isBest": false,
+        "author": "横田",
+        "review": "特になし"
+      },
+      {
+        "id": "ep_1796737303833",
+        "num": 5,
+        "label": "5話",
+        "score": 4,
+        "isBest": false,
+        "author": "横田",
+        "review": "ダンジョンでボス攻略しないと\n相変わらずギャグ多い"
+      }
+    ],
     "otherReviews": []
   },
   {
