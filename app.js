@@ -31,6 +31,7 @@
             finalEpSuggestAnimeId: null,
             editingYokotaAnimeId: null,
             pendingConfirmAction: null,
+            pendingConfirmCancel: null,
             activeOtherReviewerIdx: 0,
             recommendations: []
         };
@@ -2669,12 +2670,20 @@
             el.classList.add('hidden');
             el.classList.remove('flex');
             document.body.style.overflow = '';
+            // 確認ダイアログが「実行する」以外で閉じられた場合はキャンセル扱いにする
+            if (id === 'confirmModal' && state.pendingConfirmAction) {
+                const onCancel = state.pendingConfirmCancel;
+                state.pendingConfirmAction = null;
+                state.pendingConfirmCancel = null;
+                if (typeof onCancel === 'function') onCancel();
+            }
         }
 
-        function openConfirm(title, message, onOk) {
+        function openConfirm(title, message, onOk, onCancel) {
             document.getElementById('confirmTitle').textContent = title;
             document.getElementById('confirmMessage').textContent = message;
             state.pendingConfirmAction = onOk;
+            state.pendingConfirmCancel = typeof onCancel === 'function' ? onCancel : null;
             openModal('confirmModal');
         }
 
@@ -3562,6 +3571,7 @@
                     return true;
                 }
                 if (manual) {
+                    setGithubStatusMessage(`GitHubに新しいデータ（${parsed.length}作品）が見つかりました。確認ダイアログで「実行する」を押すと取り込みます。`, 'info');
                     openConfirm(
                         'GitHubからデータを復元',
                         `GitHubに保存されている ${parsed.length}作品 のデータで現在のブラウザデータを置き換えますか？\n※置き換え前の現在の状態は自動バックアップに残ります。`,
@@ -3571,6 +3581,9 @@
                             setGithubStatusMessage(`GitHubから ${state.animes.length}作品を復元しました。`, 'success');
                             showToast(`GitHubから ${state.animes.length}作品を復元しました`);
                             switchMainTab('archive');
+                        },
+                        () => {
+                            setGithubStatusMessage('取り込みをキャンセルしました。現在のデータは変更されていません。', 'warn');
                         }
                     );
                     return true;
@@ -3612,10 +3625,19 @@
             if (btn) btn.disabled = true;
             if (loadBtn) loadBtn.disabled = true;
             setGithubStatusMessage('GitHubからデータを読み込んでいます...', 'info');
-            await pullFromGithub({ manual: true });
-            refreshGithubSettingsUI();
-            if (btn) btn.disabled = !getSavedGithubToken();
-            if (loadBtn) loadBtn.disabled = !getSavedGithubToken();
+            try {
+                await pullFromGithub({ manual: true });
+            } finally {
+                // 「読み込んでいます...」のまま固まらないよう、終了状態の表示を保証する
+                const msgEl = document.getElementById('githubStatusMessage');
+                const confirmOpen = !document.getElementById('confirmModal').classList.contains('hidden');
+                if (msgEl && msgEl.textContent.startsWith('GitHubからデータを読み込んでいます') && !confirmOpen) {
+                    setGithubStatusMessage('GitHubからの読み込みが完了しました。', 'success');
+                }
+                refreshGithubSettingsUI();
+                if (btn) btn.disabled = !getSavedGithubToken();
+                if (loadBtn) loadBtn.disabled = !getSavedGithubToken();
+            }
         }
 
         /**
@@ -4246,6 +4268,7 @@
             document.getElementById('confirmOkBtn').addEventListener('click', () => {
                 const fn = state.pendingConfirmAction;
                 state.pendingConfirmAction = null;
+                state.pendingConfirmCancel = null;
                 closeModal('confirmModal');
                 if (typeof fn === 'function') fn();
             });
