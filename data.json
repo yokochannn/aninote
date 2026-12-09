@@ -60,7 +60,17 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1796859623544",
+        "num": 53,
+        "label": "53話",
+        "score": 5,
+        "isBest": false,
+        "author": "横田",
+        "review": "猫猫が仙女の芸のトリックを淡々と暴くのが良かった\nさすがに薬屋は化学の知識があるし、薬にも毒にもあるものという締め方に余韻があった"
+      }
+    ],
     "otherReviews": []
   },
   {
