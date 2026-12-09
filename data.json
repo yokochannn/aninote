@@ -1,5 +1,69 @@
 [
   {
+    "id": "anime_1796859448589",
+    "title": "薬屋のひとりごと 第3期",
+    "status": "watching",
+    "type": "TV",
+    "source": "ローカル追加",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
+    "totalEpisodes": "12",
+    "studio": "OLM",
+    "broadcastYear": "2026",
+    "broadcastCour": "秋",
+    "watchedAt": "2026-12",
+    "tags": [
+      "ドラマ",
+      "ミステリー"
+    ],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195516-MJpUZlOberqH.jpg",
+    "bannerImage": "",
+    "officialUrl": "https://kusuriyanohitorigoto.jp/season3/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "薬屋のひとりごと 第2期"
+      },
+      {
+        "relationType": "続編",
+        "title": "薬屋のひとりごと 第3期 第2クール"
+      },
+      {
+        "relationType": "外伝",
+        "title": "薬屋のひとりごと 亡妃の秘宝"
+      },
+      {
+        "relationType": "外伝",
+        "title": "猫猫のひとりごと 第3期"
+      }
+    ],
+    "summary": "",
+    "yokota": {
+      "scored": false,
+      "setting": 5,
+      "structure": 5,
+      "conflict": 5,
+      "arc": 5,
+      "theme": 5,
+      "dialogue": 5,
+      "storyOverall": 5,
+      "scriptAdjust": 0,
+      "art": 5,
+      "direction": 5,
+      "music": 5,
+      "voice": 5,
+      "design": 5,
+      "motivation": 5,
+      "depth": 5,
+      "relationship": 5,
+      "growth": 5
+    },
+    "episodes": [],
+    "otherReviews": []
+  },
+  {
     "id": "anime_1796738446740",
     "title": "上伊那ぼたん、酔へる姿は百合の花",
     "status": "completed",
