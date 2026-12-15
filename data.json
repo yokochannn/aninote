@@ -43,7 +43,17 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1797338057847",
+        "num": 5,
+        "label": "5話",
+        "score": 5,
+        "isBest": false,
+        "author": "横田",
+        "review": "女児たちとのなれ合いのなかでも血がたぎってたりするギャップがいい。"
+      }
+    ],
     "otherReviews": []
   },
   {
