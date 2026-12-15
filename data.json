@@ -49,7 +49,16 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1797336534814",
+        "num": 31,
+        "label": "31話",
+        "score": 4,
+        "isBest": false,
+        "review": "千夏先輩から抱きしめられるなんてそんな馬鹿な\n噓だと言ってくれ"
+      }
+    ],
     "otherReviews": []
   },
   {
