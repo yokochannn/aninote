@@ -60,7 +60,16 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1797654875194",
+        "num": 54,
+        "label": "54話",
+        "score": 4,
+        "isBest": false,
+        "review": "後宮のやぶ薬屋の帰省もシナリオにはいってくるんか\n法制変更の影響が庶民に与える影響まで描いてて実はすごい。"
+      }
+    ],
     "otherReviews": []
   },
   {
