@@ -84,8 +84,25 @@
 
         function formatWatchedAt(val) {
             if (!val) return '';
+            const md = String(val).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (md) return `${md[1]}年${parseInt(md[2], 10)}月${parseInt(md[3], 10)}日`;
             const m = String(val).match(/^(\d{4})-(\d{2})$/);
             return m ? `${m[1]}年${parseInt(m[2], 10)}月` : val;
+        }
+
+        // watchedAt の書式ゆれ（YYYY-MM-DD / YYYY-MM / YYYY年夏 / YYYY）を {year, month, day} に正規化する
+        function parseWatchedAt(val) {
+            if (!val) return null;
+            const s = String(val).trim();
+            let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (m) return { year: +m[1], month: +m[2], day: +m[3] };
+            m = s.match(/^(\d{4})-(\d{1,2})$/);
+            if (m) return { year: +m[1], month: +m[2], day: null };
+            m = s.match(/^(\d{4})年(冬|春|夏|秋)$/);
+            if (m) return { year: +m[1], month: { '冬': 1, '春': 4, '夏': 7, '秋': 10 }[m[2]], day: null };
+            m = s.match(/^(\d{4})$/);
+            if (m) return { year: +m[1], month: null, day: null };
+            return null;
         }
 
         function getAnimeAllTags(anime) {
@@ -1281,6 +1298,10 @@
                 renderArchiveSeries(withMetrics, container, empty);
                 return;
             }
+            if (state.archiveViewMode === 'moviecal') {
+                renderArchiveMovieCalendar(container, empty);
+                return;
+            }
 
             if (withMetrics.length === 0) {
                 empty.classList.remove('hidden');
@@ -1491,6 +1512,101 @@
             });
 
             container.appendChild(wrap);
+        }
+
+        // 映画カレンダー：年ごとに12か月のマスを並べ、視聴した月のマスに映画ポスターを表示する
+        function renderArchiveMovieCalendar(container, empty) {
+            const movies = state.animes.filter(a => a.type === 'Movie');
+            if (movies.length === 0) {
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            document.getElementById('archiveResultCount').textContent =
+                `映画カレンダー：全${movies.length}作品（視聴した月に表示）`;
+
+            const byYearMonth = new Map(); // 'YYYY-M' -> [anime]
+            const unset = [];
+            let minYear = Infinity, maxYear = -Infinity;
+            movies.forEach(a => {
+                const p = parseWatchedAt(a.watchedAt);
+                if (!p || !p.month) { unset.push(a); return; }
+                const key = `${p.year}-${p.month}`;
+                if (!byYearMonth.has(key)) byYearMonth.set(key, []);
+                byYearMonth.get(key).push({ anime: a, day: p.day });
+                minYear = Math.min(minYear, p.year);
+                maxYear = Math.max(maxYear, p.year);
+            });
+            const now = new Date();
+            maxYear = Math.max(maxYear, now.getFullYear());
+            if (!isFinite(minYear)) minYear = maxYear;
+
+            const posterHtml = ({ anime, day }) => {
+                const grad = getGradient(anime.title);
+                const hasImage = isValidHttpUrl(anime.imageUrl);
+                return `
+                    <button type="button" data-moviecal-id="${escapeHtml(anime.id)}" title="${escapeHtml(anime.title)}" class="group block w-full text-left">
+                        <span class="relative block aspect-[3/4] rounded-lg overflow-hidden bg-gradient-to-br ${grad} ring-1 ring-black/5 dark:ring-white/10 group-hover:ring-amber-400/70 transition-all">
+                            ${hasImage ? `<img src="${escapeHtml(anime.imageUrl)}" alt="${escapeHtml(anime.title)}" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-center" onerror="this.style.display='none'">` : ''}
+                            ${day ? `<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded-md text-[10px] font-black bg-black/60 text-white">${day}日</span>` : ''}
+                        </span>
+                        <span class="mt-1 block text-[10px] leading-tight font-bold text-slate-600 dark:text-slate-300 line-clamp-2 group-hover:text-amber-500 dark:group-hover:text-amber-400 transition-colors">${escapeHtml(anime.title)}</span>
+                    </button>`;
+            };
+
+            const wrap = document.createElement('div');
+            wrap.className = 'space-y-8';
+
+            for (let year = maxYear; year >= minYear; year--) {
+                const yearCount = [...byYearMonth.entries()]
+                    .filter(([k]) => k.startsWith(`${year}-`))
+                    .reduce((s, [, v]) => s + v.length, 0);
+                const sec = document.createElement('section');
+                sec.className = 'space-y-3';
+                const cells = [];
+                for (let month = 1; month <= 12; month++) {
+                    const items = byYearMonth.get(`${year}-${month}`) || [];
+                    const isCurrent = year === now.getFullYear() && month === now.getMonth() + 1;
+                    cells.push(`
+                        <div class="rounded-2xl border p-2 min-h-[7.5rem] ${isCurrent
+                            ? 'border-amber-400/80 bg-amber-50/70 dark:bg-amber-400/10'
+                            : items.length
+                                ? 'border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900/70'
+                                : 'border-slate-100 dark:border-white/5 bg-slate-50/60 dark:bg-white/[0.02]'}">
+                            <div class="flex items-center justify-between mb-1.5 px-0.5">
+                                <span class="text-xs font-black ${items.length || isCurrent ? 'text-slate-800 dark:text-slate-100' : 'text-slate-300 dark:text-slate-600'}">${month}月</span>
+                                ${items.length ? `<span class="text-[10px] font-bold text-slate-400">${items.length}本</span>` : ''}
+                            </div>
+                            ${items.length ? `<div class="grid ${items.length > 1 ? 'grid-cols-2' : 'grid-cols-1'} gap-1.5">${items.map(posterHtml).join('')}</div>` : ''}
+                        </div>`);
+                }
+                sec.innerHTML = `
+                    <div class="flex items-center gap-2 px-1">
+                        <h3 class="text-base sm:text-lg font-black">${year}年</h3>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">${yearCount}本</span>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">${cells.join('')}</div>`;
+                wrap.appendChild(sec);
+            }
+
+            if (unset.length) {
+                const sec = document.createElement('section');
+                sec.className = 'space-y-3';
+                sec.innerHTML = `
+                    <div class="flex items-center gap-2 px-1">
+                        <h3 class="text-base sm:text-lg font-black">視聴時期 未設定</h3>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300">${unset.length}本</span>
+                    </div>
+                    <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
+                        ${unset.map(a => `<div class="rounded-2xl border border-dashed border-slate-200 dark:border-white/10 p-2">${posterHtml({ anime: a, day: null })}</div>`).join('')}
+                    </div>`;
+                wrap.appendChild(sec);
+            }
+
+            container.appendChild(wrap);
+            container.querySelectorAll('[data-moviecal-id]').forEach(el => {
+                el.addEventListener('click', () => openAnimeDetail(el.dataset.moviecalId, 'archive'));
+            });
         }
 
         function renderArchiveRanking(withMetrics, container, empty) {
