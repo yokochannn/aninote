@@ -1,5 +1,49 @@
 [
   {
+    "id": "anime_1798266678218",
+    "title": "薬屋のひとりごと",
+    "status": "watching",
+    "type": "TV",
+    "source": "ローカル追加",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
+    "totalEpisodes": "",
+    "studio": "",
+    "broadcastYear": "",
+    "broadcastCour": "",
+    "watchedAt": "",
+    "tags": [],
+    "imageUrl": "",
+    "bannerImage": "",
+    "officialUrl": "",
+    "relations": [],
+    "summary": "",
+    "yokota": {
+      "scored": false,
+      "setting": 5,
+      "structure": 5,
+      "conflict": 5,
+      "arc": 5,
+      "theme": 5,
+      "dialogue": 5,
+      "storyOverall": 5,
+      "scriptAdjust": 0,
+      "art": 5,
+      "direction": 5,
+      "music": 5,
+      "voice": 5,
+      "design": 5,
+      "motivation": 5,
+      "depth": 5,
+      "relationship": 5,
+      "growth": 5
+    },
+    "episodes": [],
+    "otherReviews": []
+  },
+  {
     "id": "anime_1797654764345",
     "title": "薬屋のひとりごと 第3期",
     "status": "watching",
@@ -67,7 +111,8 @@
         "label": "54話",
         "score": 4,
         "isBest": false,
-        "review": "後宮のやぶ薬屋の帰省もシナリオにはいってくるんか\n法制変更の影響が庶民に与える影響まで描いてて実はすごい。"
+        "review": "後宮のやぶ薬屋の帰省もシナリオにはいってくるんか\n法制変更の影響が庶民に与える影響まで描いてて実はすごい。",
+        "author": "横田"
       },
       {
         "id": "ep_1797654955424",
@@ -75,7 +120,8 @@
         "label": "55話",
         "score": 5,
         "isBest": false,
-        "review": "猫猫酒強すぎ\nただの恋愛云々で納税問題や村の明暗が分かれてたんかい"
+        "review": "猫猫酒強すぎ\nただの恋愛云々で納税問題や村の明暗が分かれてたんかい",
+        "author": "横田"
       },
       {
         "id": "ep_1797655916600",
@@ -92,7 +138,8 @@
         "label": "57話",
         "score": 5,
         "isBest": false,
-        "review": "壬氏様の花嫁探しやってたんかい\nなんか近親相姦的な話もあっておもしろいが、\n猫猫は相変わらず気を遣って裏回ししてて絶好調だな。"
+        "review": "壬氏様の花嫁探しやってたんかい\nなんか近親相姦的な話もあっておもしろいが、\n猫猫は相変わらず気を遣って裏回ししてて絶好調だな。",
+        "author": "横田"
       }
     ],
     "otherReviews": []
