@@ -45,7 +45,16 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1798548953400",
+        "num": 1,
+        "label": "1話",
+        "score": 4,
+        "isBest": false,
+        "review": "まだ始まってない。なんの因縁があるんだろうか。"
+      }
+    ],
     "otherReviews": []
   },
   {
