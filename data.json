@@ -1,5 +1,58 @@
 [
   {
+    "id": "anime_1798615448081",
+    "title": "冰剣の魔術師が世界を統べるⅡ",
+    "status": "watching",
+    "type": "TV",
+    "source": "ローカル追加",
+    "slideScore": null,
+    "slideTier": "",
+    "manualTotal": null,
+    "scoreScale": 7,
+    "totalEpisodes": "12",
+    "studio": "Zero-G",
+    "broadcastYear": "2026",
+    "broadcastCour": "秋",
+    "watchedAt": "",
+    "tags": [
+      "アクション",
+      "冒険",
+      "ファンタジー"
+    ],
+    "imageUrl": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx212503-sXBpRZr96c4e.jpg",
+    "bannerImage": "",
+    "officialUrl": "https://hyouken-anime.com/",
+    "relations": [
+      {
+        "relationType": "前作",
+        "title": "冰剣の魔術師が世界を統べる"
+      }
+    ],
+    "summary": "",
+    "yokota": {
+      "scored": false,
+      "setting": 5,
+      "structure": 5,
+      "conflict": 5,
+      "arc": 5,
+      "theme": 5,
+      "dialogue": 5,
+      "storyOverall": 5,
+      "scriptAdjust": 0,
+      "art": 5,
+      "direction": 5,
+      "music": 5,
+      "voice": 5,
+      "design": 5,
+      "motivation": 5,
+      "depth": 5,
+      "relationship": 5,
+      "growth": 5
+    },
+    "episodes": [],
+    "otherReviews": []
+  },
+  {
     "id": "anime_1798548857570",
     "title": "スピリットサークル",
     "status": "watching",
@@ -79,7 +132,8 @@
         "label": "4話",
         "score": 6,
         "isBest": false,
-        "review": "騎士の話、1話で人生描いてたけど、\n油絵のような背景が印象的だった"
+        "review": "騎士の話、1話で人生描いてたけど、\n油絵のような背景が印象的だった",
+        "author": "横田"
       },
       {
         "id": "ep_1798593438405",
@@ -87,7 +141,8 @@
         "label": "6話",
         "score": 5,
         "isBest": false,
-        "review": "スフインクス作りで占い師と会う。\n平穏に別れてたけど、絶対まだなんかあるじゃん。"
+        "review": "スフインクス作りで占い師と会う。\n平穏に別れてたけど、絶対まだなんかあるじゃん。",
+        "author": "横田"
       },
       {
         "id": "ep_1798593499408",
@@ -95,7 +150,8 @@
         "label": "5話",
         "score": 5,
         "isBest": false,
-        "review": "過去と過去が繋がる"
+        "review": "過去と過去が繋がる",
+        "author": "横田"
       }
     ],
     "otherReviews": []
