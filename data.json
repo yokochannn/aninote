@@ -49,7 +49,17 @@
       "relationship": 5,
       "growth": 5
     },
-    "episodes": [],
+    "episodes": [
+      {
+        "id": "ep_1798615572836",
+        "num": 1,
+        "label": "1話",
+        "score": 6,
+        "isBest": false,
+        "author": "横田",
+        "review": "レイ幼少期？リリィがくぎゅう神だ。\n妹種﨑敦美さん？神だ。\nレンジャーすべを思い出した。神アニメある\nこ変わりさそうだ。\nマギクスウォーかいうおもろそう舞台、特訓、\n始まりすぎる。"
+      }
+    ],
     "otherReviews": []
   },
   {
